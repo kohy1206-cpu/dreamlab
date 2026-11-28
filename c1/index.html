@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클로드 데스크톱 앱 설치, 1분이면 끝 · 클로드 사용법 1편 | 드림랩 AI 자료실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="50·60대도 따라 하는 클로드(Claude) 데스크톱 앱 설치법. 다운로드, 설치, 로그인 딱 세 단계를 그림으로 정리했어요.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="한국AI활용지도사교육연구협회 · 드림랩">
+<meta property="og:title" content="클로드 데스크톱 앱 설치, 1분이면 끝 · 클로드 사용법 1편">
+<meta property="og:description" content="50·60대도 따라 하는 클로드 데스크톱 앱 설치법. 다운로드 → 설치 → 로그인, 딱 세 단계.">
+<meta property="og:url" content="https://dreamlabai.org/c1/">
+<meta property="og:image" content="https://dreamlabai.org/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamlabai.org/c1/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0f2350">
+<link rel="stylesheet" href="../css/site.css?v=20261125b">
+<style>
+  /* ── 머리말 ── */
+  .g-hero { padding: 56px 0 36px; }
+  .g-hero .crumb { font-size: .86rem; color: var(--ink-soft); margin-bottom: 10px; }
+  .g-hero .crumb a { color: var(--brand); text-decoration: none; }
+  .g-hero h1 { margin: 10px 0 16px; line-height: 1.3; }
+  .g-hero h1 em { font-style: normal; color: var(--brand); }
+  .g-hero .lead { color: var(--ink-soft); max-width: 38em; font-size: 1.05rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chips span { background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: .84rem; font-weight: 700; box-shadow: 0 4px 12px rgba(15,35,80,.07); }
+  .chips span.hot { background: var(--marker); }
+  .tagline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tagline span { font-size: .8rem; color: var(--brand); font-weight: 700; }
+  .tools-row { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .tools-row button, .tools-row a { font: inherit; font-size: .9rem; font-weight: 700; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+
+  /* ── 영상 + 담긴 것 ── */
+  .g-top { display: grid; grid-template-columns: 340px 1fr; gap: 36px; align-items: start; }
+  .shorts { position: relative; aspect-ratio: 9/16; border-radius: 22px; overflow: hidden; background: #0f2350; box-shadow: 0 14px 34px rgba(15,35,80,.2); }
+  .shorts iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .shorts .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #e7ecf7; padding: 24px; line-height: 1.7; }
+  .shorts .wait b { display: block; font-family: var(--font-display); font-size: 1.4rem; color: #fff; margin-bottom: 8px; }
+  .shorts .wait .ic { width: 64px; height: 44px; background: #ff2d2d; border-radius: 12px; margin: 0 auto 16px; position: relative; }
+  .shorts .wait .ic::after { content: ""; position: absolute; left: 25px; top: 12px; border-left: 18px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .yt-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #c4161c; text-decoration: none; }
+  .inside { background: var(--card); border-radius: 22px; padding: 28px; box-shadow: 0 6px 18px rgba(15,35,80,.07); }
+  .inside h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .inside > p { color: var(--ink-soft); font-size: .95rem; margin-bottom: 18px; }
+  .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .qs a { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--paper); text-decoration: none; color: var(--ink); border: 1.5px solid transparent; transition: border-color .2s, transform .2s; }
+  .qs a:hover { border-color: var(--brand); transform: translateX(4px); }
+  .qs .n { width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .qs b { display: block; font-size: 1.05rem; }
+  .qs small { color: var(--ink-soft); font-size: .84rem; }
+  .qs .t { font-size: .8rem; font-weight: 700; color: var(--brand); background: var(--blueprint); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .need { margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1.5px dashed var(--line); font-size: .92rem; }
+  .need b { color: var(--brand-deep); }
+  .need ul { margin: 8px 0 0; padding-left: 1.2em; }
+  @media (max-width: 860px) { .g-top { grid-template-columns: 1fr; } .shorts { max-width: 340px; margin: 0 auto; width: 100%; } }
+
+  /* ── 단계 ── */
+  .step { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; background: var(--card); border-radius: 26px; padding: clamp(22px, 4vw, 40px); margin-bottom: 28px; box-shadow: 0 6px 18px rgba(15,35,80,.07); scroll-margin-top: 90px; }
+  .step .no { display: inline-block; font-size: .82rem; font-weight: 800; letter-spacing: .12em; color: var(--brand); background: var(--blueprint); padding: 6px 12px; border-radius: 8px; }
+  .step h2 { margin: 12px 0 14px; font-size: clamp(1.45rem, 3.4vw, 1.9rem); line-height: 1.35; }
+  .step h2 em { font-style: normal; color: var(--brand); }
+  .step ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font-size: 1.02rem; }
+  .step ol b { background: linear-gradient(transparent 60%, var(--marker) 60%); }
+  .tip { margin-top: 18px; background: #fff8de; border-radius: 14px; padding: 14px 16px; font-size: .92rem; line-height: 1.65; }
+  .tip b { color: #8a5a00; }
+  @media (max-width: 860px) { .step { grid-template-columns: 1fr; } }
+
+  /* ── 그림(화면 흉내) ── */
+  .pic { background: var(--blueprint); border-radius: 20px; padding: 24px; position: relative; min-height: 300px; display: grid; place-items: center; overflow: hidden; }
+  .win { width: 100%; max-width: 420px; background: #fff; border-radius: 14px; box-shadow: 0 14px 34px rgba(15,35,80,.16); overflow: hidden; }
+  .win .bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #f1f3f8; }
+  .win .bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff6058; } .win .bar i:nth-child(2) { background: #ffbd2e; } .win .bar i:nth-child(3) { background: #28c840; }
+  .win .url { flex: 1; margin-left: 8px; background: #fff; border-radius: 8px; padding: 5px 10px; font-size: .78rem; color: var(--ink-soft); }
+  .win .in { padding: 22px; }
+  .cl-logo { width: 54px; height: 54px; border-radius: 14px; background: #d97757; color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+  .fake-h { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; margin: 12px 0 14px; }
+  .fake-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fake-btns span { padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--line); font-size: .85rem; font-weight: 700; }
+  .fake-btns span.go { background: #16233a; color: #fff; border-color: #16233a; position: relative; }
+  .ring { position: absolute; border: 4px solid #ff3b3b; border-radius: 16px; inset: -9px; animation: ring 1.6s ease-in-out infinite; }
+  @keyframes ring { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: .6; } }
+  .finger { position: absolute; font-size: 42px; line-height: 1; animation: tap 1.6s ease-in-out infinite; }
+  @keyframes tap { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-6px,-6px); } }
+  .file { display: grid; justify-items: center; gap: 8px; position: relative; }
+  .file .doc { width: 92px; height: 112px; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px rgba(15,35,80,.16); display: grid; place-items: center; }
+  .file .doc .cl-logo { width: 50px; height: 50px; }
+  .file small { font-weight: 700; font-size: .9rem; }
+  .dbl { position: absolute; top: -14px; right: -70px; background: #ff3b3b; color: #fff; font-weight: 800; font-size: .82rem; padding: 6px 10px; border-radius: 999px; transform: rotate(8deg); }
+  .prog { height: 14px; background: #e3e8f3; border-radius: 7px; overflow: hidden; margin: 16px 0 8px; }
+  .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), #5b8bff); border-radius: 7px; animation: fill 3.2s ease-in-out infinite; }
+  @keyframes fill { 0% { width: 0; } 70%,100% { width: 100%; } }
+  .ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #16a34a; font-size: .95rem; }
+  .login .gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: .92rem; position: relative; margin-bottom: 10px; }
+  .login .gbtn .g { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); }
+  .login .mail { padding: 12px; border-radius: 12px; background: var(--paper); font-size: .86rem; color: var(--ink-soft); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .ring, .finger, .prog i { animation: none; } .prog i { width: 100%; } }
+
+  /* ── 결과 ── */
+  .done { background: var(--brand-deep); color: #e7ecf7; border-radius: 26px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+  .done .big { width: 84px; height: 84px; border-radius: 50%; background: #22c55e; display: grid; place-items: center; font-size: 46px; color: #fff; font-weight: 800; }
+  .done h2 { color: #fff; margin-bottom: 8px; }
+  .done ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  @media (max-width: 600px) { .done { grid-template-columns: 1fr; } }
+
+  /* ── 자주 막히는 곳 ── */
+  .faq { display: grid; gap: 12px; }
+  .faq details { background: var(--card); border-radius: 18px; box-shadow: 0 4px 14px rgba(15,35,80,.06); overflow: hidden; }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 1.04rem; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 1.6rem; color: var(--brand); line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq .a { padding: 0 22px 20px; color: var(--ink-soft); line-height: 1.75; }
+
+  /* ── 링크 · 다음 편 ── */
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .links a { display: block; background: var(--card); border-radius: 18px; padding: 20px 22px; text-decoration: none; color: var(--ink); box-shadow: 0 4px 14px rgba(15,35,80,.06); border-left: 6px solid var(--brand); }
+  .links a small { display: block; color: var(--ink-soft); font-size: .84rem; margin-top: 4px; }
+  .links a.next { border-left-color: var(--marker); }
+  @media (max-width: 700px) { .links { grid-template-columns: 1fr; } }
+  .g-cta { background: var(--brand-deep); color: #e7ecf7; border-radius: 28px; padding: clamp(28px, 5vw, 48px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 12px; }
+  .g-cta h2 { color: #fff; margin-bottom: 8px; }
+  @media (max-width: 760px) { .g-cta { grid-template-columns: 1fr; } }
+
+  /* ── 인쇄 ── */
+  @media print {
+    #site-head, #site-foot, #dock, .tools-row, .shorts, .yt-link, .g-cta, .finger, .ring { display: none !important; }
+    body { background: #fff; font-size: 13pt; }
+    .step, .inside, .faq details { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .faq details { display: block; } .faq .a { display: block !important; }
+    .g-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+  <section class="g-hero blueprint-bg">
+    <div class="wrap">
+      <p class="crumb"><a href="../ar/">AI 자료실</a> › 클로드 사용법 › 1편</p>
+      <p class="eyebrow">클로드 사용법 1편 · 왕초보</p>
+      <h1>클로드 데스크톱 앱 설치,<br><em>1분이면 끝</em></h1>
+      <p class="lead">인터넷 창으로 쓰던 클로드를 내 컴퓨터에 앱으로 깔아 보세요. 더 빠르고, 내 컴퓨터 파일도 다룰 수 있어요. 다운로드 → 설치 → 로그인, 딱 세 단계만 따라오시면 됩니다.</p>
+      <div class="chips">
+        <span>📖 읽는 데 3분</span><span>🖱️ 따라 하면 5분</span><span>✅ 단계 3개</span><span class="hot">50·60대 OK</span><span>🗓️ 2026-11-28 갱신</span>
+      </div>
+      <div class="tagline"><span>#클로드</span><span>#Claude</span><span>#데스크톱앱</span><span>#설치</span><span>#5060AI</span></div>
+      <div class="tools-row">
+        <button type="button" onclick="window.print()">🖨️ 인쇄해서 보기</button>
+        <a href="#s1">바로 따라 하기 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap g-top">
+      <div>
+        <div class="shorts" id="shorts">
+          <div class="wait"><div><div class="ic"></div><b>영상 곧 공개</b>지니쌤 쇼츠 영상이<br>여기에 나와요</div></div>
+        </div>
+        <a class="yt-link" id="yt-link" href="https://www.youtube.com/@%EB%93%9C%EB%A6%BC%EB%9E%A9" target="_blank" rel="noopener">유튜브 드림랩 채널에서 보기 ↗</a>
+      </div>
+      <div class="inside">
+        <h2>이 자료에 담긴 것</h2>
+        <p>번호를 누르면 그 단계로 바로 이동해요.</p>
+        <ol class="qs">
+          <li><a href="#s1"><span class="n">1</span><span><b>다운로드</b><small>클로드 홈페이지에서 설치 파일 받기</small></span><span class="t">1분</span></a></li>
+          <li><a href="#s2"><span class="n">2</span><span><b>설치</b><small>받은 파일 두 번 누르고 기다리기</small></span><span class="t">2분</span></a></li>
+          <li><a href="#s3"><span class="n">3</span><span><b>로그인</b><small>구글 계정 버튼 하나로 끝</small></span><span class="t">1분</span></a></li>
+        </ol>
+        <div class="need"><b>준비물</b>
+          <ul>
+            <li>윈도우 10 이상 컴퓨터 또는 맥(Mac)</li>
+            <li>구글 계정(지메일) 또는 자주 쓰는 이메일</li>
+            <li>인터넷 연결 — 그게 전부예요!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+
+      <article class="step" id="s1">
+        <div>
+          <span class="no">STEP 1 · 1분</span>
+          <h2>검색창에 <em>클로드 다운로드</em></h2>
+          <ol>
+            <li>인터넷 창(크롬, 엣지 등)을 열고 검색창에 <b>클로드 다운로드</b>를 적어요.</li>
+            <li>또는 주소창에 <b>claude.ai/download</b>를 바로 적어도 돼요.</li>
+            <li>화면에서 <b>Windows</b> 버튼을 눌러요. 맥을 쓰시면 <b>macOS</b> 버튼이에요.</li>
+          </ol>
+          <div class="tip"><b>💡 헷갈리지 마세요</b><br>버튼이 여러 개 보여도 놀라지 마세요. 보통 컴퓨터는 그냥 <b>Windows</b>를 누르면 됩니다. "arm64", "Linux"는 특별한 컴퓨터용이에요.</div>
+        </div>
+        <div class="pic" aria-hidden="true">
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><span class="url">claude.ai/download</span></div>
+            <div class="in">
+              <div class="cl-logo">✳</div>
+              <div class="fake-h">데스크톱에서 Claude를<br>만나보세요</div>
+              <div class="fake-btns"><span class="go">Windows<span class="ring"></span></span><span>macOS</span><span>Linux</span></div>
+            </div>
+          </div>
+          <span class="finger" style="left:42%;top:64%">👆</span>
+        </div>
+      </article>
+
+      <article class="step" id="s2">
+        <div>
+          <span class="no">STEP 2 · 2분</span>
+          <h2>받은 파일을 <em>두 번 누르세요</em></h2>
+          <ol>
+            <li>화면 오른쪽 위(또는 아래)에 받은 파일이 보여요. 안 보이면 <b>다운로드 폴더</b>를 열어요.</li>
+            <li><b>Claude</b>라고 적힌 설치 파일을 마우스로 <b>빠르게 두 번</b> 눌러요.</li>
+            <li>"이 앱이 변경하도록 허용할까요?"가 나오면 <b>예</b>를 눌러요.</li>
+            <li>이제 <b>기다리기만</b> 하면 저절로 설치돼요.</li>
+          </ol>
+          <div class="tip"><b>💡 맥을 쓰시나요?</b><br>받은 파일을 열고, 클로드 그림을 <b>Applications(응용 프로그램)</b> 폴더 쪽으로 끌어다 놓으면 끝이에요.</div>
+        </div>
+        <div class="pic" aria-hidden="true">
+          <div style="width:100%;max-width:360px">
+            <div class="file" style="margin:0 auto 22px;width:max-content">
+              <div class="doc"><div class="cl-logo">✳</div></div>
+              <small>Claude Setup</small>
+              <span class="dbl">두 번 딸깍!</span>
+            </div>
+            <div class="win"><div class="in">
+              <b style="font-size:.95rem">클로드 설치 중…</b>
+              <div class="prog"><i></i></div>
+              <span class="ok">✔ 설치 완료</span>
+            </div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step" id="s3">
+        <div>
+          <span class="no">STEP 3 · 1분</span>
+          <h2><em>구글 계정</em>으로 로그인</h2>
+          <ol>
+            <li>설치가 끝나면 클로드 앱이 저절로 열려요.</li>
+            <li><b>Google로 계속하기</b> 버튼을 눌러요.</li>
+            <li>내 구글 계정을 고르면 <b>로그인 끝!</b></li>
+          </ol>
+          <div class="tip"><b>💡 구글 계정이 없으면?</b><br>아래 칸에 자주 쓰는 이메일을 적고 <b>이메일로 계속하기</b>를 누르세요. 그 이메일로 온 로그인 링크를 누르면 됩니다.</div>
+        </div>
+        <div class="pic" aria-hidden="true">
+          <div class="win login">
+            <div class="in">
+              <div class="cl-logo" style="margin:0 auto">✳</div>
+              <div class="fake-h" style="text-align:center">Claude에 오신 것을 환영해요</div>
+              <div class="gbtn"><span class="g"></span>Google로 계속하기<span class="ring" style="border-radius:16px"></span></div>
+              <div class="mail">또는 이메일로 계속하기</div>
+            </div>
+          </div>
+          <span class="finger" style="left:62%;top:58%">👆</span>
+        </div>
+      </article>
+
+      <div class="done">
+        <div class="big">✓</div>
+        <div>
+          <h2>축하해요! 설치가 끝났어요</h2>
+          <ul>
+            <li>이제 바탕화면이나 시작 메뉴에서 <b>Claude</b>를 눌러 바로 열 수 있어요.</li>
+            <li>인터넷 창보다 빠르고, 다음 편부터 배울 <b>내 컴퓨터 파일 다루기</b>도 이 앱에서 해요.</li>
+            <li>작업 표시줄에 고정해 두면 더 편해요 (아이콘에서 마우스 오른쪽 → 작업 표시줄에 고정).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>자주 막히는 곳</h2><p>궁금한 질문을 누르면 답이 펼쳐져요.</p></div>
+      <div class="faq">
+        <details><summary>다운로드 버튼을 눌렀는데 아무 일도 안 일어나요</summary>
+          <div class="a">이미 받아져 있을 수 있어요. 키보드에서 <b>Ctrl + J</b>를 함께 누르면 받은 파일 목록이 열려요. 거기서 Claude 파일을 두 번 누르세요.</div></details>
+        <details><summary>"Windows의 PC 보호" 같은 파란 창이 떠요</summary>
+          <div class="a">공식 홈페이지(claude.ai)에서 받은 파일이라면 안심하셔도 돼요. 창에 <b>추가 정보</b> 글씨가 있으면 누르고 <b>실행</b>을 누르세요. 다른 사이트에서 받은 파일은 열지 마세요.</div></details>
+        <details><summary>맥(Mac)에서는 어떻게 하나요?</summary>
+          <div class="a">STEP 1에서 <b>macOS</b> 버튼을 누르고, 받은 파일을 열어 클로드 그림을 <b>Applications</b> 폴더로 끌어다 놓으세요. 처음 열 때 "열겠습니까?"라고 물으면 <b>열기</b>를 누르면 됩니다.</div></details>
+        <details><summary>돈 내야 하나요?</summary>
+          <div class="a">앱 설치와 기본 사용은 <b>무료</b>예요. 더 많이, 더 좋은 기능을 쓰고 싶을 때만 유료 요금제를 고르면 됩니다. 요금제 차이는 이 시리즈 뒤편에서 쉽게 알려 드릴게요.</div></details>
+        <details><summary>인터넷 창으로 쓰던 대화도 앱에서 보이나요?</summary>
+          <div class="a">네! 같은 계정으로 로그인하면 인터넷 창, 앱, 휴대폰 어디서든 <b>같은 대화 기록</b>이 보여요.</div></details>
+        <details><summary>휴대폰에도 깔 수 있나요?</summary>
+          <div class="a">네. 휴대폰의 <b>Play 스토어</b>(안드로이드)나 <b>App Store</b>(아이폰)에서 "Claude"를 찾아 설치하세요. 컴퓨터와 같은 계정으로 로그인하면 됩니다.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="links">
+        <a href="https://claude.ai/download" target="_blank" rel="noopener"><b>클로드 공식 다운로드 ↗</b><small>claude.ai/download · 여기서만 받으세요</small></a>
+        <a class="next" href="../ar/"><b>다음 편: 첫 질문 잘하는 법 →</b><small>클로드 사용법 시리즈는 AI 자료실에 계속 올라와요</small></a>
+      </div>
+      <div class="g-cta reveal">
+        <div>
+          <h2>클로드 사용법, 매일 쉽게 알려 드려요</h2>
+          <p>드림랩 카카오톡 채널을 추가하시면 새 사용법 자료와 무료특강 소식을 카톡으로 받아 보실 수 있어요.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_qHhpG" target="_blank" rel="noopener">채널 추가하고 소식받기</a>
+          <a class="btn btn-line" href="https://open.kakao.com/o/g3pg6Yqg" style="background:transparent;color:#fff;border-color:#fff" target="_blank" rel="noopener">오픈톡방 입장</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<div id="dock"></div>
+<script src="../js/site.js?v=20261125a"></script>
+<script>
+/* ───── 쇼츠를 올린 뒤 영상 주소의 11자리 ID만 여기에 넣으면 영상이 나와요 (예: 'M1g0cAbAKpg') ───── */
+var SHORTS_ID = 'h_jU-sz54zQ';
+(function(){
+  if (!SHORTS_ID) return;
+  document.getElementById('shorts').innerHTML = '<iframe src="https://www.youtube.com/embed/' + SHORTS_ID + '?rel=0" title="클로드 데스크톱 앱 설치 쇼츠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  var a = document.getElementById('yt-link'); a.href = 'https://youtube.com/shorts/' + SHORTS_ID; a.textContent = '유튜브에서 보기 ↗';
+})();
+</script>
+</body>
+</html>
