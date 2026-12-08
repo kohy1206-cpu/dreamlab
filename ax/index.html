@@ -36,14 +36,41 @@
   .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .hero-chips span { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 14px; font-size: .82rem; color: #fff; }
 
-  /* 오른쪽 그림: 일이 들어와서 자동으로 처리되는 흐름 */
-  .flowbox { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); border-radius: 22px; padding: 24px; display: grid; gap: 10px; }
-  .fstep { display: flex; align-items: center; gap: 14px; background: #fff; color: var(--brand-deep); border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: .95rem; box-shadow: 0 8px 18px rgba(0,0,0,.22); }
-  .fstep i { font-style: normal; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--blueprint); font-size: 1.15rem; flex: none; }
-  .fstep small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .78rem; }
-  .fstep.ai { background: var(--marker); }
-  .fstep.ai i { background: #fff; }
-  .farrow { text-align: center; color: var(--marker); font-size: .9rem; line-height: 1; }
+  /* 첫 화면 그림: 문의 → 가운데 AI → 세 갈래 처리 (반복 애니메이션) */
+  .hub { width: 100%; max-width: 480px; }
+  .hub svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .hub .ln { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 2; stroke-dasharray: 3 6; }
+  .hub .ln.on { stroke: var(--marker); animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -18; } }
+  .hub .pk { fill: var(--marker); filter: drop-shadow(0 0 6px rgba(255,216,77,.9)); opacity: 0; }
+  .hub .rays { transform-origin: 240px 200px; animation: spin 14s linear infinite; }
+  .hub.busy .rays { animation-duration: 2.2s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hub .rays line { stroke: var(--marker); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+  .hub .core { fill: #fff; } .hub.busy .core { fill: var(--marker); }
+  .hub .glow { fill: rgba(255,216,77,.18); transform-origin: 240px 200px; transform: scale(.6); opacity: 0; transition: all .5s; }
+  .hub.busy .glow { transform: scale(1); opacity: 1; animation: breathe 1s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.12); } }
+  .node rect { fill: #fff; opacity: .3; transition: opacity .4s; }
+  .node text { font-family: "Noto Sans KR", sans-serif; font-weight: 700; fill: var(--brand-deep); opacity: .45; transition: opacity .4s; }
+  .node .em { font-size: 20px; opacity: .5; }
+  .node.on rect { opacity: 1; } .node.on text { opacity: 1; }
+  .node.on rect { filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+  .node .ring { fill: none; stroke: var(--marker); stroke-width: 3; opacity: 0; }
+  .node.on .ring { animation: ring .7s ease-out; }
+  @keyframes ring { 0% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12); } }
+  .node .ring { transform-box: fill-box; transform-origin: center; }
+  .hub-label { font-family: "Noto Sans KR", sans-serif; font-weight: 800; font-size: 14px; fill: #fff; }
+  .hub-sub { font-family: "Noto Sans KR", sans-serif; font-weight: 500; font-size: 11px; fill: #c9d3ea; }
+  .done-bar { margin: 14px auto 0; width: max-content; max-width: 100%; background: var(--marker); color: var(--brand-deep); font-weight: 800; font-size: .95rem; padding: 11px 18px; border-radius: 14px; box-shadow: 0 6px 0 #d9b21f; opacity: 0; transform: translateY(12px) scale(.9); transition: all .45s cubic-bezier(.3,1.6,.5,1); }
+  .done-bar.on { opacity: 1; transform: none; }
+  .done-bar small { font-weight: 600; margin-left: 6px; }
+  .hub-head { display: flex; justify-content: space-between; color: #c9d3ea; font-size: .74rem; font-weight: 700; margin-bottom: 6px; }
+  .hub-head b { color: #fff; } .hub-head span { display: inline-flex; align-items: center; gap: 6px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: #2ee59d; animation: live 1.6s infinite; }
+  @keyframes live { 0% { box-shadow: 0 0 0 0 rgba(46,229,157,.6); } 70% { box-shadow: 0 0 0 8px rgba(46,229,157,0); } 100% { box-shadow: 0 0 0 0 rgba(46,229,157,0); } }
+  .hub { justify-self: center; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); border-radius: 22px; padding: 18px 18px 22px; }
+  @media (prefers-reduced-motion: reduce) { .hub *, .live { animation: none !important; transition: none !important; } }
   @media (max-width: 860px) { .ax-hero .wrap { grid-template-columns: 1fr; } }
 
   /* ---------- 강의 영역 ---------- */
@@ -69,6 +96,12 @@
   .case .ba b { display: block; font-size: .74rem; margin-bottom: 2px; }
   @media (max-width: 960px) { .cases { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 640px) { .cases { grid-template-columns: 1fr; } }
+
+  .case-img { margin: -4px -4px 4px; background: linear-gradient(160deg, #eef3fb, #fdf8e6); border-radius: 14px; padding: 8px; }
+  .case-img svg { display: block; width: 100%; height: auto; }
+  .case-img .t { font-family: var(--font-body); font-size: 10px; font-weight: 800; fill: #0f2350; }
+  .case-img .s { font-family: var(--font-body); font-size: 8.5px; font-weight: 600; fill: #46546b; }
+  .case-img text { font-family: var(--font-body); }
 
   /* ---------- 대상 ---------- */
   .whos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -117,12 +150,57 @@
           <span>바이브 코딩</span><span>마케팅 자동화</span><span>업무자동화 앱·웹</span><span>맞춤형 AI 자동화</span>
         </div>
       </div>
-      <div class="flowbox reveal" aria-label="문의가 들어오면 AI가 정리하고 사장님은 확인만 하는 흐름">
-        <div class="fstep"><i aria-hidden="true">📩</i><div>홈페이지 문의 도착<small>이름 · 연락처 · 원하는 품목</small></div></div>
-        <div class="farrow" aria-hidden="true">▼</div>
-        <div class="fstep ai"><i aria-hidden="true">🤖</i><div>AI가 자동으로 정리<small>고객 목록 기록 · 견적서 초안</small></div></div>
-        <div class="farrow" aria-hidden="true">▼</div>
-        <div class="fstep"><i aria-hidden="true">✅</i><div>사장님은 확인만<small>휴대폰 알림 → 보내기</small></div></div>
+      <div class="hub reveal" id="axB" role="img" aria-label="홈페이지 문의가 AI로 들어가면 고객 목록 기록, 견적서 초안, 사장님 알림으로 자동 처리되고 사장님은 확인만 하는 흐름">
+        <div class="hub-head"><span><i class="live"></i>AX 자동화</span><b>시스템 가동 중</b></div>
+        <svg viewBox="0 0 480 400" aria-hidden="true">
+          <!-- 선 -->
+          <path class="ln" id="pIn"  d="M120 200 C 160 200, 175 200, 205 200"/>
+          <path class="ln" id="pO1" d="M275 190 C 320 150, 330 95, 345 90"/>
+          <path class="ln" id="pO2" d="M278 200 C 300 200, 320 200, 345 200"/>
+          <path class="ln" id="pO3" d="M275 210 C 320 250, 330 305, 345 310"/>
+          <!-- 가운데 AI -->
+          <circle class="glow" cx="240" cy="200" r="62"/>
+          <g class="rays">
+            <line x1="240" y1="146" x2="240" y2="134"/><line x1="240" y1="254" x2="240" y2="266"/>
+            <line x1="186" y1="200" x2="174" y2="200"/><line x1="294" y1="200" x2="306" y2="200"/>
+            <line x1="202" y1="162" x2="193" y2="153"/><line x1="278" y1="238" x2="287" y2="247"/>
+            <line x1="278" y1="162" x2="287" y2="153"/><line x1="202" y1="238" x2="193" y2="247"/>
+          </g>
+          <circle class="core" cx="240" cy="200" r="38"/>
+          <text x="240" y="211" text-anchor="middle" font-size="30">🤖</text>
+          <text class="hub-label" x="240" y="290" text-anchor="middle">AI가 자동으로 정리</text>
+          <!-- 들어오는 문의 -->
+          <g class="node" id="nIn">
+            <rect class="ring" x="0" y="160" width="120" height="80" rx="16"/>
+            <rect x="0" y="160" width="120" height="80" rx="16"/>
+            <text class="em" x="60" y="190" text-anchor="middle">📩</text>
+            <text x="60" y="214" text-anchor="middle" font-size="13">홈페이지 문의</text>
+            <text x="60" y="230" text-anchor="middle" font-size="10.5" font-weight="500">이름 · 연락처 · 품목</text>
+          </g>
+          <!-- 나가는 할 일 -->
+          <g class="node" id="n1">
+            <rect class="ring" x="345" y="60" width="135" height="60" rx="14"/>
+            <rect x="345" y="60" width="135" height="60" rx="14"/>
+            <text class="em" x="368" y="98" text-anchor="middle">📋</text>
+            <text x="388" y="95" font-size="12.5">고객 목록 기록</text>
+          </g>
+          <g class="node" id="n2">
+            <rect class="ring" x="345" y="170" width="135" height="60" rx="14"/>
+            <rect x="345" y="170" width="135" height="60" rx="14"/>
+            <text class="em" x="368" y="208" text-anchor="middle">🧾</text>
+            <text x="388" y="205" font-size="12.5">견적서 초안</text>
+          </g>
+          <g class="node" id="n3">
+            <rect class="ring" x="345" y="280" width="135" height="60" rx="14"/>
+            <rect x="345" y="280" width="135" height="60" rx="14"/>
+            <text class="em" x="368" y="318" text-anchor="middle">📱</text>
+            <text x="388" y="315" font-size="12.5">사장님께 알림</text>
+          </g>
+          <!-- 움직이는 빛 -->
+          <circle class="pk" id="kIn" r="6"/><circle class="pk" id="k1" r="6"/><circle class="pk" id="k2" r="6"/><circle class="pk" id="k3" r="6"/>
+        </svg>
+        <div class="done-bar" id="axBdone">✅ 사장님은 확인만<small>→ 보내기</small></div>
+      </div>
       </div>
     </div>
   </section>
@@ -172,36 +250,42 @@
       </div>
       <div class="cases">
         <article class="case reveal">
+          <div class="case-img"><svg viewBox="0 0 300 160" role="img" aria-label="제품 정보를 넣으면 카드뉴스와 게시글 문구가 함께 만들어지는 그림"><rect x="14" y="22" width="96" height="116" rx="10" fill="#fff" stroke="#d6dde0" /><rect x="26" y="34" width="72" height="50" rx="6" fill="#e9eef8"/><text x="62" y="66" text-anchor="middle" font-size="22">📷</text><text x="26" y="102" class="t">제품명</text><rect x="26" y="108" width="60" height="6" rx="3" fill="#d6dde0"/><rect x="26" y="120" width="44" height="6" rx="3" fill="#d6dde0"/><path d="M118 80 h22" stroke="#2350b0" stroke-width="3" stroke-linecap="round"/><path d="M134 72 l9 8 -9 8" fill="none" stroke="#2350b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-6 200 80)"><rect x="160" y="26" width="74" height="96" rx="10" fill="#fff" stroke="#d6dde0" /><rect x="166" y="32" width="62" height="44" rx="5" fill="#ffd84d"/><text x="197" y="60" text-anchor="middle" font-size="18">🛍️</text><rect x="168" y="84" width="54" height="6" rx="3" fill="#2350b0"/><rect x="168" y="96" width="40" height="6" rx="3" fill="#d6dde0"/></g><rect x="214" y="40" width="74" height="96" rx="10" fill="#fff" stroke="#d6dde0" /><rect x="220" y="46" width="62" height="44" rx="5" fill="#2350b0"/><text x="251" y="74" text-anchor="middle" font-size="13" fill="#fff" font-weight="800">NEW</text><rect x="222" y="98" width="54" height="6" rx="3" fill="#d6dde0"/><rect x="222" y="110" width="46" height="6" rx="3" fill="#d6dde0"/><rect x="222" y="122" width="34" height="6" rx="3" fill="#d6dde0"/><text x="251" y="152" text-anchor="middle" class="s">카드뉴스 + 게시글</text></svg></div>
           <span class="tag">콘텐츠 제작 자동화</span>
           <h3>카드뉴스와 게시글 한 번에</h3>
           <p>제품명·사진·특징을 한 번 넣으면 카드뉴스 초안과 게시글 문구가 함께 나옵니다. 담당자는 게시 전에 내용과 이미지를 확인합니다.</p>
           <div class="ba"><div class="b"><b>지금은</b>제품마다 문구 쓰고 디자인까지 따로</div><div class="a"><b>자동화하면</b>초안을 받아 확인하고 고치기만</div></div>
         </article>
         <article class="case reveal" data-delay="1">
+          <div class="case-img"><svg viewBox="0 0 300 160" role="img" aria-label="새 문의가 고객 목록에 기록되고 견적서가 만들어지는 그림"><rect x="12" y="18" width="150" height="124" rx="10" fill="#fff" stroke="#d6dde0" /><text x="24" y="38" class="t">고객 목록</text><rect x="22" y="48" width="130" height="16" rx="4" fill="#fff6cc"/><rect x="22" y="70" width="130" height="16" rx="4" fill="#f3f4f7"/><rect x="22" y="92" width="130" height="16" rx="4" fill="#f3f4f7"/><rect x="22" y="114" width="130" height="16" rx="4" fill="#f3f4f7"/><text x="28" y="60" class="s" fill="#0f2350">📩 새 문의 · 홍OO</text><rect x="118" y="51" width="28" height="10" rx="5" fill="#e5484d"/><text x="132" y="59" text-anchor="middle" font-size="7" fill="#fff" font-weight="800">NEW</text><rect x="28" y="75" width="70" height="6" rx="3" fill="#d6dde0"/><rect x="28" y="97" width="78" height="6" rx="3" fill="#d6dde0"/><rect x="28" y="119" width="60" height="6" rx="3" fill="#d6dde0"/><path d="M170 80 h22" stroke="#2350b0" stroke-width="3" stroke-linecap="round"/><path d="M186 72 l9 8 -9 8" fill="none" stroke="#2350b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="206" y="14" width="82" height="132" rx="10" fill="#fff" stroke="#d6dde0" /><text x="247" y="34" text-anchor="middle" class="t">견적서</text><rect x="216" y="44" width="62" height="6" rx="3" fill="#2350b0"/><rect x="216" y="58" width="50" height="6" rx="3" fill="#d6dde0"/><rect x="216" y="70" width="56" height="6" rx="3" fill="#d6dde0"/><rect x="216" y="82" width="44" height="6" rx="3" fill="#d6dde0"/><line x1="216" y1="98" x2="278" y2="98" stroke="#d6dde0"/><text x="216" y="114" class="s">합계</text><text x="278" y="114" text-anchor="end" class="t" fill="#2350b0">₩</text><rect x="226" y="122" width="42" height="14" rx="7" fill="#ffd84d"/><text x="247" y="132" text-anchor="middle" font-size="8" font-weight="800" fill="#0f2350">자동 완성</text></svg></div>
           <span class="tag">고객 관리</span>
           <h3>고객 문의와 견적 관리</h3>
           <p>홈페이지 문의가 들어오면 고객 목록에 기록하고 담당자에게 알립니다. 품목과 수량을 입력하면 기존 가격표를 기준으로 회사 양식의 견적서를 만드는 일도 연결할 수 있습니다.</p>
           <div class="ba"><div class="b"><b>지금은</b>문의 놓치고, 견적서는 매번 손으로</div><div class="a"><b>자동화하면</b>문의는 바로 알림, 견적서는 양식대로</div></div>
         </article>
         <article class="case reveal" data-delay="2">
+          <div class="case-img"><svg viewBox="0 0 300 160" role="img" aria-label="조건에 맞는 새 매물과 가격이 바뀐 매물이 원문 링크와 함께 알림으로 오는 그림"><rect x="12" y="14" width="276" height="132" rx="10" fill="#fff" stroke="#d6dde0" /><text x="24" y="34" class="t">🔔 오늘 바뀐 매물</text><text x="276" y="34" text-anchor="end" class="s">수원 · 5억 이하</text><rect x="22" y="44" width="256" height="26" rx="6" fill="#fff6cc"/><text x="30" y="61" class="s" fill="#16233a">🏠 푸른아파트 84㎡</text><text x="196" y="61" text-anchor="end" class="s" font-weight="800" fill="#e5484d">5.2억 → 4.9억</text><rect x="204" y="50" width="40" height="14" rx="7" fill="#e5484d"/><text x="224" y="60" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">가격 ↓</text><text x="266" y="62" text-anchor="middle" font-size="11">🔗</text><rect x="22" y="76" width="256" height="26" rx="6" fill="#f3f4f7"/><text x="30" y="93" class="s" fill="#16233a">🏢 하늘오피스텔 59㎡</text><text x="196" y="93" text-anchor="end" class="s" font-weight="800" fill="#2350b0">2.1억</text><rect x="204" y="82" width="40" height="14" rx="7" fill="#2350b0"/><text x="224" y="92" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">NEW</text><text x="266" y="94" text-anchor="middle" font-size="11">🔗</text><rect x="22" y="108" width="256" height="26" rx="6" fill="#f3f4f7"/><text x="30" y="125" class="s" fill="#16233a">🏠 숲속빌라 72㎡</text><text x="196" y="125" text-anchor="end" class="s" font-weight="800" fill="#9aa3b2">3.0억</text><text x="266" y="126" text-anchor="middle" font-size="11">🔗</text></svg></div>
           <span class="tag">정보 모니터링</span>
           <h3>부동산 매물 모니터링</h3>
           <p>지역·예산·면적을 정해 두면 새로 나온 매물과 가격이 바뀐 매물을 골라 알려줍니다. 매일 같은 조건을 검색하는 대신, 달라진 가격과 원문 링크를 한눈에 비교합니다.</p>
           <div class="ba"><div class="b"><b>지금은</b>매일 같은 조건으로 다시 검색</div><div class="a"><b>자동화하면</b>바뀐 매물만 모아서 알림</div></div>
         </article>
         <article class="case reveal">
+          <div class="case-img"><svg viewBox="0 0 300 160" role="img" aria-label="금액권 사용 금액을 입력하면 남은 금액이 계산되어 고객에게 메시지로 가는 그림"><rect x="12" y="30" width="120" height="92" rx="10" fill="#fff" stroke="#d6dde0" /><rect x="12" y="30" width="120" height="34" rx="10" fill="#ff8fb1"/><text x="72" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">✂️ 금액권</text><text x="24" y="84" class="s">사용</text><text x="120" y="84" text-anchor="end" class="t" fill="#e5484d">-30,000</text><text x="24" y="106" class="s">남은 금액</text><text x="120" y="106" text-anchor="end" class="t" fill="#2350b0">70,000</text><path d="M140 80 h22" stroke="#2350b0" stroke-width="3" stroke-linecap="round"/><path d="M156 72 l9 8 -9 8" fill="none" stroke="#2350b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="182" y="6" width="104" height="148" rx="16" fill="#16233a"/><rect x="188" y="14" width="92" height="132" rx="10" fill="#f3f4f7"/><rect x="192" y="26" width="82" height="58" rx="8" fill="#ffd84d"/><text x="198" y="42" font-size="8.5" font-weight="700" fill="#0f2350">OO헤어입니다 😊</text><text x="198" y="56" font-size="8.5" fill="#0f2350">오늘 3만원 사용</text><text x="198" y="70" font-size="8.5" font-weight="800" fill="#0f2350">남은 금액 7만원</text><rect x="206" y="92" width="62" height="30" rx="8" fill="#fff"/><rect x="212" y="100" width="48" height="6" rx="3" fill="#d6dde0"/><rect x="212" y="110" width="34" height="6" rx="3" fill="#d6dde0"/><text x="234" y="140" text-anchor="middle" font-size="7.5" fill="#46546b">자동 전송</text></svg></div>
           <span class="tag">미용실</span>
           <h3>고객 대화와 금액권 차감 알림</h3>
           <p>고객별 상담 내용과 시술 기록을 남겨 두고, 금액권을 사용하면 남은 금액을 자동으로 계산해 고객에게 안내 메시지를 보냅니다.</p>
           <div class="ba"><div class="b"><b>지금은</b>장부 보고 잔액 계산, 문자 따로 작성</div><div class="a"><b>자동화하면</b>사용 금액만 입력하면 차감·안내까지</div></div>
         </article>
         <article class="case reveal" data-delay="1">
+          <div class="case-img"><svg viewBox="0 0 300 160" role="img" aria-label="배달 완료 사진을 올리면 주문한 고객 휴대폰으로 사진과 감사 메시지가 가는 그림"><rect x="12" y="28" width="110" height="104" rx="10" fill="#fff" stroke="#d6dde0" /><rect x="22" y="38" width="90" height="66" rx="8" fill="#fde7ef"/><text x="67" y="82" text-anchor="middle" font-size="34">💐</text><text x="67" y="122" text-anchor="middle" class="s">📷 배달 완료 사진</text><path d="M130 80 h22" stroke="#2350b0" stroke-width="3" stroke-linecap="round"/><path d="M146 72 l9 8 -9 8" fill="none" stroke="#2350b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="176" y="6" width="104" height="148" rx="16" fill="#16233a"/><rect x="182" y="14" width="92" height="132" rx="10" fill="#f3f4f7"/><rect x="186" y="24" width="72" height="56" rx="8" fill="#fde7ef"/><text x="222" y="62" text-anchor="middle" font-size="26">💐</text><rect x="192" y="86" width="82" height="40" rx="8" fill="#ffd84d"/><text x="198" y="102" font-size="8.5" font-weight="800" fill="#0f2350">배달 완료됐어요!</text><text x="198" y="116" font-size="8.5" fill="#0f2350">감사합니다 🌷</text><text x="228" y="140" text-anchor="middle" font-size="7.5" fill="#46546b">고객에게 자동 전송</text></svg></div>
           <span class="tag">꽃집</span>
           <h3>배달 완료 인증샷 보내기</h3>
           <p>배달을 마치고 사진을 올리면 주문한 고객에게 맞춰 완료 인증샷과 감사 메시지가 전송됩니다.</p>
           <div class="ba"><div class="b"><b>지금은</b>주문마다 사진 찾아 한 명씩 전송</div><div class="a"><b>자동화하면</b>사진만 올리면 해당 고객에게 자동 전송</div></div>
         </article>
         <article class="case reveal" data-delay="2">
+          <div class="case-img"><svg viewBox="0 0 300 160" role="img" aria-label="예약 확인, 재방문 안내, 리뷰 요청, 매출 정리를 하나씩 자동으로 켜는 그림"><rect x="12" y="12" width="276" height="136" rx="10" fill="#fff" stroke="#d6dde0" /><text x="24" y="32" class="t">매일 반복하는 일</text><text x="276" y="32" text-anchor="end" class="s">자동으로 바꾸기</text><rect x="22" y="42" width="256" height="20" rx="6" fill="#f3f4f7"/><text x="32" y="56" class="s" fill="#16233a">예약 확인 문자</text><rect x="240" y="46" width="28" height="12" rx="6" fill="#1f9d55"/><circle cx="262" cy="52" r="5" fill="#fff"/><rect x="22" y="67" width="256" height="20" rx="6" fill="#f3f4f7"/><text x="32" y="81" class="s" fill="#16233a">재방문 안내</text><rect x="240" y="71" width="28" height="12" rx="6" fill="#1f9d55"/><circle cx="262" cy="77" r="5" fill="#fff"/><rect x="22" y="92" width="256" height="20" rx="6" fill="#f3f4f7"/><text x="32" y="106" class="s" fill="#16233a">리뷰 요청</text><rect x="240" y="96" width="28" height="12" rx="6" fill="#1f9d55"/><circle cx="262" cy="102" r="5" fill="#fff"/><rect x="22" y="117" width="256" height="20" rx="6" fill="#f3f4f7"/><text x="32" y="131" class="s" fill="#16233a">매출 정리</text><rect x="240" y="121" width="28" height="12" rx="6" fill="#c7cfdc"/><circle cx="246" cy="127" r="5" fill="#fff"/></svg></div>
           <span class="tag">우리 가게 맞춤</span>
           <h3>사장님 업무도 바꿀 수 있어요</h3>
           <p>예약 확인, 재방문 안내, 리뷰 요청, 매출 정리처럼 매일 반복하는 일이라면 무엇이든 자동화 후보가 됩니다.</p>
@@ -255,5 +339,35 @@
 <footer id="site-foot"></footer>
 <div id="dock"></div>
 <script src="../js/site.js?v=20261208e"></script>
+<script>
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 첫 화면 흐름 애니메이션 */
+(function () {
+  var hub = document.getElementById("axB"), $ = function (id) { return document.getElementById(id); };
+  var lines = { in: $("pIn"), o1: $("pO1"), o2: $("pO2"), o3: $("pO3") };
+  var nodes = [$("nIn"), $("n1"), $("n2"), $("n3")], done = $("axBdone");
+  function reset() { hub.classList.remove("busy"); nodes.forEach(function (n) { n.classList.remove("on"); }); Object.keys(lines).forEach(function (k) { lines[k].classList.remove("on"); }); done.classList.remove("on"); }
+  if (reduce) { nodes.forEach(function (n) { n.classList.add("on"); }); hub.classList.add("busy"); done.classList.add("on"); return; }
+  /* 점 하나가 선을 따라 이동 */
+  function travel(path, dot, ms, then) {
+    var len = path.getTotalLength(), t0 = null; dot.style.opacity = 1; path.classList.add("on");
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, p = path.getPointAtLength(len * e);
+      dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+      if (k < 1) requestAnimationFrame(step); else { dot.style.opacity = 0; then && then(); } }
+    requestAnimationFrame(step);
+  }
+  function run() {
+    reset();
+    setTimeout(function () { nodes[0].classList.add("on"); }, 400);
+    setTimeout(function () { travel(lines.in, $("kIn"), 800, function () { hub.classList.add("busy"); }); }, 1100);
+    setTimeout(function () { travel(lines.o1, $("k1"), 800, function () { nodes[1].classList.add("on"); }); }, 2700);
+    setTimeout(function () { travel(lines.o2, $("k2"), 800, function () { nodes[2].classList.add("on"); }); }, 3300);
+    setTimeout(function () { travel(lines.o3, $("k3"), 800, function () { nodes[3].classList.add("on"); }); }, 3900);
+    setTimeout(function () { done.classList.add("on"); }, 5000);
+    setTimeout(run, 9400);
+  }
+  run();
+})();
+</script>
 </body>
 </html>

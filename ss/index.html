@@ -238,7 +238,10 @@
   .final .btn-row { justify-content: center; }
   .final .btn-line { background: transparent; color: #fff; border-color: #fff; }
   /* ---------- 영상 ---------- */
-  .vid-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: center; }
+  .vid-grid { display: grid; grid-template-columns: 1fr; gap: 28px; justify-items: center; text-align: center; }
+  .vid-grid .vid { width: 100%; max-width: 1040px; }
+  .vid-grid .vid-txt { max-width: 36em; margin-left: auto; margin-right: auto; }
+  .vid-play { transform: scale(1.35); } .vid:hover .vid-play { transform: scale(1.5) !important; }
   .vid { position: relative; display: block; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 40px rgba(15,35,80,.25); transition: transform .3s; }
   .vid:hover { transform: translateY(-4px); }
   .vid img { width: 100%; height: 100%; object-fit: cover; }
@@ -249,6 +252,27 @@
   .vid-grid h2 { margin: 10px 0 14px; }
   .vid-txt { color: var(--ink-soft); margin-bottom: 22px; }
   @media (max-width: 860px) { .vid-grid { grid-template-columns: 1fr; gap: 26px; } }
+  /* ---------- 쇼핑쇼츠란 (실제 화면 예시) ---------- */
+  .how { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 14px; align-items: start; }
+  .how-step { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+  .how-phone { position: relative; border-radius: 26px; overflow: hidden; border: 6px solid #111; background: #111; box-shadow: 0 14px 30px rgba(15,35,80,.22); aspect-ratio: 480/936; }
+  .how-phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .how-tap { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; border: 4px solid var(--marker); background: rgba(255,216,77,.35); box-shadow: 0 0 0 4px rgba(0,0,0,.25); animation: howtap 1.6s ease-out infinite; }
+  .how-tap::after { content: "👆"; position: absolute; left: 22px; top: 18px; font-size: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+  @keyframes howtap { 0% { transform: scale(.7); } 50% { transform: scale(1.1); } 100% { transform: scale(.7); } }
+  .how-step > b { font-size: 1rem; line-height: 1.45; margin-top: 6px; }
+  .how-step > b i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--yt); color: #fff; font-size: .82rem; margin-right: 6px; vertical-align: 2px; }
+  .how-step > p { color: var(--ink-soft); font-size: .86rem; margin: 0; }
+  .how-arrow { align-self: center; margin-top: -60px; font-size: 1.8rem; font-weight: 800; color: var(--yt); }
+  .how-coin { aspect-ratio: 480/936; border-radius: 26px; background: linear-gradient(160deg, #0f2350, #2350b0); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px; box-shadow: 0 14px 30px rgba(15,35,80,.22); }
+  .how-coin span { width: 74px; height: 74px; border-radius: 50%; background: var(--marker); color: var(--brand-deep); display: grid; place-items: center; font-size: 2.1rem; font-weight: 800; box-shadow: 0 6px 0 #d9b21f; animation: bob 2.4s ease-in-out infinite; }
+  .how-coin small { color: #c9d3ea; font-weight: 700; margin-top: 10px; }
+  .how-coin b { font-family: var(--font-display); font-size: 3rem; color: var(--marker); line-height: 1; }
+  .how-coin p { color: #e7ecf7; font-size: .9rem; margin: 4px 0 0; }
+  .how-note { margin-top: 22px; text-align: center; font-size: .8rem; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { .how-tap, .how-coin span { animation: none; } }
+  @media (max-width: 960px) { .how { grid-template-columns: 1fr 1fr; gap: 26px 18px; } .how-arrow { display: none; } }
+  @media (max-width: 520px) { .how { gap: 24px 12px; } .how-step > b { font-size: .9rem; } .how-tap { width: 34px; height: 34px; margin: -17px 0 0 -17px; } .how-tap::after { font-size: 22px; left: 16px; top: 12px; } .how-coin b { font-size: 2.2rem; } .how-coin span { width: 54px; height: 54px; font-size: 1.5rem; } }
 </style>
 </head>
 <body>
@@ -293,6 +317,56 @@
         <span class="coin c3" data-step="3">③ 수수료 9%~<small>내 통장에 쏙</small></span>
         <img class="lamp" src="../img/genie-lamp.webp" width="255" height="456" alt="">
       </div>
+    </div>
+  </section>
+
+  <!-- 영상 -->
+  <section class="section">
+    <div class="wrap vid-grid">
+      <a class="vid reveal" href="https://youtu.be/M1g0cAbAKpg" target="_blank" rel="noopener" aria-label="유튜브에서 쇼핑쇼츠 영상 보기"><img src="../img/yt-thumb.jpg" width="1280" height="720" alt="유튜브 영상 썸네일: 쇼핑쇼츠로 돈 벌기" loading="lazy"><span class="vid-play" aria-hidden="true"></span><span class="vid-watch">영상 바로 보기</span></a>
+      <div class="reveal" data-delay="1">
+        <p class="eyebrow">영상으로 먼저 확인하세요</p>
+        <h2>쇼핑쇼츠, 정말 돈이 될까?</h2>
+        <p class="vid-txt">캡컷(CapCut)으로 쇼핑쇼츠를 만들어 수익을 내는 방법, 지니쌤이 영상으로 먼저 알려 드립니다. 부트캠프를 신청하기 전에 직접 보고 판단하세요.</p>
+        <a class="btn btn-yt" href="https://youtu.be/M1g0cAbAKpg" target="_blank" rel="noopener">유튜브에서 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 쇼핑쇼츠란 -->
+  <section class="section blueprint-bg" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">유튜브 쇼핑쇼츠가 뭔가요?</p>
+        <h2>영상을 보다가 <span class="mark">링크를 누르면</span>, 판매 수수료가 나에게</h2>
+        <p>쇼츠 영상에 제품을 태그해 두면, 시청자가 영상을 보다가 링크를 눌러 쿠팡에서 바로 삽니다. 판매와 배송은 쿠팡이 하고, 나는 판매 금액의 9%~ 수수료를 받습니다.</p>
+      </div>
+      <ol class="how">
+        <li class="how-step reveal">
+          <div class="how-phone"><img src="../img/ss-how1.webp" width="480" height="936" alt="쇼핑쇼츠 영상 왼쪽 아래에 제품 사진과 쇼핑하기 버튼이 보이는 화면" loading="lazy"><span class="how-tap" style="left:10.7%;top:66.6%"></span></div>
+          <b><i>1</i>쇼츠를 보다가 ‘쇼핑하기’ 클릭</b>
+          <p>영상에 태그된 제품이 화면에 함께 떠요.</p>
+        </li>
+        <li class="how-arrow" aria-hidden="true">➜</li>
+        <li class="how-step reveal" data-delay="1">
+          <div class="how-phone"><img src="../img/ss-how2.webp" width="480" height="936" alt="영상 아래에 태그된 제품 목록과 자세히 보기 버튼이 나온 화면" loading="lazy"><span class="how-tap" style="left:61%;top:69.5%"></span></div>
+          <b><i>2</i>제품 목록에서 ‘자세히 보기’</b>
+          <p>영상 속 제품과 가격이 한눈에 보여요.</p>
+        </li>
+        <li class="how-arrow" aria-hidden="true">➜</li>
+        <li class="how-step reveal" data-delay="2">
+          <div class="how-phone"><img src="../img/ss-how3.webp" width="480" height="936" alt="쿠팡 제품 페이지에서 바로구매 버튼이 보이는 화면" loading="lazy"><span class="how-tap" style="left:74%;top:94.1%"></span></div>
+          <b><i>3</i>쿠팡으로 이동해 ‘바로구매’</b>
+          <p>결제·배송·교환은 모두 쿠팡이 맡아요.</p>
+        </li>
+        <li class="how-arrow" aria-hidden="true">➜</li>
+        <li class="how-step how-money reveal" data-delay="3">
+          <div class="how-coin"><span>₩</span><small>판매 수수료</small><b>9%~</b><p>판매 금액의 9%부터<br>내 통장으로!</p></div>
+          <b><i>4</i>구매가 일어나면 수수료가 나에게</b>
+          <p>재고도, 배송도, 고객 응대도 필요 없어요.</p>
+        </li>
+      </ol>
+      <p class="how-note">※ 실제 쇼핑쇼츠 화면 예시입니다. 수수료율은 제품과 제휴 프로그램에 따라 다릅니다.</p>
     </div>
   </section>
 
@@ -465,19 +539,6 @@
     </div>
   </section>
 
-  <!-- 영상 -->
-  <section class="section">
-    <div class="wrap vid-grid">
-      <a class="vid reveal" href="https://youtu.be/M1g0cAbAKpg" target="_blank" rel="noopener" aria-label="유튜브에서 쇼핑쇼츠 영상 보기"><img src="../img/yt-thumb.jpg" width="1280" height="720" alt="유튜브 영상 썸네일: 쇼핑쇼츠로 돈 벌기" loading="lazy"><span class="vid-play" aria-hidden="true"></span><span class="vid-watch">영상 바로 보기</span></a>
-      <div class="reveal" data-delay="1">
-        <p class="eyebrow">영상으로 먼저 확인하세요</p>
-        <h2>쇼핑쇼츠, 정말 돈이 될까?</h2>
-        <p class="vid-txt">캡컷(CapCut)으로 쇼핑쇼츠를 만들어 수익을 내는 방법, 지니쌤이 영상으로 먼저 알려 드립니다. 부트캠프를 신청하기 전에 직접 보고 판단하세요.</p>
-        <a class="btn btn-yt" href="https://youtu.be/M1g0cAbAKpg" target="_blank" rel="noopener">유튜브에서 보기</a>
-      </div>
-    </div>
-  </section>
-
   <!-- 7일 플랜 -->
   <section class="section blueprint-bg">
     <div class="wrap">
@@ -516,7 +577,6 @@
           <p class="total">특전 가치 합계 <del>363만원</del></p>
           <div class="big">69<small>만원</small></div>
           <p class="sub">카카오 스토어 카드 결제 · 무이자 5개월 시 <b>월 13.8만원</b></p>
-          <span class="cash">현금 결제 시 59만원 (현금영수증 가능)</span>
         </div>
         <div class="btns">
           <a class="btn btn-kakao js-store" href="#" target="_blank" rel="noopener">카카오 스토어에서 신청</a>
