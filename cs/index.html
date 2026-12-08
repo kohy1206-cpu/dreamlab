@@ -79,6 +79,16 @@
   .lms-line { text-align: center; margin-top: 30px; font-family: var(--font-display); font-size: clamp(1.1rem, 2.6vw, 1.35rem); font-weight: 700; }
   @media (max-width: 700px) { .lms { grid-template-columns: 1fr; } .lms .c { width: 240px; } .lms .c1 { margin: 0 0 -40px; } .lms .c2 { margin: -40px 0 0; } .pillars { grid-template-columns: 1fr; } }
 
+  /* 무료특강 자료 그림 (베이지 일러스트) */
+  .pic { margin: 0; background: #f6f1e8; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 26px rgba(15,35,80,.1); border: 1px solid #ebe3d6; }
+  .pic img { display: block; width: 100%; height: auto; }
+  .lms-pic { max-width: 640px; margin: 0 auto; }
+  .pipe-pic { max-width: 760px; margin: 0 auto 26px; }
+  .wk.has-pic { grid-template-columns: 120px 1fr 170px; align-items: center; }
+  .wk-pic { width: 170px; height: auto; border-radius: 12px; background: #f6f1e8; mix-blend-mode: multiply; }
+  @media (max-width: 760px) { .wk.has-pic { grid-template-columns: 90px 1fr; } .wk-pic { grid-column: 1 / -1; justify-self: center; width: 200px; } }
+  @media (max-width: 600px) { .wk.has-pic { grid-template-columns: 1fr; } }
+
   /* ---------- 함께 짓습니다 ---------- */
   .together { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .tg { border-radius: 22px; padding: 30px; }
@@ -226,12 +236,7 @@
   <!-- 진입장벽 -->
   <section class="section">
     <div class="wrap wall">
-      <div class="wall-bricks reveal" aria-hidden="true">
-        <span class="h">Zoom 설정</span><span class="h">OBS 송출</span>
-        <span>영상 편집</span><span>자막 넣기</span><span>썸네일</span>
-        <span class="h">세일즈 퍼널</span><span class="h">마케팅 자동화</span>
-        <span>랜딩페이지</span><span>고객 DB</span><span>결제 연결</span>
-      </div>
+      <figure class="pic wall-pic reveal"><img src="../img/cs-wall.webp" width="620" height="599" alt="Zoom, 영상 편집, 코딩, 마케팅 퍼널 아이콘이 새겨진 높은 돌벽 앞에서 책을 든 사람이 고민하는 그림" loading="lazy"></figure>
       <div class="reveal" data-delay="1">
         <p class="eyebrow">이런 강사님을 위한 컨설팅입니다</p>
         <h2>알려 드릴 노하우는 있는데,<br>강의는 어떻게 열어야 할까요?</h2>
@@ -249,11 +254,7 @@
         <p class="eyebrow">Lector Master System</p>
         <h2>고기 잡는 법을 넘어, <span class="mark">그물을 쳐 드리는</span> 서비스</h2>
       </div>
-      <div class="lms reveal">
-        <div class="c c1"><div><b>4주<br>마스터 코스</b><small>Training</small></div></div>
-        <div class="core"><div>Lector<br><span>Master</span><br>System</div></div>
-        <div class="c c2"><div><b>1:1 기술<br>밀착 코칭</b><small>Service</small></div></div>
-      </div>
+      <figure class="pic lms-pic reveal"><img src="../img/cs-lms.webp" width="640" height="430" alt="4주 마스터 코스와 1:1 기술 밀착 코칭이 겹치는 가운데에 Lector Master System이 있는 그림" loading="lazy"></figure>
       <div class="pillars">
         <div class="pillar reveal"><b>1:1 맞춤형 커리큘럼</b><p>강점 진단과 최적화 경로 설계로 나만의 강의 방향을 잡습니다.</p></div>
         <div class="pillar reveal" data-delay="1"><b>실전형 퍼널 세팅</b><p>이론이 아닌, 실제로 작동하는 세일즈 머신을 구축합니다.</p></div>
@@ -270,6 +271,7 @@
         <p class="eyebrow">단순히 가르치지 않습니다</p>
         <h2>‘함께’ 짓습니다</h2>
       </div>
+      <figure class="pic pipe-pic reveal"><img src="../img/cs-pipeline.webp" width="760" height="524" alt="초기 세팅은 전문가가 대신하고 운영은 함께 익혀, 두 파이프라인이 완성된 기계로 모이는 그림" loading="lazy"></figure>
       <div class="together">
         <div class="tg dfy reveal"><small>초기 세팅 · DONE-FOR-YOU</small><h3>전문가가 직접 세팅</h3><p>홈페이지, SNS, 퍼널의 기초 공사는 전문가가 완료합니다. 여러분은 확인하고 컨펌만 하세요.</p></div>
         <div class="tg dwy reveal" data-delay="1"><small>운영 습득 · DONE-WITH-YOU</small><h3>자생력(Self-Reliance)</h3><p>평생 의존하는 것이 아니라, 완성된 기계를 직접 운전하는 법을 전수합니다.</p></div>
@@ -287,10 +289,10 @@
         <p>1~4주는 자산을 짓는 마스터 코스, 5~7주는 혼자 운영할 수 있게 만드는 기술 독립 훈련입니다.</p>
       </div>
       <div class="weeks">
-        <article class="wk reveal"><div class="no"><small>WEEK</small><b>1</b></div><div><h3>퍼스널 브랜딩 &amp; 기획 <span class="phase">기획</span></h3><ul><li>1:1 상담을 통한 강점 발굴</li><li>본인 콘텐츠의 강의 사업성 타진</li><li>브랜드 네이밍, 로고, 채널아트 제작 컨셉 회의</li></ul></div></article>
-        <article class="wk reveal"><div class="no"><small>WEEK</small><b>2</b></div><div><h3>채널 세팅 (Setup by Pro) <span class="phase">구축</span></h3><ul><li>블로그, 유튜브, 인스타, 쓰레드 최적화 세팅</li><li>전문가가 직접 분석 후 ‘실제 세팅’ 대행</li><li>나의 찐팬을 모으는 랜딩 페이지 제작</li></ul></div></article>
-        <article class="wk reveal"><div class="no"><small>WEEK</small><b>3</b></div><div><h3>세일즈 퍼널 &amp; 웨비나 <span class="phase">수익화</span></h3><ul><li>Zoom 마스터 및 웨비나 로직 전수</li><li>잠재 고객 DB 수집 시스템(구글폼 · 문자)</li><li>AI 활용 강의 대본 작성 및 1:1 첨삭 코칭</li></ul></div></article>
-        <article class="wk reveal"><div class="no"><small>WEEK</small><b>4</b></div><div><h3>운영 시스템 &amp; 확장 <span class="phase">확장</span></h3><ul><li>수강생 관리 및 재수강 자동화 전략</li><li>사전 OT 리허설 및 실전 준비</li></ul></div></article>
+        <article class="wk has-pic reveal"><div class="no"><small>WEEK</small><b>1</b></div><div><h3>퍼스널 브랜딩 &amp; 기획 <span class="phase">기획</span></h3><ul><li>1:1 상담을 통한 강점 발굴</li><li>본인 콘텐츠의 강의 사업성 타진</li><li>브랜드 네이밍, 로고, 채널아트 제작 컨셉 회의</li></ul></div><img class="wk-pic" src="../img/cs-w1.webp" width="360" height="241" alt="설계도 위의 전구 그림" loading="lazy"></article>
+        <article class="wk has-pic reveal"><div class="no"><small>WEEK</small><b>2</b></div><div><h3>채널 세팅 (Setup by Pro) <span class="phase">구축</span></h3><ul><li>블로그, 유튜브, 인스타, 쓰레드 최적화 세팅</li><li>전문가가 직접 분석 후 ‘실제 세팅’ 대행</li><li>나의 찐팬을 모으는 랜딩 페이지 제작</li></ul></div><img class="wk-pic" src="../img/cs-w2.webp" width="360" height="214" alt="전문가가 세팅한 SNS 채널 아이콘 그림" loading="lazy"></article>
+        <article class="wk has-pic reveal"><div class="no"><small>WEEK</small><b>3</b></div><div><h3>세일즈 퍼널 &amp; 웨비나 <span class="phase">수익화</span></h3><ul><li>Zoom 마스터 및 웨비나 로직 전수</li><li>잠재 고객 DB 수집 시스템(구글폼 · 문자)</li><li>AI 활용 강의 대본 작성 및 1:1 첨삭 코칭</li></ul></div><img class="wk-pic" src="../img/cs-w3.webp" width="300" height="292" alt="고객이 모여 수익이 되는 깔때기 그림" loading="lazy"></article>
+        <article class="wk has-pic reveal"><div class="no"><small>WEEK</small><b>4</b></div><div><h3>운영 시스템 &amp; 확장 <span class="phase">확장</span></h3><ul><li>수강생 관리 및 재수강 자동화 전략</li><li>사전 OT 리허설 및 실전 준비</li></ul></div><img class="wk-pic" src="../img/cs-w4.webp" width="360" height="205" alt="맞물려 돌아가는 운영 시스템 톱니바퀴 그림" loading="lazy"></article>
         <article class="wk tech reveal"><div class="no"><small>WEEK</small><b>5~7</b></div><div><h3>1:1 밀착 멘토링 &amp; 기술 지원 <span class="phase">기술 독립</span></h3><ul><li>완성된 시스템을 직접 운전하는 운영 훈련</li><li>막히는 부분은 화면 공유로 바로 해결</li><li>홀로서기까지 후속 관리</li></ul></div></article>
       </div>
     </div>
