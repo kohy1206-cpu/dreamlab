@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AX 업무자동화 과정 · 한국AI활용지도사교육연구협회</title>
+<meta name="description" content="코딩을 몰라도 말로 설명해 만드는 업무자동화. 바이브 코딩, 소상공인 마케팅 자동화, 1인 사장님 업무자동화 앱·웹, 맞춤형 AI 자동화 구축까지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한국AI활용지도사교육연구협회 · 드림랩">
+<meta property="og:title" content="AX 업무자동화 과정 · 한국AI활용지도사교육연구협회">
+<meta property="og:description" content="반복 업무는 AI에게, 사장님은 손님에게. 바이브 코딩으로 우리 가게에 맞는 자동화를 직접 만듭니다.">
+<meta property="og:url" content="https://dreamlabai.org/ax/">
+<meta property="og:image" content="https://dreamlabai.org/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0f2350">
+<link rel="stylesheet" href="../css/site.css?v=20261208c">
+<style>
+  /* ---------- 첫 화면 ---------- */
+  .ax-hero { background: var(--brand-deep); color: #e7ecf7; padding: 80px 0 90px; position: relative; overflow: hidden; }
+  .ax-hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 28px 28px; }
+  .ax-hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+  .ax-hero .eyebrow { color: var(--marker); }
+  .ax-hero h1 { color: #fff; margin: 14px 0 20px; }
+  .ax-hero h1 em { font-style: normal; color: var(--marker); }
+  .ax-hero .lead { font-size: 1.08rem; color: #c9d3ea; max-width: 31em; margin-bottom: 28px; }
+  .ax-hero .btn-line { background: transparent; color: #fff; border-color: #fff; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .hero-chips span { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 6px 14px; font-size: .82rem; color: #fff; }
+
+  /* 오른쪽 그림: 일이 들어와서 자동으로 처리되는 흐름 */
+  .flowbox { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); border-radius: 22px; padding: 24px; display: grid; gap: 10px; }
+  .fstep { display: flex; align-items: center; gap: 14px; background: #fff; color: var(--brand-deep); border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: .95rem; box-shadow: 0 8px 18px rgba(0,0,0,.22); }
+  .fstep i { font-style: normal; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--blueprint); font-size: 1.15rem; flex: none; }
+  .fstep small { display: block; font-weight: 500; color: var(--ink-soft); font-size: .78rem; }
+  .fstep.ai { background: var(--marker); }
+  .fstep.ai i { background: #fff; }
+  .farrow { text-align: center; color: var(--marker); font-size: .9rem; line-height: 1; }
+  @media (max-width: 860px) { .ax-hero .wrap { grid-template-columns: 1fr; } }
+
+  /* ---------- 강의 영역 ---------- */
+  .areas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .area { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; border-top: 5px solid var(--brand); display: flex; flex-direction: column; gap: 10px; }
+  .area:nth-child(2) { border-top-color: #ff8fb1; } .area:nth-child(3) { border-top-color: #20bfa3; } .area:nth-child(4) { border-top-color: #e0b800; }
+  .area .no { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; color: var(--brand); line-height: 1; }
+  .area h3 { margin: 0; }
+  .area p { color: var(--ink-soft); font-size: .94rem; margin: 0; }
+  .area ul { margin: 4px 0 0; padding-left: 1.1em; color: var(--ink-soft); font-size: .9rem; display: grid; gap: 4px; }
+  @media (max-width: 760px) { .areas { grid-template-columns: 1fr; } }
+
+  /* ---------- 자동화 사례 ---------- */
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .case { background: var(--card); border-radius: 18px; padding: 24px; box-shadow: 0 6px 16px rgba(15,35,80,.06); display: flex; flex-direction: column; gap: 12px; }
+  .case .tag { align-self: flex-start; font-size: .75rem; font-weight: 700; color: var(--brand); background: var(--blueprint); border-radius: 999px; padding: 4px 12px; }
+  .case h3 { margin: 0; font-size: 1.15rem; }
+  .case p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+  .case .ba { display: grid; gap: 8px; margin-top: auto; font-size: .86rem; }
+  .case .ba div { border-radius: 10px; padding: 10px 12px; }
+  .case .ba .b { background: #f3f4f7; color: #5a6478; }
+  .case .ba .a { background: #fff6cc; color: var(--brand-deep); font-weight: 500; }
+  .case .ba b { display: block; font-size: .74rem; margin-bottom: 2px; }
+  @media (max-width: 960px) { .cases { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .cases { grid-template-columns: 1fr; } }
+
+  /* ---------- 대상 ---------- */
+  .whos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .whoc { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 24px; }
+  .whoc b { display: block; font-size: 1.08rem; margin-bottom: 6px; }
+  .whoc p { color: var(--ink-soft); font-size: .92rem; margin: 0; }
+  @media (max-width: 760px) { .whos { grid-template-columns: 1fr; } }
+
+  /* ---------- 진행 순서 ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { background: var(--brand); color: #fff; border-radius: 18px; padding: 26px; }
+  .step:nth-child(2) { background: #1b3f8f; } .step:nth-child(3) { background: var(--brand-deep); }
+  .step small { color: var(--marker); font-weight: 700; letter-spacing: .06em; }
+  .step h3 { color: #fff; margin: 6px 0 8px; }
+  .step p { color: #dfe6f5; font-size: .92rem; margin: 0; }
+  .safe { margin-top: 22px; display: flex; gap: 18px; align-items: center; background: #fff9dc; border: 2px dashed #e0b800; border-radius: 18px; padding: 20px 24px; }
+  .safe b { font-family: var(--font-display); font-size: 1.1rem; white-space: nowrap; }
+  .safe p { color: var(--ink-soft); font-size: .92rem; margin: 0; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .safe { flex-direction: column; align-items: flex-start; } }
+
+  .btn-gold { background: var(--marker); color: var(--brand-deep); border-color: var(--marker); font-weight: 800; box-shadow: 0 4px 0 #d9b21f; }
+  .btn-gold:hover { background: #ffcf1f; color: var(--brand-deep); }
+
+  /* ---------- 마지막 ---------- */
+  .final { background: var(--brand-deep); color: #c9d3ea; text-align: center; padding: 80px 0; }
+  .final h2 { color: #fff; }
+  .final .btn-row { justify-content: center; margin-top: 24px; }
+  .final .btn-line { background: transparent; color: #fff; border-color: #fff; }
+</style>
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+  <section class="ax-hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">AX 업무자동화 과정</p>
+        <h1>반복 업무는 <em>AI에게</em>,<br>사장님은 손님에게</h1>
+        <p class="lead">코딩을 몰라도 괜찮습니다. 우리 가게에서 매일 되풀이하는 일을 말로 설명하면, AI와 함께 그 일을 대신 해 주는 앱과 자동화를 직접 만듭니다.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="../qa/?type=ax#form">자동화 문의하기</a>
+          <a class="btn btn-line" href="#cases">자동화 사례 보기</a>
+        </div>
+        <div class="hero-chips">
+          <span>바이브 코딩</span><span>마케팅 자동화</span><span>업무자동화 앱·웹</span><span>맞춤형 AI 자동화</span>
+        </div>
+      </div>
+      <div class="flowbox reveal" aria-label="문의가 들어오면 AI가 정리하고 사장님은 확인만 하는 흐름">
+        <div class="fstep"><i aria-hidden="true">📩</i><div>홈페이지 문의 도착<small>이름 · 연락처 · 원하는 품목</small></div></div>
+        <div class="farrow" aria-hidden="true">▼</div>
+        <div class="fstep ai"><i aria-hidden="true">🤖</i><div>AI가 자동으로 정리<small>고객 목록 기록 · 견적서 초안</small></div></div>
+        <div class="farrow" aria-hidden="true">▼</div>
+        <div class="fstep"><i aria-hidden="true">✅</i><div>사장님은 확인만<small>휴대폰 알림 → 보내기</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">강의 영역</p>
+        <h2>이런 자동화를 가르칩니다</h2>
+        <p>기관·단체 특강부터 사장님 소규모 실습까지, 필요한 영역을 골라 구성할 수 있습니다.</p>
+      </div>
+      <div class="areas">
+        <article class="area reveal">
+          <span class="no">01</span>
+          <h3>AX 자동화 바이브 코딩</h3>
+          <p>코드를 외우지 않고, 원하는 기능을 말로 설명해 AI가 만들게 하는 방법을 배웁니다.</p>
+          <ul><li>AI에게 일을 설명하는 요령</li><li>만든 결과를 고치고 다듬기</li><li>작은 도구부터 완성해 보기</li></ul>
+        </article>
+        <article class="area reveal" data-delay="1">
+          <span class="no">02</span>
+          <h3>소상공인 마케팅 · 콘텐츠 제작 자동화</h3>
+          <p>제품명·사진·특징을 한 번 넣으면 카드뉴스 초안과 게시글 문구가 함께 나옵니다.</p>
+          <ul><li>카드뉴스·게시글 초안 자동 생성</li><li>채널별 문구 나눠 만들기</li><li>게시 전 사람이 확인하는 흐름</li></ul>
+        </article>
+        <article class="area reveal">
+          <span class="no">03</span>
+          <h3>1인 사장님 업무자동화 앱 · 웹 개발</h3>
+          <p>예약·고객 관리·정산처럼 매일 하는 일을 우리 가게 전용 앱이나 웹으로 만듭니다.</p>
+          <ul><li>고객 목록·문의 관리</li><li>금액권·적립 관리</li><li>휴대폰에서 쓰는 간단한 앱</li></ul>
+        </article>
+        <article class="area reveal" data-delay="1">
+          <span class="no">04</span>
+          <h3>맞춤형 AI 자동화 구축</h3>
+          <p>업종과 일하는 방식을 진단해, 회사·가게에 꼭 맞는 자동화를 함께 설계하고 연결합니다.</p>
+          <ul><li>업무 진단과 자동화 설계</li><li>기존 양식·가격표 연결</li><li>직원이 쓰기 쉬운 운영 방법</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blueprint-bg" id="cases">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">자동화 사례</p>
+        <h2>매일 하던 일이 이렇게 바뀝니다</h2>
+        <p>강의에서 실제로 만들어 보는 예시입니다. 업종에 맞게 바꿔 적용할 수 있습니다.</p>
+      </div>
+      <div class="cases">
+        <article class="case reveal">
+          <span class="tag">콘텐츠 제작 자동화</span>
+          <h3>카드뉴스와 게시글 한 번에</h3>
+          <p>제품명·사진·특징을 한 번 넣으면 카드뉴스 초안과 게시글 문구가 함께 나옵니다. 담당자는 게시 전에 내용과 이미지를 확인합니다.</p>
+          <div class="ba"><div class="b"><b>지금은</b>제품마다 문구 쓰고 디자인까지 따로</div><div class="a"><b>자동화하면</b>초안을 받아 확인하고 고치기만</div></div>
+        </article>
+        <article class="case reveal" data-delay="1">
+          <span class="tag">고객 관리</span>
+          <h3>고객 문의와 견적 관리</h3>
+          <p>홈페이지 문의가 들어오면 고객 목록에 기록하고 담당자에게 알립니다. 품목과 수량을 입력하면 기존 가격표를 기준으로 회사 양식의 견적서를 만드는 일도 연결할 수 있습니다.</p>
+          <div class="ba"><div class="b"><b>지금은</b>문의 놓치고, 견적서는 매번 손으로</div><div class="a"><b>자동화하면</b>문의는 바로 알림, 견적서는 양식대로</div></div>
+        </article>
+        <article class="case reveal" data-delay="2">
+          <span class="tag">정보 모니터링</span>
+          <h3>부동산 매물 모니터링</h3>
+          <p>지역·예산·면적을 정해 두면 새로 나온 매물과 가격이 바뀐 매물을 골라 알려줍니다. 매일 같은 조건을 검색하는 대신, 달라진 가격과 원문 링크를 한눈에 비교합니다.</p>
+          <div class="ba"><div class="b"><b>지금은</b>매일 같은 조건으로 다시 검색</div><div class="a"><b>자동화하면</b>바뀐 매물만 모아서 알림</div></div>
+        </article>
+        <article class="case reveal">
+          <span class="tag">미용실</span>
+          <h3>고객 대화와 금액권 차감 알림</h3>
+          <p>고객별 상담 내용과 시술 기록을 남겨 두고, 금액권을 사용하면 남은 금액을 자동으로 계산해 고객에게 안내 메시지를 보냅니다.</p>
+          <div class="ba"><div class="b"><b>지금은</b>장부 보고 잔액 계산, 문자 따로 작성</div><div class="a"><b>자동화하면</b>사용 금액만 입력하면 차감·안내까지</div></div>
+        </article>
+        <article class="case reveal" data-delay="1">
+          <span class="tag">꽃집</span>
+          <h3>배달 완료 인증샷 보내기</h3>
+          <p>배달을 마치고 사진을 올리면 주문한 고객에게 맞춰 완료 인증샷과 감사 메시지가 전송됩니다.</p>
+          <div class="ba"><div class="b"><b>지금은</b>주문마다 사진 찾아 한 명씩 전송</div><div class="a"><b>자동화하면</b>사진만 올리면 해당 고객에게 자동 전송</div></div>
+        </article>
+        <article class="case reveal" data-delay="2">
+          <span class="tag">우리 가게 맞춤</span>
+          <h3>사장님 업무도 바꿀 수 있어요</h3>
+          <p>예약 확인, 재방문 안내, 리뷰 요청, 매출 정리처럼 매일 반복하는 일이라면 무엇이든 자동화 후보가 됩니다.</p>
+          <div class="ba"><div class="b"><b>먼저</b>하루 일과 중 반복되는 일 적어 보기</div><div class="a"><b>그다음</b>강의에서 하나씩 자동화로 바꾸기</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">이런 분께 맞습니다</p>
+        <h2>배우는 분 · 가르치는 분 모두</h2>
+      </div>
+      <div class="whos">
+        <div class="whoc reveal"><b>1인 사장님 · 소상공인</b><p>미용실, 꽃집, 공방, 학원처럼 혼자 또는 소수로 운영하며 잡무에 시간을 빼앗기는 분</p></div>
+        <div class="whoc reveal" data-delay="1"><b>기관 · 기업 담당자</b><p>직원 대상 AX(AI 전환) 교육이나 업무 자동화 특강을 찾는 기관·회사</p></div>
+        <div class="whoc reveal" data-delay="2"><b>AI 강사</b><p>자동화 강의를 새 강의 분야로 넓히고 싶은 AI활용지도사·강사</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blueprint-bg">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">진행 방식</p>
+        <h2>진단하고, 함께 만들고, 직접 운영합니다</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><small>STEP 1</small><h3>업무 진단</h3><p>하루 일과에서 반복되는 일을 찾고, 자동화할 순서를 정합니다.</p></div>
+        <div class="step reveal" data-delay="1"><small>STEP 2</small><h3>함께 만들기</h3><p>바이브 코딩으로 실제 쓰는 자동화를 강의 시간에 직접 완성합니다.</p></div>
+        <div class="step reveal" data-delay="2"><small>STEP 3</small><h3>직접 운영</h3><p>고치고 늘리는 방법까지 익혀, 혼자서도 계속 쓸 수 있게 합니다.</p></div>
+      </div>
+      <div class="safe reveal"><b>사람이 마지막 확인</b><p>고객에게 나가는 메시지, 게시글, 견적서는 담당자가 확인한 뒤 보내도록 설계합니다. 개인정보는 필요한 만큼만 다룹니다.</p></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>우리 가게에 맞는 자동화, 무엇부터 할까요?</h2>
+      <p>업종과 인원, 원하는 강의 형태를 알려 주시면 맞춤으로 구성해 드립니다.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="../qa/?type=ax#form">자동화 문의하기</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_qHhpG/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<div id="dock"></div>
+<script src="../js/site.js?v=20261208e"></script>
+</body>
+</html>

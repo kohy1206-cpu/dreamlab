@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#0f2350">
-<link rel="stylesheet" href="../css/site.css?v=20261125b">
+<link rel="stylesheet" href="../css/site.css?v=20261208c">
 <style>
   .in-hero { padding: 72px 0 40px; text-align: center; }
   .in-hero h1 { margin: 12px 0 14px; }
@@ -88,6 +88,14 @@
   .vf-cta { margin-top: 24px; display: flex; justify-content: center; }
   .vf-cta .btn { min-height: 52px; font-size: .95rem; }
   .vf-cta .btn::before { content: "✔"; color: var(--brand); font-weight: 800; }
+  .vf-band { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--brand); color: #fff; border-radius: 20px; padding: 20px 24px; margin: -12px 0 26px; box-shadow: 0 12px 28px rgba(35,80,176,.28); }
+  .vf-band .vf-ico { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--marker); color: var(--brand-deep); display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
+  .vf-band .vf-txt { flex: 1; min-width: 220px; display: grid; gap: 2px; }
+  .vf-band .vf-txt b { font-family: var(--font-display); font-size: 1.15rem; }
+  .vf-band .vf-txt span { font-size: .86rem; color: #dfe6f5; }
+  .vf-band .btn { background: var(--marker); color: var(--brand-deep); min-height: 54px; font-weight: 800; box-shadow: 0 6px 0 #d9b21f; }
+  .vf-band .btn::after { content: " →"; }
+  @media (max-width: 560px) { .vf-band { padding: 18px; } .vf-band .btn { width: 100%; } }
   .reg-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
   .reg-foot .reg-note { margin-top: 0; }
   .reg-foot a { font-weight: 700; font-size: .9rem; text-decoration: none; }
@@ -193,6 +201,11 @@
         <h2>협회 등록 강사 <span class="reg-num">63</span>명</h2>
         <p>한국AI활용지도사교육연구협회의 AI활용지도사 자격을 취득하고 강사로 등록한 분들입니다.</p>
       </div>
+      <div class="vf-band reveal">
+        <span class="vf-ico" aria-hidden="true">✔</span>
+        <p class="vf-txt"><b>자격증 진위 확인</b><span>받으신 AI활용지도사 자격증이 협회에서 발급한 진짜인지 바로 확인할 수 있어요.</span></p>
+        <a class="btn" href="../vf/">자격증 진위 확인하기</a>
+      </div>
       <ul class="regs reveal">
         <li class="reg"><b>노*숙</b><span class="lic">AI활용지도사 <i>1급·2급</i></span><em>마스터</em></li><li class="reg"><b>김*정</b><span class="lic">AI활용지도사 <i>1급·2급</i></span><em>마스터</em></li><li class="reg"><b>최*화</b><span class="lic">AI활용지도사 <i>1급·2급</i></span><em>마스터</em></li><li class="reg"><b>신*경</b><span class="lic">AI활용지도사 <i>1급·2급</i></span><em>마스터</em></li><li class="reg"><b>유*영</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>김*정</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>고*현</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>조*숙</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>장*혜</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>안*희</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>박*석</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>정*화</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>허*봉</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>조*옥</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>김*주</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>이*성</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>서*정</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>김*란</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>하*련</b><span class="lic">AI활용지도사 <i>1급·2급</i></span></li><li class="reg"><b>두*희</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*지</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>남*경</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>채*혜</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>유*희</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>이*은</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>유*상</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>송*미</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*주</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>박*아</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*수</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>황*옥</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>이*혜</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*숙</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>이*윤</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>노*나</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>이*빈</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>정*혜</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>유*정</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*식</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>고*영</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>최*임</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>허*화</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*미</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>성*희</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>정*숙</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>노*숙</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>최*명</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>박*옥</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>민*</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>방*문</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>배*련</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>이*영</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>손*숙</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>조*희</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>이*나</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*선</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>백*호</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*정</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>박*영</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>최*영</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>강*진</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>안*미</b><span class="lic">AI활용지도사 <i>2급</i></span></li><li class="reg"><b>김*정</b><span class="lic">AI활용지도사 <i>2급</i></span></li>
       </ul>
@@ -217,6 +230,6 @@
 
 <footer id="site-foot"></footer>
 <div id="dock"></div>
-<script src="../js/site.js?v=20261208b"></script>
+<script src="../js/site.js?v=20261208e"></script>
 </body>
 </html>

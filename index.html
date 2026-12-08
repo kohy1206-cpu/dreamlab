@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0f2350">
-<link rel="stylesheet" href="css/site.css?v=20261125b">
+<link rel="stylesheet" href="css/site.css?v=20261208c">
 <style>
   /* ---------- 첫 화면 ---------- */
   .hero { padding: 56px 0 64px; border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -125,7 +125,7 @@
   @media (max-width: 860px) { .build-grid { grid-template-columns: 1fr; } .floor { width: 92%; font-size: .92rem; } }
 
   /* ---------- 프로그램 ---------- */
-  .programs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .programs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
   .prog { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; }
   .prog-floor { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; color: var(--brand); line-height: 1; }
   .prog ul { margin: 0; padding-left: 1.1em; color: var(--ink-soft); font-size: .92rem; display: grid; gap: 4px; }
@@ -371,7 +371,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">협회 프로그램</p>
         <h2>내게 맞는 층부터 올리세요</h2>
-        <p>세 가지 과정 모두 실제로 해 보고 검증한 방법만 가르칩니다. 결제는 카카오 스토어에서 안전하게 진행됩니다.</p>
+        <p>네 가지 과정 모두 실제로 해 보고 검증한 방법만 가르칩니다. 결제는 카카오 스토어에서 안전하게 진행됩니다.</p>
       </div>
       <div class="programs">
         <article class="prog reveal">
@@ -392,11 +392,19 @@
         </article>
         <article class="prog reveal" data-delay="2">
           <span class="prog-floor">03</span>
-          <h3>온라인 건물주 1:1 컨설팅</h3>
+          <h3>강사를 위한 1:1 컨설팅</h3>
           <p>배우지 않습니다. 브랜딩부터 채널·퍼널 세팅까지 지니쌤이 직접 만들어 드리고, 혼자 운영할 때까지 돕습니다.</p>
           <ul><li>7주 맞춤 커리큘럼</li><li>채널·랜딩페이지 세팅 대행</li><li>무료특강 호스트로 첫 강단</li></ul>
           <p class="who">노하우는 있는데 디지털 도구가 막막한 분</p>
           <a class="btn btn-primary" href="cs/">자세히 보기</a>
+        </article>
+        <article class="prog reveal" data-delay="1">
+          <span class="prog-floor">04</span>
+          <h3>AX 업무자동화</h3>
+          <p>코딩을 몰라도 말로 설명해 만드는 업무자동화. 반복 업무는 AI에게 맡기고 사장님은 손님에게 집중합니다.</p>
+          <ul><li>바이브 코딩으로 앱·웹 만들기</li><li>마케팅·콘텐츠 제작 자동화</li><li>맞춤형 AI 자동화 구축</li></ul>
+          <p class="who">1인 사장님·소상공인, 기관·기업 담당자, AI 강사</p>
+          <a class="btn btn-primary" href="ax/">자세히 보기</a>
         </article>
       </div>
     </div>
@@ -589,7 +597,7 @@
 
 <footer id="site-foot"></footer>
 <div id="dock"></div>
-<script src="js/site.js?v=20261208b"></script>
+<script src="js/site.js?v=20261208e"></script>
 <script>
 /* 협회 소개 영상: 끝나면 다음 영상, 4개 반복 */
 (function () {

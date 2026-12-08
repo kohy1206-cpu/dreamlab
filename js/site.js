@@ -39,13 +39,23 @@
   function fillNextFree() { document.querySelectorAll(".js-next-free").forEach(function (el) { el.textContent = nextFreeClass(); }); }
   fillNextFree(); document.addEventListener("DOMContentLoaded", fillNextFree);
 
-  /* 페이지 주소(짧은 주소): tc 소속강사소개 · qa 강의 문의 · ai AI강사되기 · ss 유튜브 쇼핑쇼츠 · cs 1:1 컨설팅 · ar AI 자료실 · vf 자격 조회(메뉴 밖, 강사소개·바닥글에서 연결) */
+  /* 페이지 주소(짧은 주소): tc 소속강사소개 · vf 자격 조회 · qa 문의하기(강의·AX·컨설팅 통합) · ai AI강사되기 · ss 유튜브 쇼핑쇼츠 · ax AX 업무자동화 · cs 강사를 위한 1:1 컨설팅 · ar AI 자료실 */
+  /* 맨 위 메뉴: 묶음(▾ 펼침) + 단독 메뉴 + 문의하기 강조 버튼 */
+  var NAV = [
+    { label: "협회", items: [["tc", "소속강사소개"], ["vf", "자격 조회"]] },
+    { label: "교육과정", items: [["ai", "AI강사되기"], ["ss", "유튜브 쇼핑쇼츠"], ["ax", "AX 업무자동화"], ["cs", "강사를 위한 1:1 컨설팅"]] },
+    { link: ["ar", "AI 자료실"] }
+  ];
+  var NAV_CTA = ["qa", "문의하기"];
+  /* 바닥글 '바로가기'에는 모든 페이지를 펼쳐서 보여 줌 */
   var MENU = [
     ["tc", "소속강사소개"],
-    ["qa", "강의 문의"],
+    ["vf", "자격 조회"],
+    ["qa", "문의하기"],
     ["ai", "AI강사되기"],
     ["ss", "유튜브 쇼핑쇼츠"],
-    ["cs", "1:1 컨설팅"],
+    ["ax", "AX 업무자동화"],
+    ["cs", "강사를 위한 1:1 컨설팅"],
     ["ar", "AI 자료실"]
   ];
   /* 이 파일(js/site.js) 위치로 홈페이지 맨 위 주소를 알아냄 → 어느 폴더의 페이지에서도 링크가 맞게 */
@@ -55,9 +65,16 @@
   if (here === "index.html") here = "";
   window.KAIA_ROOT = ROOT;
 
-  var nav = MENU.map(function (m) {
-    return '<a href="' + ROOT + m[0] + '/"' + (m[0] === here ? ' aria-current="page"' : "") + ">" + m[1] + "</a>";
-  }).join("");
+  function navLink(m, cls) {
+    return '<a ' + (cls ? 'class="' + cls + '" ' : "") + 'href="' + ROOT + m[0] + '/"' + (m[0] === here ? ' aria-current="page"' : "") + ">" + m[1] + "</a>";
+  }
+  var nav = NAV.map(function (g, i) {
+    if (g.link) return navLink(g.link);
+    var cur = g.items.some(function (m) { return m[0] === here; });
+    return '<div class="nav-group' + (cur ? " cur" : "") + '">' +
+      '<button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-sub-' + i + '">' + g.label + "</button>" +
+      '<div class="nav-sub" id="nav-sub-' + i + '">' + g.items.map(function (m) { return navLink(m); }).join("") + "</div></div>";
+  }).join("") + navLink(NAV_CTA, "nav-cta");
 
   var head = document.getElementById("site-head");
   if (head) {
@@ -323,6 +340,21 @@
 
   /* 모바일 메뉴 */
   var mb = document.getElementById("menu-btn"), mn = document.getElementById("main-nav");
+  /* 묶음 메뉴(협회 ▾ · 교육과정 ▾): PC에서는 마우스를 올리거나 눌러서 펼침 */
+  var groups = document.querySelectorAll(".nav-group");
+  function closeGroups(except) {
+    groups.forEach(function (g) { if (g !== except) { g.classList.remove("open"); g.querySelector(".nav-top").setAttribute("aria-expanded", "false"); } });
+  }
+  groups.forEach(function (g) {
+    var b = g.querySelector(".nav-top");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !g.classList.contains("open");
+      closeGroups(g); g.classList.toggle("open", open); b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function () { closeGroups(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeGroups(); });
   if (mb && mn) mb.addEventListener("click", function () {
     var open = mn.classList.toggle("open");
     mb.setAttribute("aria-expanded", open ? "true" : "false");
