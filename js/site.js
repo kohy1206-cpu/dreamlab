@@ -14,6 +14,7 @@
     },
     freePopup: true, /* true: 무료특강 버튼 → 홈페이지 안 신청창(구글시트 저장) / false: 기존 구글폼으로 이동 */
     inquiryEndpoint: "https://script.google.com/macros/s/AKfycbway5b3rpSJdRnVYIrIGo1CEvw5j32J5yF5k-7sboxI-3oiNjXH8n40nk-wmTXGi8h1rg/exec", /* 구글 Apps Script 웹앱 주소를 넣으면 강의 문의가 구글시트로 저장됨 */
+    certEndpoint: "https://script.google.com/macros/s/AKfycbyBO3-ahu84GojyE8Ufgj1BJn948yyxjzhnJ_6tTOKuE_NlO41YHcKYlICi_G1TakrB/exec", /* 자격 조회: 구글시트 「자격원장」 Apps Script 웹앱 주소 (구글시트_연결/자격조회.gs 참고) */
     linkPage: "https://link.inpock.co.kr/dreamtech",
     lectureSite: "https://dreamlab.liveklass.com/",
     blog: "https://blog.naver.com/dreamtech_n",
@@ -38,7 +39,7 @@
   function fillNextFree() { document.querySelectorAll(".js-next-free").forEach(function (el) { el.textContent = nextFreeClass(); }); }
   fillNextFree(); document.addEventListener("DOMContentLoaded", fillNextFree);
 
-  /* 페이지 주소(짧은 주소): tc 소속강사소개 · qa 강의 문의 · ai AI강사되기 · ss 유튜브 쇼핑쇼츠 · cs 1:1 컨설팅 · ar AI 자료실 */
+  /* 페이지 주소(짧은 주소): tc 소속강사소개 · qa 강의 문의 · ai AI강사되기 · ss 유튜브 쇼핑쇼츠 · cs 1:1 컨설팅 · ar AI 자료실 · vf 자격 조회(메뉴 밖, 강사소개·바닥글에서 연결) */
   var MENU = [
     ["tc", "소속강사소개"],
     ["qa", "강의 문의"],
@@ -89,7 +90,7 @@
       '<div class="legal-block"><h5>한국AI활용지도사교육연구협회 <em>비영리 단체</em></h5><ul>' +
       '<li>협회장 고현미(지니쌤)</li>' +
       '<li>고유번호 558-82-76612</li>' +
-      '<li>민간자격 AI활용지도사 등록번호 2024-005198 (<a href="' + LINKS.pqi + '" target="_blank" rel="noopener">등록 확인</a>)</li>' +
+      '<li>민간자격 AI활용지도사 등록번호 2024-005198 (<a href="' + LINKS.pqi + '" target="_blank" rel="noopener">등록 확인</a> · <a href="' + ROOT + 'vf/">자격증 진위 조회</a>)</li>' +
       '<li>소재지 경기도 용인시 기흥구 공세로 150-29, B01-G432호(공세동, 테라스가든)</li>' +
       '<li>문의 010-6779-8833 (강의 중일 수 있어 문자 주시면 답변드려요)</li>' +
       '<li>이메일 dreamlab8833@gmail.com</li></ul></div>' +

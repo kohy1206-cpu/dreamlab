@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자격 조회 · 한국AI활용지도사교육연구협회</title>
+<meta name="description" content="한국AI활용지도사교육연구협회가 발급한 AI활용지도사 자격증(2급·1급·마스터)이 진짜인지 자격번호로 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한국AI활용지도사교육연구협회 · 드림랩">
+<meta property="og:title" content="자격 조회 · 한국AI활용지도사교육연구협회">
+<meta property="og:description" content="AI활용지도사 자격증이 진짜인지 자격번호로 확인하세요.">
+<meta property="og:url" content="https://dreamlabai.org/vf/">
+<meta property="og:image" content="https://dreamlabai.org/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamlabai.org/vf/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0f2350">
+<link rel="stylesheet" href="../css/site.css?v=20261125b">
+<style>
+  .vf-hero { padding: 64px 0 36px; text-align: center; }
+  .vf-hero h1 { margin: 12px 0 14px; }
+  .vf-hero h1 em { font-style: normal; color: var(--brand); }
+  .vf-hero .lead { color: var(--ink-soft); max-width: 32em; margin: 0 auto; }
+
+  .vf-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .vf-grid { grid-template-columns: 1fr; } }
+
+  .vf-card { background: var(--card); border-radius: 24px; padding: clamp(22px, 4vw, 34px); box-shadow: 0 14px 34px rgba(15,35,80,.09); border-top: 8px solid var(--brand); }
+  .vf-card h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .vf-card .sub { color: var(--ink-soft); font-size: .88rem; margin-bottom: 18px; }
+  .vf-card .fc-f input:not([type=radio]) { letter-spacing: .02em; }
+  .vf-card .fc-chips label { font-size: .95rem; padding: 10px 18px; }
+  .vf-card .hint { font-size: .78rem; color: var(--ink-soft); }
+  .vf-card .btn { width: 100%; margin-top: 6px; }
+  .vf-card .btn[disabled] { opacity: .6; cursor: wait; transform: none; }
+  .vf-err { color: #c62f35; font-size: .86rem; font-weight: 700; min-height: 1.4em; margin-top: 8px; }
+
+  .vf-side { display: grid; gap: 18px; }
+  .vf-sample { background: var(--brand-deep); color: #e7ecf7; border-radius: 22px; padding: 24px; }
+  .vf-sample h3 { color: #fff; font-size: 1.05rem; margin-bottom: 12px; }
+  .vf-sample dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: .9rem; }
+  .vf-sample dt { color: var(--marker); font-weight: 700; }
+  .vf-sample dd { margin: 0; }
+  .vf-sample p { font-size: .8rem; color: #c9d3ea; margin-top: 12px; }
+  .vf-note { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; font-size: .86rem; color: var(--ink-soft); }
+  .vf-note h3 { font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
+  .vf-note ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+
+  /* 결과 */
+  .vf-result { margin-top: 28px; }
+  .vf-result[hidden] { display: none; }
+  .res { border-radius: 24px; padding: clamp(22px, 4vw, 34px); background: var(--card); box-shadow: 0 14px 34px rgba(15,35,80,.09); }
+  .res-ok { border: 3px solid #1f9d6b; }
+  .res-warn { border: 3px solid #d98a00; }
+  .res-no { border: 3px solid #c62f35; }
+  .res-tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: .95rem; padding: 6px 16px; border-radius: 999px; }
+  .res-ok .res-tag { background: #e3f6ee; color: #12734d; }
+  .res-warn .res-tag { background: #fff1d6; color: #8a5a00; }
+  .res-no .res-tag { background: #fde7e8; color: #a3242a; }
+  .res h3 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin: 14px 0 16px; }
+  .res table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .res th, .res td { text-align: left; padding: 11px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .res th { width: 7em; color: var(--ink-soft); font-weight: 500; }
+  .res td b { color: var(--brand-deep); }
+  .res .others { margin-top: 20px; background: var(--blueprint); border-radius: 16px; padding: 16px 18px; }
+  .res .others h4 { margin: 0 0 8px; font-size: .95rem; }
+  .res .others ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .9rem; }
+  .res .others li span { color: var(--ink-soft); font-size: .82rem; margin-left: 6px; }
+  .res .stamp { margin-top: 16px; font-size: .78rem; color: var(--ink-soft); }
+  .res .btn-row { margin-top: 18px; }
+  @media print { #site-head, #site-foot, #dock, .vf-hero, .vf-side, #vf-form, .res .btn-row { display: none !important; } body { padding: 0; background: #fff; } .vf-grid { display: block; } }
+</style>
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+  <section class="vf-hero blueprint-bg">
+    <div class="wrap">
+      <p class="eyebrow">자격 조회</p>
+      <h1>AI활용지도사 자격증,<br><em>진짜인지</em> 확인하세요</h1>
+      <p class="lead">강사를 섭외하시는 기관이나 자격증 사본을 받으신 분은 자격증에 적힌 정보를 그대로 입력해 협회 원장과 맞는지 확인할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:48px">
+    <div class="wrap">
+      <div class="vf-grid">
+        <div>
+          <form class="vf-card" id="vf-form" novalidate>
+            <h2>자격증 정보 입력</h2>
+            <p class="sub">네 가지가 모두 자격증과 같아야 확인됩니다.</p>
+
+            <fieldset class="fc-f">
+              <legend>등급 <i>*</i></legend>
+              <div class="fc-chips">
+                <input type="radio" name="grade" id="g2" value="2급"><label for="g2">2급</label>
+                <input type="radio" name="grade" id="g1" value="1급"><label for="g1">1급</label>
+                <input type="radio" name="grade" id="gm" value="마스터"><label for="gm">마스터</label>
+              </div>
+            </fieldset>
+            <label class="fc-f"><span>자격번호 <i>*</i></span>
+              <input name="no" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="예) KAEA-26-03-0072" required>
+              <span class="hint">맨 앞 영문(GAEA·KAEA)과 끝의 ‘호’는 있어도 없어도 됩니다.</span>
+            </label>
+            <label class="fc-f"><span>성명 <i>*</i></span>
+              <input name="holder" autocomplete="off" placeholder="예) 홍길동 (영문 자격증은 영문 이름)" required>
+            </label>
+            <label class="fc-f"><span>생년월일 <i>*</i></span>
+              <input name="birth" inputmode="numeric" autocomplete="off" placeholder="예) 19750323" maxlength="10" required>
+              <span class="hint">숫자 8자리 (년 4자리 · 월 2자리 · 일 2자리)</span>
+            </label>
+            <button class="btn btn-primary" type="submit">조회하기</button>
+            <p class="vf-err" id="vf-err" role="alert"></p>
+          </form>
+
+          <div class="vf-result" id="vf-result" hidden aria-live="polite"></div>
+        </div>
+
+        <aside class="vf-side">
+          <div class="vf-sample">
+            <h3>자격증 어디를 보면 되나요?</h3>
+            <dl>
+              <dt>등급</dt><dd>제목의 ‘AI활용지도사 2급 / 1급 / 마스터’</dd>
+              <dt>성명</dt><dd>성 명: ○ ○ ○</dd>
+              <dt>생년월일</dt><dd>생년월일: ○○○○년 ○○월 ○○일</dd>
+              <dt>자격번호</dt><dd>자격번호: KAEA-○○-○○-○○○○호</dd>
+            </dl>
+            <p>영문 자격증은 NAME · Birth date · Qualification Number 칸을 보세요.</p>
+          </div>
+          <div class="vf-note">
+            <h3>안내</h3>
+            <ul>
+              <li>AI활용지도사는 민간자격(등록번호 2024-005198)입니다. <a class="js-pqi" href="#" target="_blank" rel="noopener">등록 확인</a></li>
+              <li>입력하신 정보는 조회에만 쓰이고 저장되지 않습니다.</li>
+              <li>여러 번 틀리면 잠시 조회가 멈춥니다. 10분 뒤 다시 시도해 주세요.</li>
+              <li>정보가 맞는데 조회되지 않으면 협회로 문의해 주세요.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<div id="dock"></div>
+<script src="../js/site.js?v=20261208b"></script>
+<script>
+(function () {
+  var L = window.KAIA_LINKS || {};
+  document.querySelectorAll(".js-pqi").forEach(function (a) { a.href = L.pqi || "#"; });
+
+  var form = document.getElementById("vf-form"), err = document.getElementById("vf-err"),
+      out = document.getElementById("vf-result"), btn = form.querySelector("button[type=submit]");
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function birthDigits(s) {
+    var p = String(s).split(/[^0-9]+/).filter(String);
+    if (p.length === 1 && p[0].length === 8) return p[0];
+    if (p.length >= 3 && p[0].length === 4) return p[0] + ("0" + p[1]).slice(-2) + ("0" + p[2]).slice(-2);
+    return "";
+  }
+  function validDate(d) {
+    var y = +d.slice(0, 4), m = +d.slice(4, 6), day = +d.slice(6, 8), t = new Date(y, m - 1, day);
+    return y > 1900 && t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === day;
+  }
+  function korDate(s) { var p = String(s).split("-"); return p.length === 3 ? p[0] + "년 " + +p[1] + "월 " + +p[2] + "일" : esc(s); }
+  function kakao() { return '<a class="btn btn-kakao" href="' + esc(L.kakaoChat || L.kakaoChannel || "#") + '" target="_blank" rel="noopener">카카오톡으로 문의하기</a>'; }
+  function show(html) { out.innerHTML = html; out.hidden = false; out.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+  function render(r, q) {
+    if (!r.found) {
+      return show('<div class="res res-no"><span class="res-tag">✕ 일치하는 자격이 없습니다</span>' +
+        '<h3>입력하신 정보와 맞는 자격을 찾지 못했어요</h3>' +
+        '<p>등급, 자격번호, 성명, 생년월일을 자격증과 한 글자씩 다시 비교해 주세요. 그래도 조회되지 않으면 협회로 문의해 주세요.</p>' +
+        '<div class="btn-row">' + kakao() + "</div></div>");
+    }
+    var valid = r.state === "유효";
+    var others = (r.others || []).map(function (o) {
+      return "<li><b>AI활용지도사 " + esc(o.grade) + "</b><span>" + esc(o.no) + "호 · " + korDate(o.issued) + (o.state !== "유효" ? " · " + esc(o.state) : "") + "</span></li>";
+    }).join("");
+    var now = new Date(), stamp = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+    show('<div class="res ' + (valid ? "res-ok" : "res-warn") + '">' +
+      '<span class="res-tag">' + (valid ? "✔ 협회 원장과 일치합니다" : "! 원장에는 있으나 현재 " + esc(r.state) + " 상태입니다") + "</span>" +
+      "<h3>" + esc(r.name) + " 님의 AI활용지도사 " + esc(r.grade) + "</h3>" +
+      "<table><tbody>" +
+      "<tr><th>성명</th><td><b>" + esc(r.name) + "</b>" + (r.en && r.en !== r.name ? " (" + esc(r.en) + ")" : "") + "</td></tr>" +
+      "<tr><th>자격명</th><td>AI활용지도사 <b>" + esc(r.grade) + "</b></td></tr>" +
+      "<tr><th>자격번호</th><td>" + esc(r.no) + "호</td></tr>" +
+      "<tr><th>발급일</th><td>" + korDate(r.issued) + "</td></tr>" +
+      "<tr><th>상태</th><td><b>" + esc(r.state) + "</b></td></tr>" +
+      "<tr><th>발급기관</th><td>한국AI활용지도사교육연구협회 (민간자격 등록번호 2024-005198)</td></tr>" +
+      "</tbody></table>" +
+      (others ? '<div class="others"><h4>함께 보유한 협회 자격</h4><ul>' + others + "</ul></div>" : "") +
+      '<p class="stamp">조회 일시 ' + stamp + " · 이 화면은 조회 시점의 협회 원장 기준입니다.</p>" +
+      '<div class="btn-row"><button class="btn btn-line" type="button" onclick="window.print()">이 화면 인쇄 · PDF 저장</button></div></div>');
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); err.textContent = "";
+    var g = form.querySelector("input[name=grade]:checked"),
+        no = form.no.value.trim(), name = form.holder.value.trim(), birth = birthDigits(form.birth.value);
+    if (!g) return (err.textContent = "등급(2급 · 1급 · 마스터)을 하나 골라 주세요.");
+    if (!/[0-9]{2}\D*[0-9]{2}\D*[0-9]{3,4}/.test(no)) { form.no.focus(); return (err.textContent = "자격번호를 자격증에 적힌 대로 입력해 주세요. (예: KAEA-26-03-0072)"); }
+    if (!name) { form.holder.focus(); return (err.textContent = "성명을 입력해 주세요."); }
+    if (!birth || !validDate(birth)) { form.birth.focus(); return (err.textContent = "생년월일을 숫자 8자리로 입력해 주세요. (예: 19750323)"); }
+    if (!L.certEndpoint) return (err.textContent = "자격 조회 서비스를 준비하고 있어요. 지금은 협회로 문의해 주세요.");
+
+    btn.disabled = true; btn.textContent = "확인하는 중…";
+    fetch(L.certEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ grade: g.value, no: no, name: name, birth: birth }) })
+      .then(function (res) { return res.json(); })
+      .then(function (r) {
+        if (r.ok) return render(r);
+        err.textContent = r.error === "locked" ? "이 자격번호로 여러 번 틀려서 조회가 잠시 멈췄어요. 10분 뒤 다시 시도해 주세요."
+          : r.error === "busy" ? "지금 조회가 많아요. 잠시 뒤 다시 시도해 주세요."
+          : "입력한 내용을 다시 확인해 주세요.";
+      })
+      .catch(function () { err.textContent = "연결이 원활하지 않아요. 잠시 뒤 다시 시도하거나 협회로 문의해 주세요."; })
+      .then(function () { btn.disabled = false; btn.textContent = "조회하기"; });
+  });
+})();
+</script>
+</body>
+</html>
