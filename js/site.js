@@ -106,7 +106,6 @@
       '<li><a href="' + LINKS.threads + '" target="_blank" rel="noopener me">스레드 · 지니쌤</a></li>' +
       '<li><a href="' + LINKS.tiktok + '" target="_blank" rel="noopener">틱톡</a></li>' +
       '<li><a href="' + LINKS.facebook + '" target="_blank" rel="noopener">페이스북</a></li>' +
-      '<li><a href="' + LINKS.lectureSite + '" target="_blank" rel="noopener">드림랩 강의실</a></li>' +
       "</ul></div></div>" +
       '<div class="foot-legal">' +
       '<div class="legal-block"><h5>한국AI활용지도사교육연구협회 <em>비영리 단체</em></h5><ul>' +
