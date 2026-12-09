@@ -19,7 +19,7 @@
     lectureSite: "https://dreamlab.liveklass.com/",
     blog: "https://blog.naver.com/dreamtech_n",
     youtube: "https://www.youtube.com/@%EB%93%9C%EB%A6%BC%EB%9E%A9",
-    tiktok: "https://www.tiktok.com/@dreamlab88",
+    tiktok: "https://www.tiktok.com/@dreamlabai.org",
     facebook: "https://www.facebook.com/dreamlab8833",
     instagram: "https://www.instagram.com/genie67798833/",
     threads: "https://www.threads.com/@genie67798833"
