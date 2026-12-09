@@ -4,3 +4,5 @@ Disallow: /_draft/
 Disallow: /google-apps-script/
 
 Sitemap: https://dreamlabai.org/sitemap.xml
+
+#DaumWebMasterTool:5087f54b4dc57fe9549f8b28529514410345e4092dfc7e5a49dd0657e0a141cf:4uCzzLUqxujtcV2gmf/uxw==
