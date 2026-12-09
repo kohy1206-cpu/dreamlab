@@ -212,3 +212,11 @@ p { margin: 0; }
 /* 무료특강 팝업: 다음 특강 날짜 */
 .fc-when { margin: 6px 0 2px; padding: 10px 14px; border-radius: 12px; background: #fff7d6; color: #6b4a00; font-size: .95rem; font-weight: 700; }
 .fc-when b { color: #c0151b; margin-left: 4px; }
+
+/* 오른쪽 아래 카카오톡 상담 버튼 (하단 고정 바 위에 뜸) */
+.kakao-fab { position: fixed; right: 20px; bottom: 100px; z-index: 70; width: 64px; height: 64px; border-radius: 50%; background: #FEE500; color: #3C1E1E; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.22); text-decoration: none; transition: transform .15s ease; }
+.kakao-fab:hover, .kakao-fab:focus-visible { transform: scale(1.08); }
+.kakao-fab svg { position: absolute; width: 46px; height: 46px; fill: #3C1E1E; }
+.kakao-fab span { position: relative; margin-top: -3px; font: 800 11px/1 Arial, sans-serif; letter-spacing: .3px; color: #FEE500; }
+@media (max-width: 760px) { .kakao-fab { right: 14px; bottom: 96px; width: 56px; height: 56px; } .kakao-fab svg { width: 40px; height: 40px; } .kakao-fab span { font-size: 10px; } }
+@media print { .kakao-fab { display: none; } }
