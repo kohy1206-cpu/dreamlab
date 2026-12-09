@@ -20,7 +20,9 @@
     blog: "https://blog.naver.com/dreamtech_n",
     youtube: "https://www.youtube.com/@%EB%93%9C%EB%A6%BC%EB%9E%A9",
     tiktok: "https://www.tiktok.com/@dreamlab88",
-    facebook: "https://www.facebook.com/dreamlab8833"
+    facebook: "https://www.facebook.com/dreamlab8833",
+    instagram: "https://www.instagram.com/genie67798833/",
+    threads: "https://www.threads.com/@genie67798833"
   };
   window.KAIA_LINKS = LINKS;
 
@@ -100,7 +102,10 @@
       '<li><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></li>' +
       '<li><a href="' + LINKS.kakaoChannel + '" target="_blank" rel="noopener">드림랩 카카오톡 채널</a></li>' +
       '<li><a href="' + LINKS.openChat + '" target="_blank" rel="noopener">드림랩 오픈톡방</a></li>' +
+      '<li><a href="' + LINKS.instagram + '" target="_blank" rel="noopener me">인스타그램 · 지니쌤</a></li>' +
+      '<li><a href="' + LINKS.threads + '" target="_blank" rel="noopener me">스레드 · 지니쌤</a></li>' +
       '<li><a href="' + LINKS.tiktok + '" target="_blank" rel="noopener">틱톡</a></li>' +
+      '<li><a href="' + LINKS.facebook + '" target="_blank" rel="noopener">페이스북</a></li>' +
       '<li><a href="' + LINKS.lectureSite + '" target="_blank" rel="noopener">드림랩 강의실</a></li>' +
       "</ul></div></div>" +
       '<div class="foot-legal">' +
