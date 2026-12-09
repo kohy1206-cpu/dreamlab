@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_draft/
+Disallow: /google-apps-script/
+
+Sitemap: https://dreamlabai.org/sitemap.xml
