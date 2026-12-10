@@ -85,8 +85,19 @@ function doPost(e) {
   var data = {};
   try { data = JSON.parse(e.postData.contents); } catch (err) { data = e.parameter || {}; }
 
-  var form = FORMS[data['구분']] || FORMS['강의문의'];
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  /* 방문 기록(2026-12-10 추가): 개인정보 없이 '언제·어느 페이지·어디서 왔는지'만 '방문기록' 탭에 한 줄. 메일 안 보냄 */
+  if (data['구분'] === '방문') {
+    var cols = ['시각', '페이지', '유입경로', '처음 유입경로'];
+    var vs = ss.getSheetByName('방문기록') || ss.insertSheet('방문기록');
+    if (vs.getLastRow() === 0) { vs.appendRow(cols); vs.setFrozenRows(1); }
+    data['시각'] = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HH:mm');
+    vs.appendRow(cols.map(function (c) { return String(data[c] || '').slice(0, 120); }));
+    return ContentService.createTextOutput('{"ok":true}').setMimeType(ContentService.MimeType.JSON);
+  }
+
+  var form = FORMS[data['구분']] || FORMS['강의문의'];
   var sh = ss.getSheetByName(form.sheet) || ss.insertSheet(form.sheet);
   if (sh.getLastRow() === 0) {
     sh.appendRow(form.columns);

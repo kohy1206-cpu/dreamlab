@@ -13,6 +13,7 @@
       "cs": "https://store.kakao.com/dreamlab/products/685869221"
     },
     freePopup: true, /* true: 무료특강 버튼 → 홈페이지 안 신청창(구글시트 저장) / false: 기존 구글폼으로 이동 */
+    visitLog: true, /* 방문 기록(2026-12-10 켬): 개인정보 없이 페이지·유입경로만 구글시트 「방문기록」 탭에 */
     inquiryEndpoint: "https://script.google.com/macros/s/AKfycbway5b3rpSJdRnVYIrIGo1CEvw5j32J5yF5k-7sboxI-3oiNjXH8n40nk-wmTXGi8h1rg/exec", /* 구글 Apps Script 웹앱 주소를 넣으면 강의 문의가 구글시트로 저장됨 */
     certEndpoint: "https://script.google.com/macros/s/AKfycbyBO3-ahu84GojyE8Ufgj1BJn948yyxjzhnJ_6tTOKuE_NlO41YHcKYlICi_G1TakrB/exec", /* 자격 조회: 구글시트 「자격원장」 Apps Script 웹앱 주소 (구글시트_연결/자격조회.gs 참고) */
     linkPage: "https://link.inpock.co.kr/dreamtech",
@@ -192,7 +193,7 @@
   (function () {
     /* 처음 들어온 경로 기억: 짧은 주소(dreamlabai.org/ig 등) → ?from=ig → 이 브라우저에 90일간 저장.
        여러 페이지를 둘러보다가 며칠 뒤 신청해도 '마지막으로 누른 짧은 주소'가 기록됩니다. */
-    var SRC = { ig: "인스타그램", yt: "유튜브", tt: "틱톡", fb: "페이스북", dg: "당근", blog: "네이버 블로그", kt: "카카오톡 채널", oc: "오픈톡방", live: "실시간 온라인 강의", off: "오프라인 강의", qr: "QR코드", th: "스레드" };
+    var SRC = { ig: "인스타그램", yt: "유튜브", tt: "틱톡", fb: "페이스북", dg: "당근", blog: "네이버 블로그", kt: "카카오톡 채널", oc: "오픈톡방", live: "실시간 온라인 강의", off: "오프라인 강의", qr: "QR코드", th: "스레드", clip: "네이버 클립", cafe: "네이버 카페" };
     function srcName(v) { return SRC[v] || v; }
     /* 유입경로 두 가지를 기억합니다(같은 브라우저 기준, 90일)
        - 처음 유입경로: 우리 사이트를 처음 알게 된 곳 (한 번 정해지면 그대로)
@@ -209,6 +210,15 @@
       if (!first) keep("kaia_first", last || now);          /* 예전 방식으로 기억된 경로가 있으면 그게 '처음' */
       if (code || ref || !last) keep("kaia_src", now);       /* 짧은 주소·다른 사이트 링크로 오면 최근 경로 갱신 */
       if (code && history.replaceState) { q.delete("from"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
+      /* 방문 기록(2026-12-10): 개인정보 없이 페이지·유입경로만, 같은 창에서 페이지마다 1번.
+         LINKS.visitLog 가 true 일 때만 보냄 — Apps Script(강의문의_저장.gs)에 '방문' 처리를 넣고 새 버전 배포한 뒤에 켤 것 */
+      var vk = "kaia_v_" + location.pathname;
+      if (LINKS.visitLog && LINKS.inquiryEndpoint && /dreamlabai\.org$/.test(location.hostname) && !sessionStorage.getItem(vk)) {
+        sessionStorage.setItem(vk, "1");
+        var f0 = load("kaia_first");
+        fetch(LINKS.inquiryEndpoint, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ "구분": "방문", "페이지": location.pathname, "유입경로": now.s, "처음 유입경로": f0 ? f0.s : now.s }) }).catch(function () {});
+      }
     } catch (e) {}
     function getSrc() {
       var f = load("kaia_first"), l = load("kaia_src");
