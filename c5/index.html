@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보험 약관 수십 쪽, 세 줄이면 끝 · 클로드 사용법 5편 | 드림랩 AI 자료실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="50·60대도 따라 하는 클로드(Claude) PDF 요약법. 보험 약관·안내문 PDF를 통째로 올리고 세 줄 요약, 내 할 일 정리까지 보면서 따라 하는 안내서.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="한국AI활용지도사교육연구협회 · 드림랩">
+<meta property="og:title" content="보험 약관 수십 쪽, 세 줄이면 끝 · 클로드 사용법 5편">
+<meta property="og:description" content="보험 약관 수십 쪽, 한 쪽씩 복사하지 마세요. PDF 통째로 올리고 "세 줄로 요약해 줘"!">
+<meta property="og:url" content="https://dreamlabai.org/c5/">
+<meta property="og:image" content="https://dreamlabai.org/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamlabai.org/c5/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0f2350">
+<link rel="stylesheet" href="../css/site.css?v=20261209d">
+<style>
+  /* ── 머리말 ── */
+  .g-hero { padding: 56px 0 36px; }
+  .g-hero .crumb { font-size: .86rem; color: var(--ink-soft); margin-bottom: 10px; }
+  .g-hero .crumb a { color: var(--brand); text-decoration: none; }
+  .g-hero h1 { margin: 10px 0 16px; line-height: 1.3; }
+  .g-hero h1 em { font-style: normal; color: var(--brand); }
+  .g-hero .lead { color: var(--ink-soft); max-width: 38em; font-size: 1.05rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chips span { background: var(--card); border-radius: 999px; padding: 8px 14px; font-size: .84rem; font-weight: 700; box-shadow: 0 4px 12px rgba(15,35,80,.07); }
+  .chips span.hot { background: var(--marker); }
+  .tagline { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tagline span { font-size: .8rem; color: var(--brand); font-weight: 700; }
+  .tools-row { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .tools-row button, .tools-row a { font: inherit; font-size: .9rem; font-weight: 700; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+
+  /* ── 영상 + 담긴 것 ── */
+  .g-top { display: grid; grid-template-columns: 340px 1fr; gap: 36px; align-items: start; }
+  .shorts { position: relative; aspect-ratio: 9/16; border-radius: 22px; overflow: hidden; background: #0f2350; box-shadow: 0 14px 34px rgba(15,35,80,.2); }
+  .shorts iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .shorts .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #e7ecf7; padding: 24px; line-height: 1.7; }
+  .shorts .wait b { display: block; font-family: var(--font-display); font-size: 1.4rem; color: #fff; margin-bottom: 8px; }
+  .shorts .wait .ic { width: 64px; height: 44px; background: #ff2d2d; border-radius: 12px; margin: 0 auto 16px; position: relative; }
+  .shorts .wait .ic::after { content: ""; position: absolute; left: 25px; top: 12px; border-left: 18px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .yt-link { display: inline-block; margin-top: 12px; font-weight: 700; color: #c4161c; text-decoration: none; }
+  .inside { background: var(--card); border-radius: 22px; padding: 28px; box-shadow: 0 6px 18px rgba(15,35,80,.07); }
+  .inside h2 { font-size: 1.35rem; margin-bottom: 6px; }
+  .inside > p { color: var(--ink-soft); font-size: .95rem; margin-bottom: 18px; }
+  .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .qs a { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--paper); text-decoration: none; color: var(--ink); border: 1.5px solid transparent; transition: border-color .2s, transform .2s; }
+  .qs a:hover { border-color: var(--brand); transform: translateX(4px); }
+  .qs .n { width: 52px; height: 52px; border-radius: 14px; background: var(--brand); color: #fff; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .qs b { display: block; font-size: 1.05rem; }
+  .qs small { color: var(--ink-soft); font-size: .84rem; }
+  .qs .t { font-size: .8rem; font-weight: 700; color: var(--brand); background: var(--blueprint); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .need { margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1.5px dashed var(--line); font-size: .92rem; }
+  .need b { color: var(--brand-deep); }
+  .need ul { margin: 8px 0 0; padding-left: 1.2em; }
+  @media (max-width: 860px) { .g-top { grid-template-columns: 1fr; } .shorts { max-width: 340px; margin: 0 auto; width: 100%; } }
+
+  /* ── 단계 ── */
+  .step { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; background: var(--card); border-radius: 26px; padding: clamp(22px, 4vw, 40px); margin-bottom: 28px; box-shadow: 0 6px 18px rgba(15,35,80,.07); scroll-margin-top: 90px; }
+  .step .no { display: inline-block; font-size: .82rem; font-weight: 800; letter-spacing: .12em; color: var(--brand); background: var(--blueprint); padding: 6px 12px; border-radius: 8px; }
+  .step h2 { margin: 12px 0 14px; font-size: clamp(1.45rem, 3.4vw, 1.9rem); line-height: 1.35; }
+  .step h2 em { font-style: normal; color: var(--brand); }
+  .step ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font-size: 1.02rem; }
+  .step ol b { background: linear-gradient(transparent 60%, var(--marker) 60%); }
+  .go-btn { margin-top: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 12px 22px; border-radius: 14px; background: #d97757; color: #fff; font-weight: 800; font-size: 1.12rem; text-decoration: none; box-shadow: 0 8px 18px rgba(217,119,87,.32); transition: transform .15s; }
+  .go-btn:hover { transform: translateY(-2px); }
+  .go-btn small { font-size: .8rem; font-weight: 500; opacity: .92; }
+  .tip { margin-top: 18px; background: #fff8de; border-radius: 14px; padding: 14px 16px; font-size: .92rem; line-height: 1.65; }
+  .tip b { color: #8a5a00; }
+  @media (max-width: 860px) { .step { grid-template-columns: 1fr; } }
+
+  /* ── 그림(화면 흉내) ── */
+  .pic { background: var(--blueprint); border-radius: 20px; padding: 24px; position: relative; min-height: 300px; display: grid; place-items: center; overflow: hidden; }
+  .win { width: 100%; max-width: 420px; background: #fff; border-radius: 14px; box-shadow: 0 14px 34px rgba(15,35,80,.16); overflow: hidden; }
+  .win .bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #f1f3f8; }
+  .win .bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff6058; } .win .bar i:nth-child(2) { background: #ffbd2e; } .win .bar i:nth-child(3) { background: #28c840; }
+  .win .url { flex: 1; margin-left: 8px; background: #fff; border-radius: 8px; padding: 5px 10px; font-size: .78rem; color: var(--ink-soft); }
+  .win .in { padding: 22px; }
+  .cl-logo { width: 54px; height: 54px; border-radius: 14px; background: #d97757; color: #fff; display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+  .fake-h { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; margin: 12px 0 14px; }
+  .fake-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fake-btns span { padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--line); font-size: .85rem; font-weight: 700; }
+  .fake-btns span.go { background: #16233a; color: #fff; border-color: #16233a; position: relative; }
+  .ring { position: absolute; border: 4px solid #ff3b3b; border-radius: 16px; inset: -9px; animation: ring 1.6s ease-in-out infinite; }
+  @keyframes ring { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: .6; } }
+  .finger { position: absolute; font-size: 42px; line-height: 1; animation: tap 1.6s ease-in-out infinite; }
+  @keyframes tap { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-6px,-6px); } }
+  .file { display: grid; justify-items: center; gap: 8px; position: relative; }
+  .file .doc { width: 92px; height: 112px; border-radius: 12px; background: #fff; box-shadow: 0 10px 24px rgba(15,35,80,.16); display: grid; place-items: center; }
+  .file .doc .cl-logo { width: 50px; height: 50px; }
+  .file small { font-weight: 700; font-size: .9rem; }
+  .dbl { position: absolute; top: -14px; right: -70px; background: #ff3b3b; color: #fff; font-weight: 800; font-size: .82rem; padding: 6px 10px; border-radius: 999px; transform: rotate(8deg); }
+  .prog { height: 14px; background: #e3e8f3; border-radius: 7px; overflow: hidden; margin: 16px 0 8px; }
+  .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), #5b8bff); border-radius: 7px; animation: fill 3.2s ease-in-out infinite; }
+  @keyframes fill { 0% { width: 0; } 70%,100% { width: 100%; } }
+  .ok { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: #16a34a; font-size: .95rem; }
+  .login .gbtn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: .92rem; position: relative; margin-bottom: 10px; }
+  .login .gbtn .g { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0); }
+  .login .mail { padding: 12px; border-radius: 12px; background: var(--paper); font-size: .86rem; color: var(--ink-soft); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .ring, .finger, .prog i { animation: none; } .prog i { width: 100%; } }
+
+  /* ── 결과 ── */
+  .done { background: var(--brand-deep); color: #e7ecf7; border-radius: 26px; padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-bottom: 28px; }
+  .done .big { width: 84px; height: 84px; border-radius: 50%; background: #22c55e; display: grid; place-items: center; font-size: 46px; color: #fff; font-weight: 800; }
+  .done h2 { color: #fff; margin-bottom: 8px; }
+  .done ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  @media (max-width: 600px) { .done { grid-template-columns: 1fr; } }
+
+  /* ── 자주 막히는 곳 ── */
+  .faq { display: grid; gap: 12px; }
+  .faq details { background: var(--card); border-radius: 18px; box-shadow: 0 4px 14px rgba(15,35,80,.06); overflow: hidden; }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 700; font-size: 1.04rem; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-size: 1.6rem; color: var(--brand); line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq .a { padding: 0 22px 20px; color: var(--ink-soft); line-height: 1.75; }
+
+  /* ── 링크 · 다음 편 ── */
+  .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .links a { display: block; background: var(--card); border-radius: 18px; padding: 20px 22px; text-decoration: none; color: var(--ink); box-shadow: 0 4px 14px rgba(15,35,80,.06); border-left: 6px solid var(--brand); }
+  .links a small { display: block; color: var(--ink-soft); font-size: .84rem; margin-top: 4px; }
+  .links a.next { border-left-color: var(--marker); }
+  @media (max-width: 700px) { .links { grid-template-columns: 1fr; } }
+  .g-cta { background: var(--brand-deep); color: #e7ecf7; border-radius: 28px; padding: clamp(28px, 5vw, 48px); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 12px; }
+  .g-cta h2 { color: #fff; margin-bottom: 8px; }
+  .btn-free { background: #ffd400; color: #16233a; border-color: #ffd400; font-weight: 800; }
+  .free-box { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .free-box a { flex: 1 1 200px; text-align: center; padding: 14px 18px; border-radius: 14px; font-weight: 800; text-decoration: none; }
+  .free-box .f1 { background: #ffd400; color: #16233a; }
+  .free-box .f2 { background: #fee500; color: #191919; border: 2px solid #16233a; }
+  @media (max-width: 760px) { .g-cta { grid-template-columns: 1fr; } }
+
+  /* ── 인쇄 ── */
+  @media print {
+    #site-head, #site-foot, #dock, .tools-row, .shorts, .yt-link, .g-cta, .finger, .ring { display: none !important; }
+    body { background: #fff; font-size: 13pt; }
+    .step, .inside, .faq details { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    .faq details { display: block; } .faq .a { display: block !important; }
+    .g-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header id="site-head"></header>
+
+<main>
+  <section class="g-hero blueprint-bg">
+    <div class="wrap">
+      <p class="crumb"><a href="../ar/">AI 자료실</a> › 클로드 사용법 › 5편</p>
+      <p class="eyebrow">클로드 사용법 5편 · 왕초보 · 보면서 따라 하는 안내서</p>
+      <h1>보험 약관 수십 쪽,<br><em>세 줄이면 끝나요</em></h1>
+      <p class="lead">약관·안내문, 아직 한 쪽씩 복사해서 붙이세요? 클로드에 <b>PDF 파일을 통째로</b> 올리고 "세 줄로 요약해 줘" 하면 핵심만 쏙 뽑아 줘요. "내가 할 일만 뽑아 줘"도 돼요.</p>
+      <div class="chips">
+        <span>📖 읽는 데 2분</span><span>🖱️ 따라 하면 1분</span><span>✅ 세 단계</span><span class="hot">50·60대 OK</span><span>🗓️ 2026-12-10 갱신</span>
+      </div>
+      <div class="tagline"><span>#클로드</span><span>#Claude</span><span>#PDF요약</span><span>#보험약관</span><span>#5060AI</span></div>
+      <div class="tools-row">
+        <button type="button" onclick="window.print()">🖨️ 인쇄해서 보기</button>
+        <a href="#s1">바로 따라 하기 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap g-top">
+      <div>
+        <div class="shorts" id="shorts">
+          <div class="wait"><div><div class="ic"></div><b>영상 곧 공개</b>지니쌤 쇼츠 영상이<br>여기에 나와요</div></div>
+        </div>
+        <a class="yt-link" id="yt-link" href="https://www.youtube.com/@%EB%93%9C%EB%A6%BC%EB%9E%A9" target="_blank" rel="noopener">유튜브 드림랩 채널에서 보기 ↗</a>
+      </div>
+      <div class="inside">
+        <h2>이 안내서에 담긴 것</h2>
+        <p>번호를 누르면 그 부분으로 바로 이동해요.</p>
+        <ol class="qs">
+          <li><a href="#s1"><span class="n">1</span><span><b>PDF 올리기</b><small>입력창에 끌어다 놓거나 + 버튼</small></span><span class="t">10초</span></a></li>
+          <li><a href="#s2"><span class="n">2</span><span><b>세 줄로 요약해 줘</b><small>한 줄로 물어보면 핵심만</small></span><span class="t">10초</span></a></li>
+          <li><a href="#s3"><span class="n">3</span><span><b>내 할 일만 뽑아 줘</b><small>해야 할 일 체크리스트로</small></span><span class="t">10초</span></a></li>
+        </ol>
+        <div class="need"><b>준비물</b>
+          <ul>
+            <li>클로드 계정 (아직 없으면 <a href="../c2/">2편: 회원가입</a>)</li>
+            <li>요약하고 싶은 PDF 파일 (약관·안내문·설명서)</li>
+            <li>휴대폰이면 파일 앱에 PDF가 있으면 돼요</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+
+      <article class="step" id="s1">
+        <div>
+          <span class="no">첫째 · PDF 올리기</span>
+          <h2>파일째로 <em>툭!</em> 올려요</h2>
+          <ol>
+            <li>한 쪽씩 복사하지 말고 <b>PDF 파일을 입력창으로 끌어다 놓아요</b>.</li>
+            <li>끌어다 놓기가 어려우면 입력창 옆 <b>+ 버튼 → 사진 및 파일 추가</b>를 눌러 골라요.</li>
+            <li>입력창 위에 <b>파일 이름이 붙으면</b> 성공이에요.</li>
+          </ol>
+          <div class="tip"><b>💡 휴대폰에서는</b><br>클로드 앱 입력창 옆 + 버튼 → <b>파일</b>을 눌러 PDF를 골라요. 카카오톡으로 받은 PDF는 먼저 휴대폰에 저장해 두세요.</div>
+        </div>
+        <div class="pic" aria-hidden="true">
+          <div class="win"><div class="in" style="text-align:left">
+            <div style="display:inline-block;background:#fff0f0;border:2px solid #ffc9c9;color:#e03131;border-radius:10px;padding:4px 12px;font-weight:800;font-size:.85rem;margin-bottom:10px">▣ 보험약관.pdf</div>
+            <div style="color:#9aa6c4;font-weight:700;margin-bottom:12px">클로드에게 물어보기…</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="width:40px;height:40px;border-radius:50%;border:3px solid #c9d3ea;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem">+</span><span style="width:40px;height:40px;border-radius:50%;background:#d97757;color:#fff;display:inline-flex;align-items:center;justify-content:center">↑</span></div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="step" id="s2">
+        <div>
+          <span class="no">둘째 · 요약 부탁</span>
+          <h2>"<em>세 줄로 요약해 줘</em>"</h2>
+          <ol>
+            <li>입력창에 <b>세 줄로 요약해 줘</b> 라고 쓰고 보내요.</li>
+            <li>더 쉽게: <b>초등학생도 알게 세 줄로 요약해 줘</b></li>
+            <li>궁금한 것만: <b>입원하면 보험금 나오는지만 알려 줘</b></li>
+          </ol>
+          <div class="tip"><b>💡 개인정보 조심!</b><br>주민등록번호·계좌번호가 들어 있는 문서는 그 부분을 지우거나 가린 파일로 올려 주세요.</div>
+        </div>
+        <div class="pic" aria-hidden="true">
+          <div class="win"><div class="in" style="text-align:left;font-size:.92rem">
+            <b style="display:block;margin-bottom:10px">보험 약관 세 줄 요약 (예시)</b>
+            <div style="display:grid;gap:8px">
+              <span>① 입원·수술하면 보험금이 나와요</span>
+              <span>② 미용 목적 수술은 안 돼요</span>
+              <span>③ 청구는 진단서·영수증으로</span>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <article class="step" id="s3">
+        <div>
+          <span class="no">셋째 · 덤으로</span>
+          <h2>"<em>내가 할 일만 뽑아 줘</em>"</h2>
+          <ol>
+            <li>요약 다음에 이어서 <b>내가 할 일만 뽑아 줘</b> 라고 보내요.</li>
+            <li>해야 할 일이 <b>체크리스트</b>로 정리돼요.</li>
+            <li>안내문·공문도 <b>언제까지 뭘 내야 하는지 알려 줘</b> 하면 돼요.</li>
+          </ol>
+          <div class="tip"><b>⚠️ 금액·날짜는 꼭 원본에서!</b><br>클로드가 숫자를 잘못 읽을 수도 있어요. <b>돈·날짜·기한</b>은 원본 문서에서 한 번 더 확인하세요.</div>
+          <a class="go-btn" href="https://claude.ai" target="_blank" rel="noopener">✳ 클로드에서 바로 해 보기 ↗</a>
+        </div>
+        <div class="pic" aria-hidden="true">
+          <div class="win"><div class="in" style="text-align:left;font-size:.92rem">
+            <b style="display:block;margin-bottom:10px;color:#2b8a3e">✓ 내가 할 일 (예시)</b>
+            <div style="display:grid;gap:8px">
+              <span>☐ 진단서 떼기</span><span>☐ 병원 영수증 모으기</span><span>☐ 앱으로 보험금 청구</span>
+            </div>
+          </div></div>
+        </div>
+      </article>
+
+      <div class="done">
+        <div class="big">✓</div>
+        <div>
+          <h2>PDF 툭 → "세 줄로 요약해 줘" → "할 일만 뽑아 줘"</h2>
+          <ul>
+            <li>보험 약관뿐 아니라 <b>안내문, 설명서, 계약서</b>도 똑같이 하면 돼요.</li>
+            <li>답이 어려우면 "더 쉽게", "큰 글씨로 짧게"처럼 이어서 말해 보세요.</li>
+            <li><b>금액·날짜</b>는 꼭 원본에서 한 번 더 확인하세요.</li>
+          </ul>
+          <div class="free-box">
+            <a class="f1" href="../#free-apply">🎁 무료특강 신청하기</a>
+            <a class="f2" href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">💬 오픈톡방에서 질문하기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head"><h2>자주 묻는 질문</h2><p>궁금한 질문을 누르면 답이 펼쳐져요.</p></div>
+      <div class="faq">
+        <details><summary>무료로 쓰는 클로드에서도 PDF가 되나요?</summary>
+          <div class="a">네, 무료 요금제에서도 PDF를 올릴 수 있어요. 다만 아주 두꺼운 파일은 한 번에 다 못 읽을 수 있으니, 그럴 땐 필요한 부분만 나눠서 올려 보세요.</div></details>
+        <details><summary>사진으로 찍은 문서도 되나요?</summary>
+          <div class="a">네! 종이 문서는 사진으로 찍어 올려도 돼요. 방법은 <a href="../c4/">4편: 사진 한 장 질문</a>을 보세요.</div></details>
+        <details><summary>한글(HWP) 파일은요?</summary>
+          <div class="a">한글 파일은 PDF로 저장해서 올리는 게 가장 확실해요. 한글 프로그램에서 「다른 이름으로 저장 → PDF」를 고르면 돼요.</div></details>
+        <details><summary>클로드 요약만 믿어도 되나요?</summary>
+          <div class="a">요약은 빠르게 큰 그림을 보는 용도예요. 보험금·기한처럼 중요한 숫자는 꼭 원본에서 확인하고, 헷갈리면 보험사 고객센터에 물어보세요.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="links">
+        <a href="../c4/"><b>← 4편: 사진 한 장 질문</b><small>약봉투·고지서 사진으로 쉽게 설명받기</small></a>
+        <a class="next" href="../ar/"><b>다음 편: 목소리로 대화하기 →</b><small>클로드 사용법 시리즈는 AI 자료실에 계속 올라와요</small></a>
+      </div>
+      <div class="g-cta reveal">
+        <div>
+          <h2>클로드 사용법, 매일 쉽게 알려 드려요</h2>
+          <p>무료특강에서 직접 따라 해 보고, 막히는 건 오픈톡방에서 지니쌤께 물어보세요.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-free" href="../#free-apply">무료특강 신청하기</a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">오픈톡방 입장</a>
+          <a class="btn btn-line" href="https://pf.kakao.com/_qHhpG" style="background:transparent;color:#fff;border-color:#fff" target="_blank" rel="noopener">카톡 채널 추가</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-foot"></footer>
+<div id="dock"></div>
+<script src="../js/site.js?v=20261209d"></script>
+<script>
+/* ───── 쇼츠를 올린 뒤 영상 주소의 11자리 ID만 여기에 넣으면 영상이 나와요 (예: 'M1g0cAbAKpg') ───── */
+var SHORTS_ID = 'hTd36csg4yY';
+(function(){
+  if (!SHORTS_ID) return;
+  document.getElementById('shorts').innerHTML = '<iframe src="https://www.youtube.com/embed/' + SHORTS_ID + '?rel=0" title="PDF 세 줄 요약 쇼츠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  var a = document.getElementById('yt-link'); a.href = 'https://youtube.com/shorts/' + SHORTS_ID; a.textContent = '유튜브에서 보기 ↗';
+})();
+</script>
+</body>
+</html>
