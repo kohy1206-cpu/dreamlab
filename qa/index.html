@@ -221,7 +221,7 @@
 
             <div class="field"><label for="who">단체명 또는 이름<i>*</i></label><input id="who" name="이름" required placeholder="예: ○○복지관 / 홍길동"></div>
             <div class="field"><label for="phone">연락처<i>*</i></label><input id="phone" name="연락처" type="tel" required placeholder="010-0000-0000" inputmode="tel"></div>
-            <div class="field"><label for="email">이메일</label><input id="email" name="이메일" type="email" placeholder="name@example.com"></div>
+            <div class="field"><label for="email">이메일<i>*</i></label><input id="email" name="이메일" type="email" required placeholder="name@example.com"></div>
 
             <fieldset class="field full" data-kinds="lecture"><legend>대상 연령대</legend>
               <div class="chips">
@@ -454,6 +454,7 @@
   form.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
     var miss=[].slice.call(form.querySelectorAll('[required]')).filter(function(i){return !i.disabled&&!i.value.trim();});
     if(miss.length){err.textContent='꼭 적어야 할 칸이 비어 있어요: '+miss.map(function(i){return i.previousElementSibling.textContent.replace('*','');}).join(', ');miss[0].focus();return;}
+    var em=document.getElementById('email');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err.textContent='이메일 주소를 다시 확인해 주세요. (예: name@example.com)';em.focus();return;}
     if(!document.getElementById('agree').checked){err.textContent='개인정보 수집 및 이용에 동의해 주세요.';return;}
     var d=data();document.getElementById('cf-sum').textContent=[d['문의종류'],d['담당자명'],d['연락처']].filter(Boolean).join(' · ');modal.classList.add('open');document.getElementById('cf-yes').focus();});
   document.getElementById('cf-no').onclick=function(){modal.classList.remove('open');};
