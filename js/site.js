@@ -353,7 +353,7 @@
         if (el.hasAttribute("data-count") && !el.dataset.done) { el.dataset.done = "1"; countUp(el); }
         io.unobserve(el);
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" }); /* 아주 긴 블록(등록강사 명단 등)도 모바일에서 나타나도록: 윗부분이 화면에 들어오면 표시 */
     targets.forEach(function (el) {
       if (el.getBoundingClientRect().top > vh * 0.9) { if (el.classList.contains("reveal")) el.classList.add("pre"); io.observe(el); }
       else { el.classList.add("in"); }
