@@ -42,11 +42,11 @@
   function fillNextFree() { document.querySelectorAll(".js-next-free").forEach(function (el) { el.textContent = nextFreeClass(); }); }
   fillNextFree(); document.addEventListener("DOMContentLoaded", fillNextFree);
 
-  /* 페이지 주소(짧은 주소): tc 소속강사소개 · vf 자격 조회 · qa 문의하기(강의·AX·컨설팅 통합) · ai AI강사되기 · ss 유튜브 쇼핑쇼츠 · ax AX 업무자동화 · cs 강사를 위한 1:1 컨설팅 · ar AI 자료실 */
+  /* 페이지 주소(짧은 주소): tc 소속강사소개 · vf 자격 조회 · qa 문의하기(강의·AX·컨설팅 통합) · ai AI 강사되기 · ss 유튜브 쇼핑쇼츠 · ax AX 업무 자동화 · cs 강사를 위한 1:1 컨설팅 · ar AI 자료실 */
   /* 맨 위 메뉴: 묶음(▾ 펼침) + 단독 메뉴 + 문의하기 강조 버튼 */
   var NAV = [
     { label: "협회", items: [["tc", "소속강사소개"], ["vf", "자격 조회"]] },
-    { label: "교육과정", items: [["ai", "AI강사되기"], ["ss", "유튜브 쇼핑쇼츠"], ["ax", "AX 업무자동화"], ["cs", "강사를 위한 1:1 컨설팅"]] },
+    { label: "교육과정", items: [["ai", "AI 강사되기"], ["ss", "유튜브 쇼핑쇼츠"], ["ax", "AX 업무 자동화"], ["cs", "강사를 위한 1:1 컨설팅"]] },
     { link: ["ar", "AI 자료실"] }
   ];
   var NAV_CTA = ["qa", "문의하기"];
@@ -55,9 +55,9 @@
     ["tc", "소속강사소개"],
     ["vf", "자격 조회"],
     ["qa", "문의하기"],
-    ["ai", "AI강사되기"],
+    ["ai", "AI 강사되기"],
     ["ss", "유튜브 쇼핑쇼츠"],
-    ["ax", "AX 업무자동화"],
+    ["ax", "AX 업무 자동화"],
     ["cs", "강사를 위한 1:1 컨설팅"],
     ["ar", "AI 자료실"]
   ];

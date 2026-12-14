@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<meta name="description" content="기관·기업 강의 출강, AX 업무자동화 강의와 구축, 강사를 위한 1:1 컨설팅, AI강사되기 과정까지 한 곳에서 문의하세요.">
+<meta name="description" content="기관·기업 강의 출강, AX 업무 자동화 강의와 구축, 강사를 위한 1:1 컨설팅, AI 강사되기 과정까지 한 곳에서 문의하세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한국AI활용지도사교육연구협회 · 드림랩">
 <meta property="og:title" content="문의하기 · 한국AI활용지도사교육연구협회">
-<meta property="og:description" content="기관·기업 강의 출강, AX 업무자동화 강의와 구축, 강사를 위한 1:1 컨설팅, AI강사되기 과정까지 한 곳에서 문의하세요.">
+<meta property="og:description" content="기관·기업 강의 출강, AX 업무 자동화 강의와 구축, 강사를 위한 1:1 컨설팅, AI 강사되기 과정까지 한 곳에서 문의하세요.">
 <meta property="og:url" content="https://dreamlabai.org/qa/">
 <link rel="canonical" href="https://dreamlabai.org/qa/">
 <meta property="og:image" content="https://dreamlabai.org/img/og-image.jpg">
@@ -23,12 +23,19 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#0f2350">
-<link rel="stylesheet" href="../css/site.css?v=20261215f">
+<link rel="stylesheet" href="../css/site.css?v=20261215h">
 <style>
   /* 첫 화면 */
   .iq-hero { padding: 72px 0 80px; position: relative; overflow: hidden; }
   .iq-hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-  .iq-hero h1 { margin: 14px 0 20px; }
+  .iq-hero h1, .iq-hero .iq-title { margin: 14px 0 20px; font-size: clamp(1.9rem, 5vw, 3rem); }
+  .iq-hero .iq-title em { font-style: normal; color: var(--brand); }
+  .form-top { padding-top: 40px; }
+  .form-head { margin-bottom: 24px; }
+  .form-head h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  .form-head .lead { color: var(--ink-soft); }
+  .form-head .lead b { color: var(--brand); }
+  @media (max-width: 900px) { .form-top { padding-top: 24px; padding-bottom: 56px; } .form-side { order: 2; } .form-head { margin-bottom: 16px; } }
   .iq-hero h1 em { font-style: normal; color: var(--brand); }
   .iq-hero .lead { font-size: 1.08rem; color: var(--ink-soft); max-width: 32em; margin-bottom: 28px; }
   .trust { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -145,14 +152,14 @@
   @media (max-width: 560px) { .helps { grid-template-columns: 1fr; } }
 
   /* 문의 종류 고르기 (양식 맨 위) */
-  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
   .kinds input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .kinds label { display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 14px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fbfcfe; cursor: pointer; font-weight: 700; font-size: .92rem; transition: all .15s; }
-  .kinds label small { font-weight: 500; color: var(--ink-soft); font-size: .76rem; }
+  .kinds label { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 9px 12px; border-radius: 12px; border: 2px solid var(--line); background: #fbfcfe; cursor: pointer; font-weight: 700; font-size: .86rem; line-height: 1.35; transition: all .15s; }
+  .kinds label small { font-weight: 500; color: var(--ink-soft); font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kinds input:checked + label { border-color: var(--brand); background: var(--blueprint); color: var(--brand-deep); box-shadow: 0 0 0 3px rgba(35,80,176,.12); }
   .kinds input:focus-visible + label { outline: 3px solid var(--marker); outline-offset: 2px; }
   [data-kinds][hidden] { display: none !important; }
-  @media (max-width: 560px) { .kinds { grid-template-columns: 1fr 1fr; gap: 8px; } .kinds label { padding: 11px 10px; font-size: .85rem; } .kinds label small { font-size: .7rem; } }
+  @media (max-width: 560px) { .kinds { grid-template-columns: 1fr 1fr; gap: 6px; } .kinds label { padding: 7px 9px; font-size: .8rem; border-radius: 10px; } .kinds label small { font-size: .66rem; } }
 
   /* 확인 창 · 완료 */
   .modal { position: fixed; inset: 0; background: rgba(10,20,45,.55); display: none; place-items: center; z-index: 100; padding: 20px; }
@@ -172,14 +179,138 @@
 <header id="site-head"></header>
 
 <main>
+  <!-- 문의 양식 -->
+  <section class="section form-top" id="form">
+    <div class="wrap form-head">
+      <h1>문의하기</h1>
+      <p class="lead">아래 문의서에 남겨 주시면 확인 후 연락드립니다. <b>1분이면 끝나요.</b></p>
+    </div>
+    <div class="wrap form-wrap">
+      <aside class="form-side reveal">
+        <div class="contact">
+          <h3>문의하기</h3>
+          <p>양식을 남겨 주시면 담당자가 확인 후 연락드립니다.</p>
+          <div class="phone-box">
+            <span>문의 전화 · 문자</span>
+            <a href="sms:01067798833" class="phone-num">010-6779-8833</a>
+            <small>강의 중에는 전화를 받기 어려울 수 있어요.<br>문자를 남겨 주시면 확인 후 답변드리겠습니다.</small>
+            <a class="btn btn-kakao phone-sms" href="sms:01067798833">문자 보내기</a>
+          </div>
+          <div class="phone-box">
+            <span>카카오톡 1:1 상담</span>
+            <small>드림랩 카카오톡 채널로 편하게 남겨 주세요. 확인하는 대로 답변드려요.</small>
+            <a class="btn btn-kakao phone-sms kchat" href="https://pf.kakao.com/_qHhpG/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
+          </div>
+          <p style="margin-top:14px">이메일 <a href="mailto:dreamlab8833@gmail.com">dreamlab8833@gmail.com</a><br>오픈톡방 <a href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">드림랩 오픈톡방</a></p>
+        </div>
+      </aside>
+
+      <div class="card-form">
+        <form id="iq-form" novalidate>
+          <h2>통합 문의서</h2>
+          <p class="sub"><i style="color:#e5484d;font-style:normal">*</i> 표시는 꼭 적어 주세요. 문의 종류에 따라 필요한 칸만 보입니다.</p>
+          <div class="grid2">
+            <fieldset class="field full"><legend>어떤 문의인가요?<i>*</i></legend>
+              <div class="kinds">
+                <input type="radio" id="k1" name="문의종류" value="강의·출강" data-kind="lecture" checked><label for="k1">강의 · 출강<small>기관·기업·학교 강의</small></label>
+                <input type="radio" id="k4" name="문의종류" value="AI 강사되기·자격증" data-kind="cert"><label for="k4">AI 자격증 과정<small>2급 · 1급 · 마스터</small></label>
+                <input type="radio" id="k3" name="문의종류" value="강사를 위한 1:1 컨설팅" data-kind="consult"><label for="k3">1:1 컨설팅<small>홍보·모집·강의 개설</small></label>
+                <input type="radio" id="k2" name="문의종류" value="AX 업무 자동화" data-kind="ax"><label for="k2">AX 업무 자동화<small>자동화 강의 · 구축</small></label>
+                <input type="radio" id="k5" name="문의종류" value="기타" data-kind="etc"><label for="k5">기타 문의<small>그 밖의 궁금한 점</small></label>
+              </div></fieldset>
+
+            <div class="field"><label for="who">단체명 또는 이름<i>*</i></label><input id="who" name="이름" required placeholder="예: ○○복지관 / 홍길동"></div>
+            <div class="field"><label for="phone">연락처<i>*</i></label><input id="phone" name="연락처" type="tel" required placeholder="010-0000-0000" inputmode="tel"></div>
+            <div class="field"><label for="email">이메일</label><input id="email" name="이메일" type="email" placeholder="name@example.com"></div>
+
+            <fieldset class="field full" data-kinds="lecture"><legend>대상 연령대</legend>
+              <div class="chips">
+                <input type="checkbox" id="a1" name="대상연령" value="청소년"><label for="a1">청소년</label>
+                <input type="checkbox" id="a2" name="대상연령" value="20~30대"><label for="a2">20~30대</label>
+                <input type="checkbox" id="a3" name="대상연령" value="40~50대"><label for="a3">40~50대</label>
+                <input type="checkbox" id="a4" name="대상연령" value="60대 이상"><label for="a4">60대 이상</label>
+              </div></fieldset>
+            <fieldset class="field full" data-kinds="lecture"><legend>진행 방식</legend>
+              <div class="chips">
+                <input type="radio" id="m1" name="진행방식" value="출강" checked><label for="m1">출강 (현장 방문)</label>
+                <input type="radio" id="m2" name="진행방식" value="Zoom"><label for="m2">Zoom 온라인</label>
+                <input type="radio" id="m3" name="진행방식" value="상담 후 결정"><label for="m3">상담 후 결정</label>
+              </div></fieldset>
+            <fieldset class="field full" data-kinds="lecture"><legend>관심 주제 (여러 개 선택 가능)</legend>
+              <div class="chips">
+                <input type="checkbox" id="t1" name="관심주제" value="생성형 AI 첫걸음"><label for="t1">생성형 AI 첫걸음</label>
+                <input type="checkbox" id="t2" name="관심주제" value="AX · AI 업무 자동화"><label for="t2">AX · AI 업무 자동화</label>
+                <input type="checkbox" id="t3" name="관심주제" value="AI 이미지·영상"><label for="t3">AI 이미지·영상</label>
+                <input type="checkbox" id="t4" name="관심주제" value="쇼핑쇼츠 수익화"><label for="t4">쇼핑쇼츠 수익화</label>
+                <input type="checkbox" id="t5" name="관심주제" value="시니어 디지털"><label for="t5">시니어 디지털</label>
+                <input type="checkbox" id="t6" name="관심주제" value="AI 강사 양성"><label for="t6">AI 강사 양성</label>
+              </div></fieldset>
+
+            <fieldset class="field full" data-kinds="ax"><legend>원하시는 형태</legend>
+              <div class="chips">
+                <input type="radio" id="x1" name="원하는형태" value="자동화 강의 듣기" checked><label for="x1">자동화 강의 듣기</label>
+                <input type="radio" id="x2" name="원하는형태" value="우리 가게 자동화 구축"><label for="x2">우리 가게 자동화 구축</label>
+                <input type="radio" id="x3" name="원하는형태" value="강의 + 구축 둘 다"><label for="x3">둘 다</label>
+                <input type="radio" id="x4" name="원하는형태" value="상담 후 결정"><label for="x4">상담 후 결정</label>
+              </div></fieldset>
+            <fieldset class="field full" data-kinds="ax"><legend>자동화하고 싶은 일 (여러 개 선택 가능)</legend>
+              <div class="chips">
+                <input type="checkbox" id="w1" name="관심주제" value="바이브 코딩"><label for="w1">바이브 코딩 배우기</label>
+                <input type="checkbox" id="w2" name="관심주제" value="마케팅·콘텐츠 제작"><label for="w2">카드뉴스·게시글 만들기</label>
+                <input type="checkbox" id="w3" name="관심주제" value="고객 문의·견적"><label for="w3">고객 문의·견적 관리</label>
+                <input type="checkbox" id="w4" name="관심주제" value="예약·고객 관리"><label for="w4">예약·고객 관리</label>
+                <input type="checkbox" id="w5" name="관심주제" value="금액권·적립 관리"><label for="w5">금액권·적립 차감 알림</label>
+                <input type="checkbox" id="w6" name="관심주제" value="사진·메시지 자동 전송"><label for="w6">사진·메시지 자동 전송</label>
+                <input type="checkbox" id="w7" name="관심주제" value="정보 모니터링"><label for="w7">매물·가격 모니터링</label>
+                <input type="checkbox" id="w8" name="관심주제" value="앱·웹 만들기"><label for="w8">우리 가게 앱·웹 만들기</label>
+              </div></fieldset>
+
+            <div class="field" data-kinds="consult"><label for="career">강의 경력</label><select id="career" name="강의경력"><option value="">선택해 주세요</option><option>아직 없음</option><option>1년 미만</option><option>1~3년</option><option>3년 이상</option></select></div>
+            <fieldset class="field full" data-kinds="consult"><legend>도움받고 싶은 것 (여러 개 선택 가능)</legend>
+              <div class="chips">
+                <input type="checkbox" id="c1" name="관심주제" value="강의 홍보"><label for="c1">강의 홍보</label>
+                <input type="checkbox" id="c2" name="관심주제" value="수강생 모집"><label for="c2">수강생 모집</label>
+                <input type="checkbox" id="c3" name="관심주제" value="나만의 강의 개설"><label for="c3">나만의 강의 개설</label>
+                <input type="checkbox" id="c4" name="관심주제" value="새로운 강의 수익"><label for="c4">새로운 강의로 수익 만들기</label>
+                <input type="checkbox" id="c5" name="관심주제" value="브랜딩·채널 세팅"><label for="c5">브랜딩 · 채널 세팅</label>
+              </div></fieldset>
+
+            <fieldset class="field full" data-kinds="cert"><legend>관심 있는 과정 (여러 개 선택 가능)</legend>
+              <div class="chips">
+                <input type="checkbox" id="g1" name="관심주제" value="AI활용지도사 2급"><label for="g1">2급</label>
+                <input type="checkbox" id="g2" name="관심주제" value="AI활용지도사 1급"><label for="g2">1급</label>
+                <input type="checkbox" id="g3" name="관심주제" value="AI활용지도사 마스터"><label for="g3">마스터</label>
+                <input type="checkbox" id="g4" name="관심주제" value="아직 모르겠어요"><label for="g4">아직 모르겠어요</label>
+              </div></fieldset>
+
+            <div class="field full"><label for="memo">문의 내용</label><textarea id="memo" name="문의사항" placeholder="궁금한 점, 원하시는 내용을 자유롭게 적어 주세요. (예: 희망 날짜, 장소, 인원 등)"></textarea></div>
+          </div>
+          <div class="agree">
+            <details><summary>개인정보 수집 · 이용 안내 (펼쳐 보기)</summary>
+              <div>· 수집 항목: 단체명 또는 이름, 연락처, 이메일, 문의 내용<br>· 이용 목적: 문의 확인과 상담 연락<br>· 보유 기간: 문의 처리 후 1년 (요청 시 즉시 파기)<br>· 동의하지 않으실 수 있으며, 이 경우 문의 접수가 어렵습니다.</div>
+            </details>
+            <label class="check"><input type="checkbox" id="agree"> 개인정보 수집 및 이용에 동의합니다.</label>
+          </div>
+          <div class="submit-row"><button class="btn btn-primary" type="submit">문의 접수하기</button><p class="err" id="err" role="alert"></p></div>
+        </form>
+        <div class="done" id="done">
+          <img src="../img/genie-lamp.webp" width="255" height="456" alt="">
+          <h2>문의가 접수되었습니다</h2>
+          <p>소원 접수 완료! 담당자가 확인 후 2일 안에 연락드릴게요.</p>
+          <div class="btn-row" style="justify-content:center;margin-top:20px"><a class="btn btn-line" href="../">홈으로</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="iq-hero blueprint-bg">
     <div class="wrap">
       <div>
-        <p class="eyebrow">강의 출강 · AX 업무자동화 · 1:1 컨설팅 문의</p>
-        <h1>필요한 AI,<br>우리에게 <em>맞춰서</em><br>찾아갑니다</h1>
-        <p class="lead">기관·기업·학교 강의 출강부터 우리 가게 AX 업무자동화, 강사를 위한 1:1 컨설팅까지. 무엇이든 아래 문의서 하나로 남겨 주시면 맞는 담당자가 연락드립니다.</p>
+        <p class="eyebrow">강의 출강 · AX 업무 자동화 · 1:1 컨설팅 문의</p>
+        <h2 class="iq-title">필요한 AI,<br>우리에게 <em>맞춰서</em><br>찾아갑니다</h2>
+        <p class="lead">기관·기업·학교 강의 출강부터 우리 가게 AX 업무 자동화, 강사를 위한 1:1 컨설팅까지. 무엇이든 위 문의서 하나로 남겨 주시면 맞는 담당자가 연락드립니다.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#form">문의 남기기</a>
+          <a class="btn btn-primary" href="#form">위로 가서 문의 남기기</a>
           <a class="btn btn-line" href="#helps">문의 종류 보기</a>
         </div>
         <div class="trust">
@@ -211,9 +342,9 @@
       <div class="section-head reveal"><p class="eyebrow">무엇을 도와드릴까요?</p><h2>문의는 한 곳에서, 종류만 골라 주세요</h2><p>카드를 누르면 아래 문의서에 해당 종류가 바로 선택됩니다.</p></div>
       <div class="helps">
         <a class="help reveal" href="?type=lecture#form" data-kind="lecture"><span class="ico" aria-hidden="true">🎤</span><b>강의 · 출강</b><p>기업·공공기관·복지관·학교로 찾아가는 AI 강의, Zoom 강의</p><span class="go">강의 문의하기 →</span></a>
-        <a class="help reveal" data-delay="1" href="?type=ax#form" data-kind="ax"><span class="ico" aria-hidden="true">⚙️</span><b>AX 업무자동화</b><p>바이브 코딩·마케팅 자동화 강의, 우리 가게 맞춤 자동화 구축</p><span class="go">자동화 문의하기 →</span></a>
+        <a class="help reveal" data-delay="1" href="?type=ax#form" data-kind="ax"><span class="ico" aria-hidden="true">⚙️</span><b>AX 업무 자동화</b><p>바이브 코딩·마케팅 자동화 강의, 우리 가게 맞춤 자동화 구축</p><span class="go">자동화 문의하기 →</span></a>
         <a class="help reveal" data-delay="2" href="?type=consult#form" data-kind="consult"><span class="ico" aria-hidden="true">🧭</span><b>강사를 위한 1:1 컨설팅</b><p>강의 홍보·수강생 모집·나만의 강의 개설까지, 강사의 수익 시스템을 구축해 드립니다</p><span class="go">컨설팅 문의하기 →</span></a>
-        <a class="help reveal" href="?type=cert#form" data-kind="cert"><span class="ico" aria-hidden="true">🎓</span><b>AI강사되기 · 자격증</b><p>AI활용지도사 2급·1급·마스터 과정과 수강 일정 안내</p><span class="go">과정 문의하기 →</span></a>
+        <a class="help reveal" href="?type=cert#form" data-kind="cert"><span class="ico" aria-hidden="true">🎓</span><b>AI 강사되기 · 자격증</b><p>AI활용지도사 2급·1급·마스터 과정과 수강 일정 안내</p><span class="go">과정 문의하기 →</span></a>
       </div>
     </div>
   </section>
@@ -268,133 +399,7 @@
     </div>
   </section>
 
-  <!-- 문의 양식 -->
-  <section class="section" id="form">
-    <div class="wrap form-wrap">
-      <aside class="form-side reveal">
-        <div class="contact">
-          <h3>문의하기</h3>
-          <p>양식을 남겨 주시면 담당자가 확인 후 연락드립니다.</p>
-          <div class="phone-box">
-            <span>문의 전화 · 문자</span>
-            <a href="sms:01067798833" class="phone-num">010-6779-8833</a>
-            <small>강의 중에는 전화를 받기 어려울 수 있어요.<br>문자를 남겨 주시면 확인 후 답변드리겠습니다.</small>
-            <a class="btn btn-kakao phone-sms" href="sms:01067798833">문자 보내기</a>
-          </div>
-          <div class="phone-box">
-            <span>카카오톡 1:1 상담</span>
-            <small>드림랩 카카오톡 채널로 편하게 남겨 주세요. 확인하는 대로 답변드려요.</small>
-            <a class="btn btn-kakao phone-sms kchat" href="https://pf.kakao.com/_qHhpG/chat" target="_blank" rel="noopener">카카오톡으로 상담하기</a>
-          </div>
-          <p style="margin-top:14px">이메일 <a href="mailto:dreamlab8833@gmail.com">dreamlab8833@gmail.com</a><br>오픈톡방 <a href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">드림랩 오픈톡방</a></p>
-        </div>
-      </aside>
 
-      <div class="card-form">
-        <form id="iq-form" novalidate>
-          <h2>통합 문의서</h2>
-          <p class="sub"><i style="color:#e5484d;font-style:normal">*</i> 표시는 꼭 적어 주세요. 문의 종류에 따라 필요한 칸만 보입니다.</p>
-          <div class="grid2">
-            <fieldset class="field full"><legend>어떤 문의인가요?<i>*</i></legend>
-              <div class="kinds">
-                <input type="radio" id="k1" name="문의종류" value="강의·출강" data-kind="lecture" checked><label for="k1">강의 · 출강<small>기관·기업·학교 강의</small></label>
-                <input type="radio" id="k2" name="문의종류" value="AX 업무자동화" data-kind="ax"><label for="k2">AX 업무자동화<small>자동화 강의 · 구축</small></label>
-                <input type="radio" id="k3" name="문의종류" value="강사를 위한 1:1 컨설팅" data-kind="consult"><label for="k3">강사를 위한 1:1 컨설팅<small>홍보 · 모집 · 강의 개설</small></label>
-                <input type="radio" id="k4" name="문의종류" value="AI강사되기·자격증" data-kind="cert"><label for="k4">AI강사되기 · 자격증<small>2급 · 1급 · 마스터</small></label>
-                <input type="radio" id="k5" name="문의종류" value="기타" data-kind="etc"><label for="k5">기타 문의<small>그 밖의 궁금한 점</small></label>
-              </div></fieldset>
-
-            <div class="field" data-kinds="lecture"><label for="org">단체명 (기업·기관 이름)<i>*</i></label><input id="org" name="단체명" required placeholder="예: ○○복지관"></div>
-            <div class="field" data-kinds="ax"><label for="shop">가게 · 회사 이름<i>*</i></label><input id="shop" name="단체명" required placeholder="예: ○○미용실 (개인이면 '개인')"></div>
-            <div class="field"><label for="manager">이름 (담당자명)<i>*</i></label><input id="manager" name="담당자명" required placeholder="홍길동"></div>
-            <div class="field"><label for="phone">연락처<i>*</i></label><input id="phone" name="연락처" type="tel" required placeholder="010-0000-0000" inputmode="tel"></div>
-            <div class="field"><label for="email">이메일</label><input id="email" name="이메일" type="email" placeholder="name@example.com"></div>
-
-            <div class="field" data-kinds="lecture"><label for="when">희망 일정 (날짜·시간)<i>*</i></label><input id="when" name="희망일정" required placeholder="예: 12월 둘째 주 오후 2시"></div>
-            <div class="field" data-kinds="lecture"><label for="duration">강의 진행 시간</label><input id="duration" name="진행시간" placeholder="예: 90분"></div>
-            <div class="field" data-kinds="lecture"><label for="place">강의 장소</label><input id="place" name="장소" placeholder="예: 용인시 ○○센터 3층"></div>
-            <div class="field" data-kinds="lecture ax"><label for="count">예상 인원</label><input id="count" name="예상인원" placeholder="예: 25명 (구축만 원하면 비워 두세요)"></div>
-            <fieldset class="field full" data-kinds="lecture"><legend>대상 연령대</legend>
-              <div class="chips">
-                <input type="checkbox" id="a1" name="대상연령" value="청소년"><label for="a1">청소년</label>
-                <input type="checkbox" id="a2" name="대상연령" value="20~30대"><label for="a2">20~30대</label>
-                <input type="checkbox" id="a3" name="대상연령" value="40~50대"><label for="a3">40~50대</label>
-                <input type="checkbox" id="a4" name="대상연령" value="60대 이상"><label for="a4">60대 이상</label>
-              </div></fieldset>
-            <fieldset class="field full" data-kinds="lecture"><legend>진행 방식</legend>
-              <div class="chips">
-                <input type="radio" id="m1" name="진행방식" value="출강" checked><label for="m1">출강 (현장 방문)</label>
-                <input type="radio" id="m2" name="진행방식" value="Zoom"><label for="m2">Zoom 온라인</label>
-                <input type="radio" id="m3" name="진행방식" value="상담 후 결정"><label for="m3">상담 후 결정</label>
-              </div></fieldset>
-            <fieldset class="field full" data-kinds="lecture"><legend>관심 주제 (여러 개 선택 가능)</legend>
-              <div class="chips">
-                <input type="checkbox" id="t1" name="관심주제" value="생성형 AI 첫걸음"><label for="t1">생성형 AI 첫걸음</label>
-                <input type="checkbox" id="t2" name="관심주제" value="AX · AI 업무 자동화"><label for="t2">AX · AI 업무 자동화</label>
-                <input type="checkbox" id="t3" name="관심주제" value="AI 이미지·영상"><label for="t3">AI 이미지·영상</label>
-                <input type="checkbox" id="t4" name="관심주제" value="쇼핑쇼츠 수익화"><label for="t4">쇼핑쇼츠 수익화</label>
-                <input type="checkbox" id="t5" name="관심주제" value="시니어 디지털"><label for="t5">시니어 디지털</label>
-                <input type="checkbox" id="t6" name="관심주제" value="AI 강사 양성"><label for="t6">AI 강사 양성</label>
-              </div></fieldset>
-
-            <div class="field" data-kinds="ax"><label for="biz">업종</label><input id="biz" name="업종" placeholder="예: 미용실, 꽃집, 부동산, 공방"></div>
-            <fieldset class="field full" data-kinds="ax"><legend>원하시는 형태</legend>
-              <div class="chips">
-                <input type="radio" id="x1" name="원하는형태" value="자동화 강의 듣기" checked><label for="x1">자동화 강의 듣기</label>
-                <input type="radio" id="x2" name="원하는형태" value="우리 가게 자동화 구축"><label for="x2">우리 가게 자동화 구축</label>
-                <input type="radio" id="x3" name="원하는형태" value="강의 + 구축 둘 다"><label for="x3">둘 다</label>
-                <input type="radio" id="x4" name="원하는형태" value="상담 후 결정"><label for="x4">상담 후 결정</label>
-              </div></fieldset>
-            <fieldset class="field full" data-kinds="ax"><legend>자동화하고 싶은 일 (여러 개 선택 가능)</legend>
-              <div class="chips">
-                <input type="checkbox" id="w1" name="관심주제" value="바이브 코딩"><label for="w1">바이브 코딩 배우기</label>
-                <input type="checkbox" id="w2" name="관심주제" value="마케팅·콘텐츠 제작"><label for="w2">카드뉴스·게시글 만들기</label>
-                <input type="checkbox" id="w3" name="관심주제" value="고객 문의·견적"><label for="w3">고객 문의·견적 관리</label>
-                <input type="checkbox" id="w4" name="관심주제" value="예약·고객 관리"><label for="w4">예약·고객 관리</label>
-                <input type="checkbox" id="w5" name="관심주제" value="금액권·적립 관리"><label for="w5">금액권·적립 차감 알림</label>
-                <input type="checkbox" id="w6" name="관심주제" value="사진·메시지 자동 전송"><label for="w6">사진·메시지 자동 전송</label>
-                <input type="checkbox" id="w7" name="관심주제" value="정보 모니터링"><label for="w7">매물·가격 모니터링</label>
-                <input type="checkbox" id="w8" name="관심주제" value="앱·웹 만들기"><label for="w8">우리 가게 앱·웹 만들기</label>
-              </div></fieldset>
-
-            <div class="field" data-kinds="consult"><label for="field">지금 하시는 일 · 강의 분야</label><input id="field" name="현재분야" placeholder="예: 꽃꽂이 노하우, 시니어 스마트폰 강의 중"></div>
-            <div class="field" data-kinds="consult"><label for="career">강의 경력</label><select id="career" name="강의경력"><option value="">선택해 주세요</option><option>아직 없음</option><option>1년 미만</option><option>1~3년</option><option>3년 이상</option></select></div>
-            <fieldset class="field full" data-kinds="consult"><legend>도움받고 싶은 것 (여러 개 선택 가능)</legend>
-              <div class="chips">
-                <input type="checkbox" id="c1" name="관심주제" value="강의 홍보"><label for="c1">강의 홍보</label>
-                <input type="checkbox" id="c2" name="관심주제" value="수강생 모집"><label for="c2">수강생 모집</label>
-                <input type="checkbox" id="c3" name="관심주제" value="나만의 강의 개설"><label for="c3">나만의 강의 개설</label>
-                <input type="checkbox" id="c4" name="관심주제" value="새로운 강의 수익"><label for="c4">새로운 강의로 수익 만들기</label>
-                <input type="checkbox" id="c5" name="관심주제" value="브랜딩·채널 세팅"><label for="c5">브랜딩 · 채널 세팅</label>
-              </div></fieldset>
-
-            <fieldset class="field full" data-kinds="cert"><legend>관심 있는 과정 (여러 개 선택 가능)</legend>
-              <div class="chips">
-                <input type="checkbox" id="g1" name="관심주제" value="AI활용지도사 2급"><label for="g1">2급</label>
-                <input type="checkbox" id="g2" name="관심주제" value="AI활용지도사 1급"><label for="g2">1급</label>
-                <input type="checkbox" id="g3" name="관심주제" value="AI활용지도사 마스터"><label for="g3">마스터</label>
-                <input type="checkbox" id="g4" name="관심주제" value="아직 모르겠어요"><label for="g4">아직 모르겠어요</label>
-              </div></fieldset>
-
-            <div class="field full"><label for="memo">문의 사항</label><textarea id="memo" name="문의사항" placeholder="궁금한 점, 원하시는 내용을 자유롭게 적어 주세요."></textarea></div>
-          </div>
-          <div class="agree">
-            <details><summary>개인정보 수집 · 이용 안내 (펼쳐 보기)</summary>
-              <div>· 수집 항목: 단체·가게 이름, 이름, 연락처, 이메일, 문의 내용<br>· 이용 목적: 문의 확인과 상담 연락<br>· 보유 기간: 문의 처리 후 1년 (요청 시 즉시 파기)<br>· 동의하지 않으실 수 있으며, 이 경우 문의 접수가 어렵습니다.</div>
-            </details>
-            <label class="check"><input type="checkbox" id="agree"> 개인정보 수집 및 이용에 동의합니다.</label>
-          </div>
-          <div class="submit-row"><button class="btn btn-primary" type="submit">문의 접수하기</button><p class="err" id="err" role="alert"></p></div>
-        </form>
-        <div class="done" id="done">
-          <img src="../img/genie-lamp.webp" width="255" height="456" alt="">
-          <h2>문의가 접수되었습니다</h2>
-          <p>소원 접수 완료! 담당자가 확인 후 2일 안에 연락드릴게요.</p>
-          <div class="btn-row" style="justify-content:center;margin-top:20px"><a class="btn btn-line" href="../">홈으로</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="cf-title">
@@ -407,7 +412,7 @@
 
 <footer id="site-foot"></footer>
 <div id="dock"></div>
-<script src="../js/site.js?v=20261215f"></script>
+<script src="../js/site.js?v=20261215h"></script>
 <script>
 /* 강의 사진 슬라이드: 3초마다 다음 사진, 점을 누르면 해당 사진 */
 (function () {
@@ -442,15 +447,15 @@
   document.querySelectorAll('.help[data-kind]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();setKind(a.getAttribute('data-kind'));history.replaceState(null,'','?type='+a.getAttribute('data-kind')+'#form');document.getElementById('form').scrollIntoView({behavior:'smooth'});});});
 
   function data(){var fd=new FormData(form),o={};fd.forEach(function(v,k){if(v==='')return;o[k]=o[k]?o[k]+', '+v:v;});o['접수시각']=new Date().toLocaleString('ko-KR');
-    var kind=o['문의종류']||'강의·출강';o['보낸곳']='홈페이지 문의 · '+kind;if(!o['단체명'])o['단체명']='개인';
-    var extra=[['업종','업종'],['원하는형태','원하는 형태'],['현재분야','하는 일·분야'],['강의경력','강의 경력']].filter(function(p){return o[p[0]];}).map(function(p){return p[1]+': '+o[p[0]];});
+    var kind=o['문의종류']||'강의·출강';o['보낸곳']='홈페이지 문의 · '+kind;o['단체명']=o['이름']||'';o['담당자명']=o['이름']||'';delete o['이름'];
+    var extra=[['원하는형태','원하는 형태'],['강의경력','강의 경력']].filter(function(p){return o[p[0]];}).map(function(p){return p[1]+': '+o[p[0]];});
     o['문의사항']='['+kind+'] '+(extra.length?extra.join(' / ')+'\n':'')+(o['문의사항']||'');
     if(kind!=='강의·출강'){o['관심주제']=kind+(o['관심주제']?' - '+o['관심주제']:'');}try{var r=window.KAIA_SRC?window.KAIA_SRC():{};o['처음 유입경로']=r.first||'알 수 없음';o['최근 유입경로']=r.last||'알 수 없음';o['첫 방문일']=r.firstDay||'';}catch(e){}return o;}
   form.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
     var miss=[].slice.call(form.querySelectorAll('[required]')).filter(function(i){return !i.disabled&&!i.value.trim();});
     if(miss.length){err.textContent='꼭 적어야 할 칸이 비어 있어요: '+miss.map(function(i){return i.previousElementSibling.textContent.replace('*','');}).join(', ');miss[0].focus();return;}
     if(!document.getElementById('agree').checked){err.textContent='개인정보 수집 및 이용에 동의해 주세요.';return;}
-    var d=data();document.getElementById('cf-sum').textContent=[d['문의종류'],d['단체명'],d['담당자명'],d['희망일정']].filter(Boolean).join(' · ');modal.classList.add('open');document.getElementById('cf-yes').focus();});
+    var d=data();document.getElementById('cf-sum').textContent=[d['문의종류'],d['담당자명'],d['연락처']].filter(Boolean).join(' · ');modal.classList.add('open');document.getElementById('cf-yes').focus();});
   document.getElementById('cf-no').onclick=function(){modal.classList.remove('open');};
   document.getElementById('cf-yes').onclick=function(){
     var btn=this;btn.disabled=true;btn.textContent='보내는 중…';
