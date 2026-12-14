@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0f2350">
-<link rel="stylesheet" href="css/site.css?v=20261215a">
+<link rel="stylesheet" href="css/site.css?v=20261215c">
 <style>
   /* ---------- 첫 화면 ---------- */
   .hero { padding: 56px 0 64px; border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -99,6 +99,7 @@
   .gd3 { position: absolute; left: -50px; top: 464px; width: 480px; }
   .slab { position: absolute; left: 0; top: -150.0px; width: 480px; height: 300px; background: #cfd8ea; border: 1.5px solid #9fb0d0; transform: rotateX(90deg); }
   .slab-front { position: absolute; left: 0; top: 0; width: 480px; height: 26px; transform: translateZ(150.0px); background: #b7c3dc; font-size: .72rem; font-weight: 700; color: #46546b; display: flex; align-items: center; justify-content: center; }
+  .build-grid > * { min-width: 0; } .blueprint-bg { overflow-x: clip; } /* 휴대폰에서 3D 건물 때문에 페이지가 옆으로 넓어지지 않게 */
   @media (max-width: 500px) { .b3d-scene { transform: scale(.78); transform-origin: top center; height: 443px; } }
   @media (prefers-reduced-motion: reduce) { .b3d, .fl3, .rf3 { transition: none !important; } }
 
@@ -784,7 +785,7 @@
 
 <footer id="site-foot"></footer>
 <div id="dock"></div>
-<script src="js/site.js?v=20261215a"></script>
+<script src="js/site.js?v=20261215c"></script>
 <script>
 /* 협회 소개 영상: 끝나면 다음 영상, 4개 반복 */
 (function () {

@@ -138,9 +138,9 @@
     var fab = document.createElement("a");
     fab.className = "kakao-fab";
     fab.href = LINKS.kakaoChat; fab.target = "_blank"; fab.rel = "noopener";
-    fab.setAttribute("aria-label", "카카오톡으로 상담하기");
-    fab.title = "카카오톡으로 상담하기";
-    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.7 6.78-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.62-1.78 3.68-2.5.67.1 1.37.15 2.07.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>TALK</span>';
+    fab.setAttribute("aria-label", "카카오톡 AI 챗봇 상담 (24시간)");
+    fab.title = "카카오톡 AI 챗봇 상담 (24시간)";
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.88 5.37 4.7 6.78-.2.74-.74 2.7-.85 3.12-.13.52.19.51.4.37.17-.11 2.62-1.78 3.68-2.5.67.1 1.37.15 2.07.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg><span>TALK</span><em class="fab-tip">AI 챗봇 상담</em>';
     document.body.appendChild(fab);
   }
 
