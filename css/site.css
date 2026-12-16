@@ -221,6 +221,6 @@ p { margin: 0; }
 .kakao-fab svg { position: absolute; width: 46px; height: 46px; fill: #3C1E1E; }
 .kakao-fab span { position: relative; margin-top: -3px; font: 800 11px/1 Arial, sans-serif; letter-spacing: .3px; color: #ffd84d; }
 @media (max-width: 760px) { .kakao-fab { right: 14px; bottom: 96px; width: 56px; height: 56px; } .kakao-fab svg { width: 40px; height: 40px; } .kakao-fab span { font-size: 10px; } }
-.kakao-fab .fab-tip { position: absolute; bottom: calc(100% + 4px); right: -2px; white-space: nowrap; font-style: normal; font-size: .72rem; font-weight: 800; color: #16233a; letter-spacing: -.01em; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; pointer-events: none; }
+.kakao-fab .fab-tip { position: absolute; bottom: calc(100% + 4px); right: -2px; white-space: nowrap; font-style: normal; font-size: .72rem; font-weight: 800; color: #16233a; letter-spacing: -.01em; text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 1.5px 1.5px 0 #fff, 0 -1.5px 0 #fff, 0 1.5px 0 #fff, -1.5px 0 0 #fff, 1.5px 0 0 #fff, 0 0 4px #fff; pointer-events: none; }
 @media (max-width: 760px) { .kakao-fab .fab-tip { font-size: .68rem; } }
 @media print { .kakao-fab { display: none; } }
