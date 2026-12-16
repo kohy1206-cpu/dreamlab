@@ -129,8 +129,9 @@
     dock.className = "dock";
     var custom = dock.getAttribute("data-buttons");
     dock.innerHTML = '<div class="wrap">' + (custom ||
-      ('<a class=\"btn btn-primary js-free\" href=\"' + (LINKS.freePopup ? "#free-apply" : LINKS.freeClass) + '\"' + (LINKS.freePopup ? "" : ' target=\"_blank\" rel=\"noopener\"') + '>무료특강 신청</a>' +
-       '<a class=\"btn btn-kakao\" href=\"' + LINKS.kakaoChannel + '\" target=\"_blank\" rel=\"noopener\"><span class="lbl-lg">채널 추가하고 소식받기</span><span class="lbl-sm">카톡 소식받기</span></a>')) + "</div>";
+      ('<a class=\"btn btn-primary js-free\" aria-label=\"무료특강 신청\" href=\"' + (LINKS.freePopup ? "#free-apply" : LINKS.freeClass) + '\"' + (LINKS.freePopup ? "" : ' target=\"_blank\" rel=\"noopener\"') + '><span class="lbl-lg">무료특강 신청</span><span class="lbl-sm">무료특강<br>신청</span></a>' +
+       '<a class=\"btn btn-ask\" href=\"' + ROOT + 'qa/#form\">문의하기</a>' +
+       '<a class=\"btn btn-kakao\" aria-label=\"카카오톡 채널 추가하고 소식받기\" href=\"' + LINKS.kakaoChannel + '\" target=\"_blank\" rel=\"noopener\"><span class="lbl-lg">채널 추가하고 소식받기</span><span class="lbl-sm">채널 추가<br>소식받기</span></a>')) + "</div>";
   }
 
   /* 오른쪽 아래 떠 있는 카카오톡 상담 버튼 (1:1 채팅 → 카나나 상담매니저가 답변) */

@@ -125,7 +125,7 @@ p { margin: 0; }
 .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(22,35,58,.08); }
 .dock .wrap { display: flex; gap: 10px; padding-top: 10px; padding-bottom: 10px; }
 .dock .btn { flex: 1; min-height: 56px; padding: 0 12px; }
-@media (min-width: 1061px) { .dock .wrap { justify-content: flex-end; } .dock .btn { flex: none; min-width: 240px; } }
+
 
 /* ---------- 준비 중 페이지 ---------- */
 .stub { padding: 120px 0; text-align: center; }
@@ -150,7 +150,9 @@ p { margin: 0; }
 @media (max-width: 700px) { .genie-say .wrap { grid-template-columns: 1fr; justify-items: center; } .genie-say img { width: 200px; } .genie-say .say::before { left: 50%; top: -13px; margin: 0 0 0 -11px; transform: rotate(135deg); } }
 
 .dock .lbl-sm { display: none; }
-@media (max-width: 480px) { .dock .lbl-lg { display: none; } .dock .lbl-sm { display: inline; } .dock .btn { font-size: .92rem; } }
+.btn-ask { background: #fff; color: var(--brand-deep); border: 2px solid var(--brand); }
+.btn-ask:hover { background: var(--blueprint); }
+@media (max-width: 480px) { .dock .lbl-lg { display: none; } .dock .lbl-sm { display: inline; } .dock .wrap { gap: 6px; } .dock .btn { font-size: .88rem; padding: 0 6px; min-height: 52px; white-space: nowrap; } .dock .btn-kakao::before { width: 18px; height: 16px; } .dock .btn { line-height: 1.2; text-align: center; } }
 
 /* ---------- PC 문자 버튼 팝업 ---------- */
 .sms-pop { position: fixed; inset: 0; z-index: 200; background: rgba(10,20,45,.55); display: none; place-items: center; padding: 20px; }
