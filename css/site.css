@@ -10,7 +10,7 @@
   --blueprint: #e9eef8;    /* 설계도 격자 바탕 */
   --line: #d6dde0;
   --marker: #ffd84d;       /* 형광펜 강조 */
-  --kakao: #fee500;        /* 카카오 결제 버튼 */
+  --kakao: #ffd84d;        /* 카카오 버튼도 홈페이지 노란색(--marker)과 같은 색으로 통일 (2026-12-17) */
   --kakao-ink: #191600;
 
   --font-display: "Hahmlet", "Noto Serif KR", serif;
@@ -216,10 +216,10 @@ p { margin: 0; }
 .fc-when b { color: #c0151b; margin-left: 4px; }
 
 /* 오른쪽 아래 카카오톡 상담 버튼 (하단 고정 바 위에 뜸) */
-.kakao-fab { position: fixed; right: 20px; bottom: 100px; z-index: 70; width: 64px; height: 64px; border-radius: 50%; background: #FEE500; color: #3C1E1E; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.22); text-decoration: none; transition: transform .15s ease; }
+.kakao-fab { position: fixed; right: 20px; bottom: 100px; z-index: 70; width: 64px; height: 64px; border-radius: 50%; background: #ffd84d; color: #3C1E1E; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.22); text-decoration: none; transition: transform .15s ease; }
 .kakao-fab:hover, .kakao-fab:focus-visible { transform: scale(1.08); }
 .kakao-fab svg { position: absolute; width: 46px; height: 46px; fill: #3C1E1E; }
-.kakao-fab span { position: relative; margin-top: -3px; font: 800 11px/1 Arial, sans-serif; letter-spacing: .3px; color: #FEE500; }
+.kakao-fab span { position: relative; margin-top: -3px; font: 800 11px/1 Arial, sans-serif; letter-spacing: .3px; color: #ffd84d; }
 @media (max-width: 760px) { .kakao-fab { right: 14px; bottom: 96px; width: 56px; height: 56px; } .kakao-fab svg { width: 40px; height: 40px; } .kakao-fab span { font-size: 10px; } }
 .kakao-fab .fab-tip { position: absolute; bottom: calc(100% + 4px); right: -2px; white-space: nowrap; font-style: normal; font-size: .72rem; font-weight: 800; color: #16233a; letter-spacing: -.01em; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; pointer-events: none; }
 @media (max-width: 760px) { .kakao-fab .fab-tip { font-size: .68rem; } }
