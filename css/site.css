@@ -175,10 +175,10 @@ p { margin: 0; }
 .fc-pop.open { display: grid; }
 .fc-box { position: relative; background: #fff; border-radius: 24px; width: 100%; max-width: 520px; padding: 30px 26px 24px; box-shadow: 0 30px 60px rgba(0,0,0,.3); border-top: 8px solid var(--brand); animation: smsIn .25s ease; margin: auto; }
 .fc-x { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 1.9rem; line-height: 1; color: var(--ink-soft); cursor: pointer; padding: 6px 10px; }
-.fc-badge { display: inline-block; background: var(--marker); color: var(--brand-deep); font-weight: 800; font-size: .76rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-.fc-box h3 { font-size: 1.3rem; line-height: 1.45; margin-bottom: 6px; }
+.fc-badge { display: inline-block; background: var(--marker); color: var(--brand-deep); font-weight: 800; font-size: .66rem; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.fc-box h3 { font-size: 1.08rem; line-height: 1.4; margin-bottom: 4px; }
 .fc-box h3 em { font-style: normal; color: var(--brand); }
-.fc-sub { color: var(--ink-soft); font-size: .88rem; margin-bottom: 16px; }
+.fc-sub { color: var(--ink-soft); font-size: .64rem; line-height: 1.45; margin: 6px 0 12px; }
 .fc-f { display: grid; gap: 5px; margin-bottom: 12px; border: 0; padding: 0; }
 .fc-f > span, .fc-f legend { font-weight: 700; font-size: .88rem; padding: 0; }
 .fc-f i { color: #e5484d; font-style: normal; }
@@ -213,7 +213,7 @@ p { margin: 0; }
 .yt-out:hover { background: #fff1f1; }
 
 /* 무료특강 팝업: 다음 특강 날짜 */
-.fc-when { margin: 6px 0 2px; padding: 10px 14px; border-radius: 12px; background: #fff7d6; color: #6b4a00; font-size: .95rem; font-weight: 700; }
+.fc-when { margin: 6px 0 2px; padding: 7px 12px; border-radius: 10px; background: #fff7d6; color: #6b4a00; font-size: .8rem; font-weight: 700; }
 .fc-when b { color: #c0151b; margin-left: 4px; }
 
 /* 오른쪽 아래 카카오톡 상담 버튼 (하단 고정 바 위에 뜸) */

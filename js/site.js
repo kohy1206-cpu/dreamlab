@@ -240,7 +240,7 @@
       '<p class="fc-sub">이름과 연락처를 남겨 주시면 문자·카톡, 이메일로 줌링크를 보내 드려요.</p>' +
       '<label class="fc-f"><span>이름 <i>*</i></span><input name="이름" autocomplete="name" required></label>' +
       '<label class="fc-f"><span>전화번호 <i>*</i></span><input name="전화번호" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label>' +
-      '<label class="fc-f"><span>이메일 <i>*</i></span><input name="이메일" type="email" inputmode="email" autocomplete="email" placeholder="example@naver.com" required></label>' +
+      '<label class="fc-f"><span>이메일 <i>*</i></span><input name="이메일" type="email" inputmode="email" autocomplete="email" placeholder="example@gmail.com" required></label>' +
       '<div class="fc-agree">' +
       '<label><input type="checkbox" name="개인정보동의"> <span><b>[필수]</b> 개인정보 수집·이용 및 무료특강 안내 수신에 동의합니다.</span></label>' +
       '<details><summary>내용 보기</summary><p><b>① 개인정보 수집·이용</b> 수집 항목: 이름, 전화번호, 이메일, 방문 경로 · 목적: 무료특강 안내와 초대장 발송 · 보관: 동의 철회 시 또는 수집일로부터 1년 후 파기</p><p><b>② 안내 수신</b> 무료특강 일정과 줌링크를 문자·카카오톡·이메일로 보내 드립니다. 언제든 수신을 거부할 수 있습니다.</p><p>동의를 거부할 수 있으나 이 경우 특강 초대를 받을 수 없습니다.</p></details>' +
@@ -268,7 +268,7 @@
       var f = form.elements, name = f["이름"].value.trim(), tel = f["전화번호"].value.replace(/[^0-9]/g, ""), mail = f["이메일"].value.trim();
       if (name.length < 2) return bad(f["이름"], "이름을 적어 주세요.");
       if (!/^01[016789][0-9]{7,8}$/.test(tel)) return bad(f["전화번호"], "휴대폰 번호를 010-0000-0000 형식으로 적어 주세요.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return bad(f["이메일"], "이메일 주소를 정확히 적어 주세요. (예: example@naver.com)");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return bad(f["이메일"], "이메일 주소를 정확히 적어 주세요. (예: example@gmail.com)");
       if (!f["개인정보동의"].checked) { err.textContent = "필수 동의에 체크해 주세요."; return; }
       var src = getSrc();
       var data = { "구분": "무료특강", "접수시각": new Date().toLocaleString("ko-KR"), "이름": name, "전화번호": tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3"), "이메일": mail, "처음 유입경로": src.first, "최근 유입경로": src.last, "첫 방문일": src.firstDay, "신청페이지": from, "개인정보동의": "동의", "안내수신동의": "동의" };
