@@ -202,8 +202,10 @@
     var DAY90 = 90 * 864e5;
     function load(k) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v && Date.now() - v.t <= DAY90 ? v : null; } catch (x) { return null; } }
     function keep(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (x) {} }
+    var viaCode = "";   /* 이번에 짧은 주소(?from=)로 들어왔으면 그 코드 */
     try {
       var q = new URLSearchParams(location.search), code = q.get("from") || q.get("utm_source") || "";
+      viaCode = code;
       var ref = "";
       if (!code && document.referrer) { var rh = new URL(document.referrer).hostname.replace(/^www\./, ""); if (rh && rh !== location.hostname.replace(/^www\./, "")) ref = rh; }
       var now = { s: code ? srcName(code) : ref ? ref + " (링크)" : "직접 방문", t: Date.now() };
@@ -252,7 +254,7 @@
       "</div>";
     document.body.appendChild(box);
     var form = box.querySelector(".fc-form"), err = box.querySelector(".fc-err"), done = box.querySelector(".fc-done"), last = null, from = "";
-    function open(a) { last = a; from = document.title.split(" · ")[0]; form.hidden = false; done.hidden = true; err.textContent = ""; box.classList.add("open"); document.body.style.overflow = "hidden"; setTimeout(function () { form.querySelector("input").focus(); }, 50); }
+    function open(a) { last = a; from = document.title.split(" · ")[0]; form.hidden = false; done.hidden = true; err.textContent = ""; box.classList.add("open"); document.body.style.overflow = "hidden"; if (a) setTimeout(function () { form.querySelector("input").focus(); }, 50); }
     function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last) last.focus(); }
     box.querySelector(".fc-x").addEventListener("click", close);
     box.addEventListener("click", function (e) { if (e.target === box) close(); });
@@ -273,7 +275,7 @@
       var data = { "구분": "무료특강", "접수시각": new Date().toLocaleString("ko-KR"), "이름": name, "전화번호": tel.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3"), "이메일": mail, "처음 유입경로": src.first, "최근 유입경로": src.last, "첫 방문일": src.firstDay, "신청페이지": from, "개인정보동의": "동의", "안내수신동의": "동의" };
       var go = form.querySelector(".fc-go"); go.disabled = true; go.textContent = "보내는 중…"; err.textContent = "";
       fetch(LINKS.inquiryEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(function () { form.reset(); form.hidden = true; done.hidden = false; })
+        .then(function () { form.reset(); form.hidden = true; done.hidden = false; try { localStorage.setItem("kaia_applied", String(Date.now())); } catch (x) {} })
         .catch(function () { err.innerHTML = '전송이 되지 않았어요. <a href="' + LINKS.freeClass + '" target="_blank" rel="noopener">신청서 페이지</a>로 신청해 주세요.'; })
         .then(function () { go.disabled = false; go.textContent = "무료특강 초대 신청하기"; });
     });
@@ -282,6 +284,17 @@
     function isFree(a) { return !box.contains(a) && ((a.href || "").indexOf(FORM) === 0 || a.classList.contains("js-free") || a.id === "free-link"); }
     function tame() { document.querySelectorAll("a[href]").forEach(function (a) { if (isFree(a)) { a.setAttribute("href", "#free-apply"); a.removeAttribute("target"); a.classList.add("js-free"); } }); }
     tame(); document.addEventListener("DOMContentLoaded", tame); window.addEventListener("load", tame);
+    /* 짧은 주소(SNS 링크)로 들어온 사람에게는 신청창을 먼저 띄움 (2026-12-17)
+       - 하루에 한 번만 / 이 브라우저에서 이미 신청을 마쳤으면 띄우지 않음
+       - dreamlabai.org 만 치고 들어온 사람(직접 방문)은 띄우지 않음 */
+    if (viaCode) {
+      var today = new Date().toDateString(), seen = "", applied = "";
+      try { seen = localStorage.getItem("kaia_pop_day") || ""; applied = localStorage.getItem("kaia_applied") || ""; } catch (x) {}
+      if (!applied && seen !== today) {
+        try { localStorage.setItem("kaia_pop_day", today); } catch (x) {}
+        setTimeout(function () { if (!box.classList.contains("open")) open(null); }, 1200);
+      }
+    }
     window.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]"); if (!a || !isFree(a)) return;
       e.preventDefault(); e.stopImmediatePropagation(); tame(); open(a);
