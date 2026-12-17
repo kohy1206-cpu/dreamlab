@@ -190,11 +190,12 @@ p { margin: 0; }
 .fc-chips input:checked + label { background: var(--brand); color: #fff; border-color: var(--brand); }
 .fc-chips input:focus-visible + label { outline: 3px solid var(--marker); outline-offset: 2px; }
 .fc-etc { margin-top: 8px; }
-.fc-agree { background: var(--paper); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; font-size: .84rem; }
-.fc-agree label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
-.fc-agree input { width: 19px; height: 19px; accent-color: var(--brand); flex: none; margin-top: 2px; }
+.fc-agree { background: var(--paper); border-radius: 12px; padding: 8px 12px; display: grid; gap: 4px; font-size: .66rem; line-height: 1.45; }
+.fc-agree label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.fc-agree input { width: 17px; height: 17px; accent-color: var(--brand); flex: none; margin: 0; }
 .fc-agree b { color: var(--brand); }
-.fc-agree details { margin-left: 27px; color: var(--ink-soft); font-size: .78rem; }
+.fc-agree details { margin-left: 23px; color: var(--ink-soft); font-size: .62rem; }
+.fc-agree details p { margin: 4px 0 0; }
 .fc-agree summary { cursor: pointer; color: var(--brand); font-weight: 700; }
 .fc-err { min-height: 1.3em; color: #e5484d; font-size: .86rem; font-weight: 700; margin: 10px 0 6px; }
 .fc-go { width: 100%; }
