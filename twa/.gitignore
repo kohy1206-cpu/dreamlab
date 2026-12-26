@@ -1,0 +1,9 @@
+# 서명 키·생성된 Android 프로젝트·빌드 산출물은 커밋하지 않는다
+android.keystore
+*.keystore
+*.jks
+android/
+app-release-bundle.aab
+app-release-signed.apk
+fingerprints.txt
+manifest-checksum.txt

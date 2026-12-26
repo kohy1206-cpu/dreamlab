@@ -1278,7 +1278,7 @@ body.track-mode {
 }
 .toast.show { opacity: 1; }
 
-/* Top single-line brand bar (entire bar opens dreamlabai.org/pk) */
+/* Top single-line brand bar (entire bar opens dreamlabai.org) */
 a.top-brandbar {
   display: flex;
   align-items: center;
@@ -1330,7 +1330,7 @@ a.top-brandbar:active { transform: scale(.985); }
   white-space: nowrap;
 }
 
-/* Brand footer card (entire card opens dreamlabai.org/pk, 1-line name) */
+/* Brand footer card (entire card opens the open chat, 1-line name) */
 a.brand-card {
   display: flex;
   flex-direction: column;
@@ -1993,7 +1993,7 @@ a.brand-card:active { transform: scale(.985); }
 </svg>
 
 <main class="wrap">
-  <a class="top-brandbar" href="https://dreamlabai.org/pk" target="_blank" rel="noopener">
+  <a class="top-brandbar" href="https://dreamlabai.org/" data-from target="_blank" rel="noopener">
     <div class="top-brand-left">
       <img class="top-brand-logo" src="dreamlab-logo.png" alt="한국AI활용지도사교육연구협회">
       <span class="top-brand-name">한국AI활용지도사교육연구협회</span>
@@ -5035,6 +5035,26 @@ a.brand-card:active { transform: scale(.985); }
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
   }
+})();
+</script>
+<script>
+/* 유입 채널 표시(/apply/ 와 같은 규칙): ?src=web|play|pickle 또는 구글 플레이 앱(TWA)에서 열리면 기억하고,
+   홈페이지로 가는 링크(data-from)에 ?from=app_<채널> 을 붙인다. */
+(function () {
+  try {
+    var OK = { web: 1, play: 1, pickle: 1 };
+    var q = new URLSearchParams(location.search).get('src');
+    var ch = OK[q] ? q : '';
+    if (!ch && document.referrer.indexOf('android-app://org.dreamlabai.instructorhub') === 0) ch = 'play';
+    if (ch) { try { localStorage.setItem('ih_src', ch); } catch (e) {} }
+    else { try { ch = localStorage.getItem('ih_src') || ''; } catch (e) {} }
+    if (!OK[ch]) ch = 'web';
+    document.querySelectorAll('a[data-from]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      u.searchParams.set('from', 'app_' + ch);
+      a.href = u.href;
+    });
+  } catch (e) {}
 })();
 </script>
 </body>

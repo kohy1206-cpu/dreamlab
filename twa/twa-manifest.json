@@ -1,0 +1,41 @@
+{
+  "packageId": "org.dreamlabai.instructorhub",
+  "host": "dreamlabai.org",
+  "name": "강사모집 지원기",
+  "launcherName": "강사지원기",
+  "display": "standalone",
+  "themeColor": "#14181F",
+  "themeColorDark": "#101114",
+  "navigationColor": "#14181F",
+  "navigationColorDark": "#101114",
+  "navigationDividerColor": "#00000000",
+  "navigationDividerColorDark": "#00000000",
+  "backgroundColor": "#F6F7F9",
+  "enableNotifications": false,
+  "startUrl": "/app/",
+  "iconUrl": "https://dreamlabai.org/app/icons/icon-512.png",
+  "maskableIconUrl": "https://dreamlabai.org/app/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://dreamlabai.org/app/manifest.webmanifest",
+  "fullScopeUrl": "https://dreamlabai.org/app/",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "minSdkVersion": 24,
+  "orientation": "portrait-primary",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": []
+}

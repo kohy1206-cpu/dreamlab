@@ -167,6 +167,51 @@ img { max-width: 100%; }
   border-radius: 999px;
 }
 
+/* 1/3 공개 무료특강 · 3갈래 참여 안내 */
+.live-card {
+  margin-top: 16px;
+  background: var(--card);
+  border: 2px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+}
+.live-date {
+  display: inline-block;
+  background: var(--blue-bg);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+.live-card h2 { margin-top: 10px; }
+.live-card .sub { margin: 8px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--quiet); }
+.live-card .cta-stack { margin-top: 16px; }
+.live-card .cta-primary { background: var(--key); color: var(--on-key); }
+.paths { display: grid; gap: 10px; margin-top: 16px; }
+@media (min-width: 760px) { .paths { grid-template-columns: repeat(3, 1fr); } }
+.path {
+  background: var(--card);
+  border: 1px solid rgba(17, 18, 20, .06);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.path h3 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+.path p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--quiet); }
+.path .tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.tag-web { background: var(--green-bg); color: var(--green); }
+.tag-play { background: var(--amber-bg); color: var(--amber); }
+.tag-pickle { background: var(--purple-bg); color: var(--purple); }
+.path a { display: inline-block; margin-top: 10px; font-size: 13.5px; font-weight: 800; color: var(--blue); text-underline-offset: 3px; }
+.founder-note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: var(--faint); }
+
 /* Section */
 section.block { margin-top: 30px; }
 .eyebrow {
@@ -352,7 +397,7 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="https://dreamlabai.org/pk" target="_blank" rel="noopener">
+    <a class="brand" href="https://dreamlabai.org/" data-from target="_blank" rel="noopener">
       <img src="/app/dreamlab-logo.png" alt="">
       <span>드림랩 · 강사모집 지원기</span>
     </a>
@@ -375,6 +420,42 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
       <span>입력한 내용은 내 휴대폰에만 저장</span>
       <span>무료</span>
     </div>
+  </section>
+
+  <section class="live-card" id="live">
+    <span class="live-date">2027년 1월 3일(일) 저녁 8시 30분 · Zoom</span>
+    <h2>2027 상반기 강사 모집 시즌,<br>공개 무료특강에서 함께 써 봐요</h2>
+    <p class="sub">공고 복사·붙여넣기, 강사료만 보고 고르는 시급 착시, 겹치는 시간표. 공고 정리와 손익 계산에 몇 시간씩 쓰던 일을 지니쌤이 특강에서 몇 분 만에 보여 드려요. 설치·회원가입·API 키 없이 링크 하나로 바로 열려요.</p>
+    <div class="cta-stack">
+      <a class="cta cta-primary" href="https://dreamlabai.org/" data-from>1/3 무료특강 신청하기 →</a>
+      <a class="cta cta-ghost" href="https://dreamlabai.org/ai/" data-from>협회 등록강사 안내 · 혜택 보기</a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">어떻게 쓰든 같은 앱이에요</div>
+    <h2>편한 방법 하나만 고르세요</h2>
+    <div class="paths">
+      <div class="path">
+        <span class="tag tag-web">무료 웹앱</span>
+        <h3>링크로 바로 쓰기</h3>
+        <p>휴대폰·PC 어디서나 dreamlabai.org/app/ 을 열면 끝이에요. 1만 명까지 무료예요.</p>
+        <a href="/app/">무료로 바로 열기 →</a>
+      </div>
+      <div class="path">
+        <span class="tag tag-play">구글 플레이 테스터</span>
+        <h3>14일 비공개 테스트 참여</h3>
+        <p>안드로이드 앱 정식 출시 전, 14일 동안 먼저 써 보고 피드백 설문을 내 주신 분은 모두 <strong>평생 무료 창립 멤버</strong>가 돼요.</p>
+        <a href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">오픈톡방에서 테스터 신청 →</a>
+      </div>
+      <div class="path">
+        <span class="tag tag-pickle">피클 앱 사용자</span>
+        <h3>피클 미니앱으로 쓰기</h3>
+        <p>피클 앱 미니앱 스토어 버전도 준비하고 있어요. 열리면 오픈톡방에서 가장 먼저 알려 드려요.</p>
+        <a href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">오픈톡방에서 소식 받기 →</a>
+      </div>
+    </div>
+    <p class="founder-note">창립 멤버 혜택은 테스트 기간(14일)을 끝까지 함께하고 피드백 설문을 제출하신 분께 드려요. 리뷰나 별점 작성과는 관계없어요.</p>
   </section>
 
   <section class="block">
@@ -504,7 +585,7 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
     <div class="links">
       <a href="/app/">강사모집 지원기 열기</a>
       <a href="/privacy/">개인정보처리방침</a>
-      <a href="https://dreamlabai.org/pk" target="_blank" rel="noopener">dreamlabai.org</a>
+      <a href="https://dreamlabai.org/" data-from target="_blank" rel="noopener">dreamlabai.org</a>
       <a href="mailto:dreamlab8833@gmail.com">dreamlab8833@gmail.com</a>
     </div>
     <div>한국AI활용지도사교육연구협회 (드림랩)</div>
@@ -512,5 +593,25 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
   </footer>
 
 </main>
+<script>
+/* 유입 채널 표시: ?src=web|play|pickle 로 들어오거나 구글 플레이 앱(TWA)에서 열리면 기억해 두고,
+   홈페이지로 가는 링크(data-from)에 ?from=app_<채널> 을 붙인다. 홈페이지가 이 값으로 특강 신청 유입경로를 기록한다. */
+(function () {
+  try {
+    var OK = { web: 1, play: 1, pickle: 1 };
+    var q = new URLSearchParams(location.search).get('src');
+    var ch = OK[q] ? q : '';
+    if (!ch && document.referrer.indexOf('android-app://org.dreamlabai.instructorhub') === 0) ch = 'play';
+    if (ch) { try { localStorage.setItem('ih_src', ch); } catch (e) {} }
+    else { try { ch = localStorage.getItem('ih_src') || ''; } catch (e) {} }
+    if (!OK[ch]) ch = 'web';
+    document.querySelectorAll('a[data-from]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      u.searchParams.set('from', 'app_' + ch);
+      a.href = u.href;
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

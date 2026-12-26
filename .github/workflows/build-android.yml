@@ -1,0 +1,118 @@
+# 강사모집 지원기 TWA(Android App Bundle) 빌드 초안
+# 사용법: 이 파일을 빌드 저장소의 .github/workflows/build-android.yml 로 복사한다.
+#        저장소 루트에 이 패키지의 twa/ 폴더(twa-manifest.json 포함)가 있어야 한다.
+# 필요한 Secrets (Settings > Secrets and variables > Actions, 또는 android-release 환경):
+#   ANDROID_KEYSTORE_BASE64   : 업로드 키 android.keystore 를 base64 -w0 로 인코딩한 값
+#   ANDROID_KEYSTORE_PASSWORD : keystore 비밀번호 (6자 이상)
+#   ANDROID_KEY_PASSWORD      : key 비밀번호 (같은 값을 쓰면 동일하게 넣는다)
+# 결과물: instructorhub-android-release 아티팩트 (app-release-bundle.aab, app-release-signed.apk, fingerprints.txt)
+
+name: Build Android TWA (Instructor Hub)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bubblewrap_version:
+        description: "@bubblewrap/cli version to pin (1.25.0+ targets API 36)"
+        required: false
+        default: "1.28.1"
+  push:
+    tags:
+      - "android-v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-twa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: android-release
+    defaults:
+      run:
+        working-directory: twa
+    env:
+      BW_VERSION: ${{ github.event.inputs.bubblewrap_version || '1.28.1' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20 (Bubblewrap needs Node 18+)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Bubblewrap CLI (pinned)
+        run: npm install -g "@bubblewrap/cli@${BW_VERSION}" && bubblewrap version
+
+      - name: Install Android SDK platform 36 and build-tools
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || echo "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager")"
+          echo "sdkmanager: ${SDKMANAGER}"
+          yes | "${SDKMANAGER}" --licenses > /dev/null || true
+          "${SDKMANAGER}" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Point Bubblewrap at JDK 17 and the Android SDK
+        run: |
+          bubblewrap updateConfig --jdkPath="${JAVA_HOME}" --androidSdkPath="${ANDROID_HOME}"
+          bubblewrap doctor
+
+      - name: Restore upload keystore from secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing"
+            exit 1
+          fi
+          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 -d > android.keystore
+          chmod 600 android.keystore
+
+      - name: Generate the Android project from twa-manifest.json
+        run: bubblewrap update --skipVersionUpgrade --manifest=twa-manifest.json
+
+      - name: Assert targetSdkVersion 36 (Google Play requirement since 2026-08-31)
+        run: |
+          GRADLE_FILE="$(find . -path '*/app/build.gradle' | head -n 1)"
+          echo "Gradle file: ${GRADLE_FILE}"
+          grep -n "targetSdkVersion\|compileSdkVersion" "${GRADLE_FILE}" || true
+          grep -Eq "targetSdkVersion[[:space:]]*=?[[:space:]]*36" "${GRADLE_FILE}" \
+            || { echo "::error::targetSdkVersion is not 36 — upgrade @bubblewrap/cli (>=1.25.0)"; exit 1; }
+
+      - name: Build and sign AAB + APK
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bubblewrap build
+
+      - name: Record upload-key SHA-256 fingerprint
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          keytool -list -v -keystore android.keystore -alias android -storepass "${KS_PASS}" \
+            | grep -E "SHA256:" | tee fingerprints.txt
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: instructorhub-android-release
+          path: |
+            twa/app-release-bundle.aab
+            twa/app-release-signed.apk
+            twa/fingerprints.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Remove keystore from the runner
+        if: always()
+        run: rm -f android.keystore
