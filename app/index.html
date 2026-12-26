@@ -1833,7 +1833,38 @@ a.brand-card:active { transform: scale(.985); }
 .prio-org { font-size: 13px; font-weight: 700; margin-top: 2px; }
 .prio-org span { font-weight: 500; color: var(--quiet); font-size: 12px; }
 .prio-meta { font-size: 11.5px; color: var(--quiet); margin-top: 3px; line-height: 1.45; }
+.prio-score { font-weight: 700; color: var(--text); }
+.prio-note { font-size: 11.5px; font-weight: 700; color: var(--amber); margin-top: 4px; line-height: 1.45; }
 .prio-sentence { font-size: 12.5px; line-height: 1.55; color: var(--text); margin-top: 6px; }
+
+/* 이후 기대 효과 (공신력 높은 기관) + 솔직 안내 균형 블록 */
+.future-effect {
+  background: var(--card);
+  border: 1px solid rgba(30, 126, 52, .22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+.future-effect.is-compact,
+.rec-reason .future-effect { background: var(--fill); border-color: transparent; }
+.future-effect-title { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+.future-effect-title span { font-weight: 500; color: var(--quiet); font-size: 11.5px; }
+.future-effect ul { margin: 0; padding-left: 17px; font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.future-effect li + li { margin-top: 5px; }
+.future-effect li strong { font-weight: 800; }
+.future-effect-foot { font-size: 11.5px; color: var(--quiet); margin-top: 6px; line-height: 1.45; }
+.balance-box {
+  background: var(--amber-bg);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.balance-title { font-weight: 800; color: var(--amber); margin-bottom: 4px; }
+.balance-box ul { margin: 0 0 6px; padding-left: 17px; }
+.balance-rule { font-size: 12.5px; }
 
 .suggest-box { margin-top: 10px; }
 .suggest-title { font-size: 12.5px; font-weight: 800; margin-bottom: 6px; }
@@ -2568,9 +2599,9 @@ a.brand-card:active { transform: scale(.985); }
         <div style="margin-top:12px;">
           <label class="f-label" for="nj-prestige">기관 공신력 등급</label>
           <select class="field field-fill" id="nj-prestige">
-            <option value="mid" selected>보통 — 기초지자체 평생학습관 · 초중고 방과후/늘봄 · 도서관</option>
-            <option value="high">높음 — 대학부설 평생교육원 · 교육청/도교육청 · 광역지자체 · 대형 공공기관</option>
-            <option value="low">일반 — 소규모 복지관 · 민간 문화센터 · 기타 단체</option>
+            <option value="mid" selected>보통 (도서관·지자체·복지관) — 기초지자체 평생학습관 · 초중고 방과후/늘봄 · 도서관</option>
+            <option value="high">높음 (대학부설·교육청·대형기관) — 대학부설 평생교육원 · 교육청/도교육청 · 광역지자체 · 대형 공공기관</option>
+            <option value="low">일반 (민간센터·소규모) — 소규모 복지관 · 민간 문화센터 · 기타 단체</option>
           </select>
         </div>
         <div class="calc-preview" id="nj-calc-preview">1회 강사료와 수업시간을 입력하면 실질 시급과 추천 이유를 미리 보여드려요.</div>
@@ -2641,9 +2672,9 @@ a.brand-card:active { transform: scale(.985); }
     vet: { label: '베테랑 · 고단가·이력 중시' }
   };
   var PRESTIGE_OPTS = {
-    high: { label: '높음', desc: '대학부설 평생교육원 · 교육청/도교육청 · 광역지자체 · 대형 공공기관' },
-    mid: { label: '보통', desc: '기초지자체 평생학습관 · 초중고 방과후/늘봄 · 도서관' },
-    low: { label: '일반', desc: '소규모 복지관 · 민간 문화센터 · 기타 단체' }
+    high: { label: '높음', short: '대학부설·교육청·대형기관', desc: '대학부설 평생교육원 · 교육청/도교육청 · 광역지자체 · 대형 공공기관' },
+    mid: { label: '보통', short: '도서관·지자체·복지관', desc: '기초지자체 평생학습관 · 초중고 방과후/늘봄 · 도서관' },
+    low: { label: '일반', short: '민간센터·소규모', desc: '소규모 복지관 · 민간 문화센터 · 기타 단체' }
   };
   var REC_LABELS = ['비추천', '조건부 검토', '추천', '적극 추천'];
 
@@ -2952,6 +2983,10 @@ a.brand-card:active { transform: scale(.985); }
     var v = Math.round(Number(n) || 0);
     return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ko-KR') + '원';
   }
+  function fmtNum(n) {
+    var v = Math.round(Number(n) || 0);
+    return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ko-KR');
+  }
   function fmtHoursByMin(mins) {
     mins = Math.max(0, Math.round(mins));
     var h = Math.floor(mins / 60);
@@ -3078,12 +3113,16 @@ a.brand-card:active { transform: scale(.985); }
       } else if (eff >= 30000) {
         level = 3;
         reasons.push('이동시간을 포함한 실질 시급이 ' + effText + '로 목표(2.5~3만원/h)를 넘고, 순수익도 ' + fmtWon(net) + '이라 적극 추천해요.');
-        if (prestige === 'high') reasons.push('공신력 높은 기관이라 경력 확장 이력에도 특히 좋아요.');
+        if (prestige === 'high') reasons.push('공신력 높은 기관이라 ‘교수·외래강사’ 호칭과 경력 확장 이력에도 특히 좋아요.');
         else if (prestige === 'low') reasons.push('다만 공신력은 일반이라 이력 상승 효과는 작아요.');
+      } else if (prestige === 'high' && eff >= 25000 && travel <= 60) {
+        level = 3;
+        reasons.push('실질 시급 ' + effText + '로 3만 원 기준에는 조금 못 미치지만, 대학부설·교육청 등 공신력 높은 기관이에요.');
+        reasons.push('‘교수·외래강사’ 호칭, 재위촉·타 학과·타 기관 출강 연계, 다음 강의 단가 협상력까지 시급과 함께 보면 중급 단계에서도 적극 추천이에요.');
       } else if (eff >= 25000) {
         if (prestige === 'high') {
           level = 2;
-          reasons.push('실질 시급 ' + effText + '로 중급 목표(2.5만원/h)는 충족하고, 공신력 높은 기관이라 다음 단계 이력에도 도움이 돼 추천해요.');
+          reasons.push('실질 시급 ' + effText + '로 중급 목표(2.5만원/h)는 충족하고, 공신력 높은 기관이라 다음 단계 이력에도 도움이 돼 추천해요. 다만 편도 이동이 ' + travel + '분으로 길어 공신력 가점을 온전히 반영하진 않았어요.');
         } else {
           level = 2;
           reasons.push('실질 시급 ' + effText + '로 중급 목표(2.5만원/h)를 충족해요. 공신력은 ' + pLabel + ' 수준이지만 조건이 안정적이라 추천해요.');
@@ -3092,6 +3131,9 @@ a.brand-card:active { transform: scale(.985); }
         if (prestige === 'high' && travel <= 60) {
           level = 2;
           reasons.push('실질 시급은 ' + effText + '로 목표보다 낮지만, 대학부설·교육청 같은 공신력 높은 기관이라 경력 확장용 이력 가치가 커요. 추천해요.');
+        } else if (prestige === 'high') {
+          level = 1;
+          reasons.push('공신력 높은 기관이지만 실질 시급이 ' + effText + '로 낮고 편도 이동이 ' + travel + '분이라, 이력 가치를 크게 볼 때만 조건부로 검토하세요.');
         } else if (prestige === 'mid') {
           level = 1;
           reasons.push('실질 시급이 ' + effText + '로 목표(2.5만원/h)에 못 미쳐요. 공신력 보통인 점만 보고 다른 공고와 비교해 결정하세요.');
@@ -3116,15 +3158,25 @@ a.brand-card:active { transform: scale(.985); }
       } else if (eff >= 35000) {
         level = 2;
         reasons.push('실질 시급 ' + effText + '로 단가는 충분해요. 다만 공신력은 ' + pLabel + '라 이력 상승 효과는 작아요.');
-      } else if (eff >= 30000 && prestige === 'high') {
-        level = 2;
-        reasons.push('실질 시급 ' + effText + '는 기준보다 조금 낮지만, 공신력 높은 기관이라 이력에 도움이 돼 추천해요.');
+      } else if (eff >= 25000 && prestige === 'high' && travel <= 60) {
+        level = 3;
+        reasons.push('실질 시급 ' + effText + '는 베테랑 기준(3.5만원/h)에는 못 미치지만, 대학부설·교육청 등 공신력 높은 기관이에요.');
+        reasons.push('다수 경력이 있어도 대학 출강 이력은 ‘교수·외래강사’ 호칭, 다음 학기 재위촉, 다음 강의 단가 협상의 기준점이 돼 장기 수익에서 앞서요 — 장기 이력·호칭까지 보면 적극 추천이에요.');
       } else if (eff >= 25000 && prestige === 'high') {
-        level = 1;
-        reasons.push('실질 시급 ' + effText + '는 베테랑 기준에 못 미치지만, 공신력 높은 기관 이력 가치를 본다면 검토할 만해요.');
+        level = 2;
+        reasons.push('실질 시급 ' + effText + '로 베테랑 기준에는 못 미치고 편도 이동이 ' + travel + '분으로 길어, 공신력 높은 기관 이력 가치를 보더라도 추천에 머물러요.');
       } else if (eff >= 25000 && prestige === 'mid') {
         level = 1;
         reasons.push('실질 시급 ' + effText + '로 베테랑 기준(3.5만원/h)에는 못 미치고 공신력도 보통이에요. 더 높은 조건의 공고가 없다면 조건부로 검토하세요.');
+      } else if (eff >= 25000) {
+        level = 1;
+        reasons.push('실질 시급 ' + effText + '로 베테랑 기준(3.5만원/h)에는 못 미치고 공신력도 일반이라, 다른 공고가 없을 때만 조건부로 검토하세요.');
+      } else if (prestige === 'high' && eff >= 18000 && travel <= 60) {
+        level = 2;
+        reasons.push('실질 시급 ' + effText + '는 낮지만 대학부설·교육청 등 공신력 높은 기관이에요. 다음 학기 재위촉·타 기관 연계 이력 가치를 보면 추천해요.');
+      } else if (prestige === 'high' && eff >= 15000) {
+        level = 1;
+        reasons.push('실질 시급이 ' + effText + '로 낮고 이동 부담도 있어요. 공신력 높은 기관 이력 가치를 크게 볼 때만 조건부로 검토하세요.');
       } else {
         level = 0;
         reasons.push('이동시간 포함 실질 시급이 ' + effText + '로 낮고, 공신력 ' + pLabel + ' 대비 이력 상승 효과도 작아 베테랑 단계에서는 비추천해요.');
@@ -3257,16 +3309,52 @@ a.brand-card:active { transform: scale(.985); }
   }
 
   /* Transparent priority score for "둘 다 합격했을 때" comparison.
-     score = 실질 시급 × 경력별 가중치 + 공신력 가점 + 순수익 가점 − 장거리 이동 감점 */
-  function priorityScore(ev) {
+     score = 실질 시급 × 경력별 가중치 + 공신력·이력 가점 + 순수익 가점 − 장거리 이동 감점
+       · 실질 시급 가중치: 초보 0.5 · 중급 1.0 · 베테랑 1.25
+       · 공신력·이력 가점: 높음 20,000 · 보통 6,000 · 일반 0 (초보는 ×1.8)
+         — 대학부설 평생교육원의 ‘교수·외래강사’ 호칭, 재위촉·타 기관 연계, 다음 단가 협상력까지 점수에 반영
+       · 균형 장치: 공신력 높음이라도 ① 1회 순수익이 적자 ② 실질 시급 15,000원/h 미만
+         ③ 편도 이동 90분 이상 → 공신력 가점을 절반(×0.5)만 반영 (시급·이동 손실이 너무 크면 2순위로 내려감)
+       · 순수익 가점: 1회 순수익 1만 원당 250 (최대 2,500 · 최소 −1,500)
+       · 장거리 이동 감점: 편도 45분 초과 시 분당 40 (최대 6,000) */
+  var PRIO_EFF_W = { rookie: 0.5, mid: 1.0, vet: 1.25 };
+  var PRIO_PRESTIGE_W = { rookie: 1.8, mid: 1.0, vet: 1.0 };
+  var PRIO_PRESTIGE_BONUS = { high: 20000, mid: 6000, low: 0 };
+  var PRIO_MIN_EFF_FULL = 15000;
+  var PRIO_MAX_TRAVEL_FULL = 90;
+
+  function priorityBreakdown(ev) {
     if (!ev) return null;
     var career = ev.career;
-    var effW = career === 'rookie' ? 0.5 : (career === 'mid' ? 1.0 : 1.3);
-    var prestigeW = career === 'rookie' ? 1.8 : 1.0;
-    var pBase = ev.prestige === 'high' ? 8000 : (ev.prestige === 'mid' ? 3000 : 0);
-    var netScore = Math.max(-3000, Math.min(5000, (ev.calc.net / 10000) * 500));
-    var travelPenalty = Math.min(3000, Math.max(0, ev.calc.travelMin - 45) * 40);
-    return ev.calc.effective * effW + pBase * prestigeW + netScore * 0.5 - travelPenalty;
+    var effW = PRIO_EFF_W[career] || 1.0;
+    var prestigeW = PRIO_PRESTIGE_W[career] || 1.0;
+    var base = PRIO_PRESTIGE_BONUS[ev.prestige] || 0;
+    var mult = 1;
+    var notes = [];
+    if (ev.prestige === 'high') {
+      if (ev.calc.net <= 0) { mult *= 0.5; notes.push('1회 순수익 적자(공신력 가점 절반)'); }
+      if (ev.calc.effective < PRIO_MIN_EFF_FULL) { mult *= 0.5; notes.push('실질 시급 ' + fmtWon(ev.calc.effective) + '/h로 1.5만 원/h 미만(공신력 가점 절반)'); }
+      if (ev.calc.travelMin >= PRIO_MAX_TRAVEL_FULL) { mult *= 0.5; notes.push('편도 이동 ' + ev.calc.travelMin + '분으로 90분 이상(공신력 가점 절반)'); }
+    }
+    var effScore = ev.calc.effective * effW;
+    var prestigeBonus = base * prestigeW * mult;
+    var netScore = Math.max(-3000, Math.min(5000, (ev.calc.net / 10000) * 500)) * 0.5;
+    var travelPenalty = Math.min(6000, Math.max(0, ev.calc.travelMin - 45) * 40);
+    return {
+      effScore: effScore,
+      prestigeBonus: prestigeBonus,
+      netScore: netScore,
+      travelPenalty: travelPenalty,
+      mult: mult,
+      notes: notes,
+      effW: effW,
+      prestigeW: prestigeW,
+      score: effScore + prestigeBonus + netScore - travelPenalty
+    };
+  }
+  function priorityScore(ev) {
+    var b = priorityBreakdown(ev);
+    return b ? b.score : null;
   }
 
   function rankOverlapping(job, res) {
@@ -3284,27 +3372,75 @@ a.brand-card:active { transform: scale(.985); }
       var j = map[id];
       var ev = evaluateJob(j);
       if (!ev) return;
-      entries.push({ job: j, ev: ev, score: priorityScore(ev), isSelf: id === job.id });
+      var br = priorityBreakdown(ev);
+      entries.push({ job: j, ev: ev, br: br, score: br.score, isSelf: id === job.id });
     });
     entries.sort(function (a, b) { return b.score - a.score; });
     return entries;
+  }
+
+  function escapeReason(s) {
+    return esc(s);
+  }
+  /* 받침에 따라 조사 선택: withJosa('도서관','을','를') → '도서관을' */
+  function withJosa(word, withBatchim, withoutBatchim) {
+    var w = String(word || '');
+    var code = w.charCodeAt(w.length - 1);
+    if (code >= 0xAC00 && code <= 0xD7A3) return w + (((code - 0xAC00) % 28 === 0) ? withoutBatchim : withBatchim);
+    return w + withBatchim;
   }
 
   function prioritySentence(top, second) {
     if (!top || !second) return '';
     var t = top.ev, s = second.ev;
     var why = [];
-    if (t.calc.effective >= s.calc.effective) why.push('실질 시급이 ' + fmtWon(t.calc.effective) + '/h로 더 높고');
-    if (t.prestige === 'high' && s.prestige !== 'high') why.push('공신력 등급(높음)이 더 높아');
-    else if (t.prestige === 'mid' && s.prestige === 'low') why.push('공신력 등급(보통)이 더 높아');
-    if (!why.length) why.push('실질 시급·공신력·순수익을 합친 종합 점수가 더 높아');
-    var netNote = t.calc.net >= s.calc.net
-      ? '1회 순수익도 ' + fmtWon(t.calc.net) + '으로 더 큽니다.'
-      : '1회 순수익은 ' + fmtWon(s.calc.net) + '으로 ' + esc(s.org) + '이 더 크지만, 실질 시급·공신력·경력 가중치를 합친 점수가 앞섭니다.';
-    return '둘 다 합격하면 ' + escapeReason(why.join(' ')) + ' <strong>' + esc(top.job.org) + '</strong>을 1순위로 선택하고, <strong>' + esc(second.job.org) + '</strong>은 2순위 예비로 두는 걸 추천해요. ' + netNote;
+    if (t.prestige === 'high' && s.prestige !== 'high') why.push('공신력 등급(높음)이 더 높고 대학부설·교육청 이력은 호칭·재위촉·다음 단가 협상력으로 이어지며');
+    else if (t.prestige === 'mid' && s.prestige === 'low') why.push('공신력 등급(보통)이 더 높으며');
+    if (t.calc.effective >= s.calc.effective) why.push('실질 시급도 ' + fmtWon(t.calc.effective) + '/h로 더 높고');
+    if (!why.length) why.push('실질 시급·공신력·순수익을 합친 종합 점수가 더 높고');
+    var out = '둘 다 합격하면 ' + escapeReason(why.join(' ')) + ' <strong>' + esc(withJosa(top.job.org, '을', '를')) + '</strong> 1순위로 선택하고, <strong>' + esc(withJosa(second.job.org, '은', '는')) + '</strong> 2순위 예비로 두는 걸 추천해요.';
+    if (t.calc.net >= s.calc.net) out += ' 1회 순수익도 ' + fmtWon(t.calc.net) + '으로 더 큽니다.';
+    else out += ' 1회 순수익은 ' + fmtWon(s.calc.net) + '으로 ' + esc(withJosa(second.job.org, '이', '가')) + ' ' + fmtWon(s.calc.net - t.calc.net) + ' 더 많습니다.';
+    if (t.calc.effective < s.calc.effective) {
+      out += ' 실질 시급만 보면 ' + esc(withJosa(second.job.org, '이', '가')) + ' ' + fmtWon(s.calc.effective - t.calc.effective) + '/h 더 높지만' +
+        (t.prestige === 'high' ? ', 대학부설 이력의 이후 기대 효과까지 점수에 반영해 종합 점수가 앞섰어요.' : ' 종합 점수가 앞섰어요.');
+    }
+    return out;
   }
-  function escapeReason(s) {
-    return esc(s);
+
+  /* 공신력 높은 기관 선택 시 "당장 시급 외 이후 기대 효과" 4가지 (상세 시트 + 우선순위 카드 공용) */
+  var HIGH_PRESTIGE_EFFECTS = [
+    { t: '호칭·타이틀 확보', d: '‘OO대 평생교육원 교수/외래강사’ 이력으로 명함·제안서·SNS 신뢰도가 올라가요.' },
+    { t: '이력·심사 가점 자산', d: '이후 타 대학·시/도교육청·공공기관·대형 용역 심사에서 경력 신뢰도가 높아져요.' },
+    { t: '후속 연계·재위촉 확장', d: '다음 학기 정규반, 타 학과·특강, 자격증 과정, 기업·기관 출강 추천으로 이어질 가능성이 커요.' },
+    { t: '네트워크·단가 협상력', d: '한 번 쌓아 둔 대학 출강 이력은 다음 강의 단가를 협상할 때 기준점이 돼요.' }
+  ];
+  function buildHighPrestigeEffectsHtml(compact) {
+    var items = HIGH_PRESTIGE_EFFECTS.map(function (e, i) {
+      return '<li><strong>' + (i + 1) + '. ' + esc(e.t) + '</strong> — ' + esc(e.d) + '</li>';
+    }).join('');
+    return '<div class="future-effect' + (compact ? ' is-compact' : '') + '">' +
+      '<div class="future-effect-title">🏛️ 시급만 보면 놓치는 ‘이후 기대 효과’ <span>(공신력 높음 · 대학부설 평생교육원 등)</span></div>' +
+      '<ul>' + items + '</ul>' +
+      '<div class="future-effect-foot">당장 시급은 조금 낮아도, 이 4가지가 다음 강의·다음 단가의 기준점이 돼요.</div>' +
+    '</div>';
+  }
+
+  /* 비교의 공정한 균형: 2순위 예비로 밀린 곳의 강점 + 선택 기준 한 줄 */
+  function buildBalanceHtml(top, second) {
+    if (!top || !second) return '';
+    var t = top.ev, s = second.ev;
+    var strengths = [];
+    if (s.calc.net > t.calc.net) strengths.push('1회 순수익 ' + fmtWon(s.calc.net) + ' (1순위보다 ' + fmtWon(s.calc.net - t.calc.net) + ' 많음)');
+    if (s.calc.effective > t.calc.effective) strengths.push('실질 시급 ' + fmtWon(s.calc.effective) + '/h (1순위보다 ' + fmtWon(s.calc.effective - t.calc.effective) + '/h 높음)');
+    if (s.calc.travelMin < t.calc.travelMin) strengths.push('편도 이동 ' + s.calc.travelMin + '분 (1순위보다 ' + (t.calc.travelMin - s.calc.travelMin) + '분 짧음)');
+    if (s.calc.share < t.calc.share - 0.05) strengths.push('강사료 대비 교통비 ' + Math.round(s.calc.share) + '% (1순위보다 ' + (t.calc.share - s.calc.share).toFixed(1) + '%p 낮음)');
+    if (!strengths.length) strengths.push('실질 시급 ' + fmtWon(s.calc.effective) + '/h · 순수익 ' + fmtWon(s.calc.net) + ' · 편도 이동 ' + s.calc.travelMin + '분');
+    return '<div class="balance-box">' +
+      '<div class="balance-title">⚖️ 솔직 안내 — 2순위 ' + esc(second.job.org) + '의 강점</div>' +
+      '<ul>' + strengths.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="balance-rule"><strong>선택 기준:</strong> 단기 현금 수익이 최우선이면 <strong>' + esc(second.job.org) + '</strong>(2순위), 장기 이력·호칭·확장성까지 보면 <strong>' + esc(top.job.org) + '</strong>(1순위)를 고르세요.</div>' +
+    '</div>';
   }
 
   function buildPriorityHtml(job, res) {
@@ -3319,14 +3455,19 @@ a.brand-card:active { transform: scale(.985); }
     var html = '<div class="priority-box">' +
       '<div class="priority-title">둘 다 합격하면 어디를 고를까요? <span>(' + esc(CAREER_OPTS[getSettings().career].label) + ' 기준)</span></div>';
     entries.forEach(function (e, i) {
+      var br = e.br;
       html += '<div class="prio-row' + (i === 0 ? ' is-first' : '') + '">' +
         '<div class="prio-rank">' + (i === 0 ? '🏆 1순위 선택 추천' : (i + 1) + '순위 예비') + (e.isSelf ? ' · 이 공고' : '') + '</div>' +
         '<div class="prio-org">' + esc(e.job.org) + ' <span>· ' + esc(e.job.title) + '</span></div>' +
         '<div class="prio-meta">실질 시급 ' + esc(fmtWon(e.ev.calc.effective)) + '/h · 순수익 ' + esc(fmtWon(e.ev.calc.net)) + ' · 공신력 ' + esc(e.ev.prestigeLabel) + ' · 판정 ' + esc(e.ev.label) + '</div>' +
+        '<div class="prio-meta prio-score">종합 점수 ' + esc(fmtNum(e.score)) + '점 = 실질 시급 ' + esc(fmtNum(br.effScore)) + ' + 공신력 가점 ' + esc(fmtNum(br.prestigeBonus)) + ' + 순수익 ' + esc(fmtNum(br.netScore)) + ' − 장거리 ' + esc(fmtNum(br.travelPenalty)) + '</div>' +
+        (br.notes.length ? '<div class="prio-note">⚠️ ' + esc(br.notes.join(' · ')) + ' → 시급·이동 손실이 크면 2순위로 내려설 수 있어요.</div>' : '') +
       '</div>';
     });
     html += '<div class="prio-sentence">' + prioritySentence(top, second) + '</div>';
-    html += '<div class="mini-hint">점수 = 실질 시급(경력 단계별 가중) + 공신력 가점(높음 8,000 · 보통 3,000) + 순수익 가점 − 장거리 이동 감점. 내 경력 단계를 바꾸면 순위가 바로 다시 계산돼요.</div>';
+    if (top.ev.prestige === 'high' && top.ev.calc.net > 0) html += buildHighPrestigeEffectsHtml(true);
+    html += buildBalanceHtml(top, second);
+    html += '<div class="mini-hint">점수 = 실질 시급 × 경력 가중치(초보 0.5 · 중급 1.0 · 베테랑 1.25) + 공신력·이력 가점(높음 20,000 · 보통 6,000 · 일반 0, 초보 ×1.8) + 순수익 가점(1회 순수익 1만 원당 250, 최대 2,500) − 장거리 이동 감점(편도 45분 초과 분당 40, 최대 6,000). 공신력 높음이라도 1회 순수익 적자 · 실질 시급 1.5만 원/h 미만 · 편도 90분 이상이면 공신력 가점은 절반만 반영해요. 내 경력 단계를 바꾸면 순위가 바로 다시 계산돼요.</div>';
     html += '</div>';
     return html;
   }
@@ -3428,6 +3569,7 @@ a.brand-card:active { transform: scale(.985); }
       '<div class="rec-reason">' +
         '<div class="rec-reason-title">왜 ' + esc(ev.label) + '인가요? <span>(' + esc(ev.careerLabel) + ' 기준)</span></div>' +
         '<ul>' + reasonsHtml + '</ul>' +
+        ((ev.prestige === 'high' && c.net > 0) ? buildHighPrestigeEffectsHtml(false) : '') +
       '</div>' +
       (c.missingCommute ? '<div class="mini-hint">편도 거리·이동시간을 입력하면 이동 부담까지 정확해져요.</div>' : '') +
       '<button class="btn btn-full" style="margin-top:10px;" type="button" data-goto-settings>출퇴근·경력 설정 바꾸기</button>' +
@@ -3958,6 +4100,7 @@ a.brand-card:active { transform: scale(.985); }
     var st = getStatus(job.id);
     var dd = ddayInfo(job.deadline);
     var ev = evaluateJob(job);
+    var pKey = (job.prestige === 'high' || job.prestige === 'mid' || job.prestige === 'low') ? job.prestige : 'mid';
     var recTag = ev ? '<span class="rec-badge rec-' + ev.level + '">' + esc(ev.label) + '</span>' : '';
     var linkHtml = job.url
       ? '<a class="btn btn-full" href="' + esc(job.url) + '" target="_blank" rel="noopener"><svg class="glyph glyph-sm" aria-hidden="true"><use href="#glyph-link"></use></svg>공고 원문 보기</a>'
@@ -3981,6 +4124,7 @@ a.brand-card:active { transform: scale(.985); }
         '<div class="kv"><span class="kv-k">마감일</span><span class="kv-v">' + esc(job.deadline || '상시 모집') + '</span></div>' +
         (job.day || job.slot || job.start ? '<div class="kv"><span class="kv-k">일정 / 개강</span><span class="kv-v">' + esc([job.day ? job.day + '요일' : '', job.slot, job.start].filter(Boolean).join(' · ')) + '</span></div>' : '') +
         '<div class="kv"><span class="kv-k">강사료</span><span class="kv-v">' + esc(job.pay || '공고 확인') + '</span></div>' +
+        '<div class="kv"><span class="kv-k">기관 공신력</span><span class="kv-v">' + esc(PRESTIGE_OPTS[pKey].label) + ' · ' + esc(PRESTIGE_OPTS[pKey].short) + '</span></div>' +
         '<div class="kv"><span class="kv-k">접수 방법</span><span class="kv-v">' + esc(job.method || '공고 확인') + '</span></div>' +
         (job.note ? '<div class="kv"><span class="kv-k">비고</span><span class="kv-v" style="max-width:68%;">' + esc(job.note) + '</span></div>' : '') +
       '</div>' +
