@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 — 강사모집 지원기 | 한국AI활용지도사교육연구협회</title>
+<meta name="description" content="강사모집 지원기(무료 웹앱) 개인정보처리방침. 입력한 공고·일정·체크리스트·프로필은 사용자의 기기(브라우저)에만 저장되며 중앙 서버로 전송·수집되지 않습니다.">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #EFF1F4;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8B929C;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --line: rgba(17, 18, 20, .08);
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a { color: #2B59C3; text-underline-offset: 2px; }
+.topbar {
+  background: rgba(246, 247, 249, .94);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.topbar-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); min-width: 0; }
+.brand img { width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0; }
+.brand span { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar a.open {
+  flex-shrink: 0;
+  background: var(--key);
+  color: var(--on-key);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 22px 16px 56px;
+}
+.doc-head { padding: 6px 2px 4px; }
+.kicker { font-size: 12.5px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; }
+h1 { margin: 6px 0 6px; font-size: 27px; line-height: 1.25; letter-spacing: -0.025em; }
+.date { margin: 0; color: var(--quiet); font-size: 13.5px; }
+.lead {
+  margin: 16px 0 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.summary {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.summary-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.summary-item strong { display: block; font-size: 14px; margin-bottom: 2px; }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  margin-top: 14px;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 17.5px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+p { margin: 0 0 10px; }
+p:last-child, ul:last-child { margin-bottom: 0; }
+ul { margin: 0 0 10px; padding-left: 19px; }
+li + li { margin-top: 4px; }
+.muted { color: var(--quiet); }
+.small { font-size: 12.5px; line-height: 1.65; color: var(--quiet); }
+.meta-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.meta-list li {
+  display: flex;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.meta-list b { flex-shrink: 0; width: 82px; color: var(--quiet); }
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+}
+.actions a.primary { background: var(--key); color: var(--on-key); }
+footer {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--faint);
+  text-align: center;
+}
+footer a { color: var(--quiet); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/app/">
+      <img src="/app/dreamlab-logo.png" alt="">
+      <span>강사모집 지원기 · 드림랩</span>
+    </a>
+    <a class="open" href="/app/">앱 열기 →</a>
+  </div>
+</header>
+
+<main>
+  <div class="doc-head">
+    <div class="kicker">강사모집 지원기 (무료 웹앱)</div>
+    <h1>개인정보처리방침</h1>
+    <p class="date">시행일: 2026년 12월 27일</p>
+  </div>
+
+  <div class="lead">
+    한국AI활용지도사교육연구협회(교육 브랜드 「드림랩」, 이하 “협회”)는 <strong>강사모집 지원기</strong>(이하 “앱”)를 운영하며,
+    이용자의 개인정보를 소중히 여깁니다. 이 방침은 앱이 어떤 정보를 어디에 저장하고 어떻게 다루는지 알려 드립니다.
+  </div>
+
+  <div class="summary">
+    <div class="summary-item"><strong>✅ 입력한 내용은 내 기기에만 저장됩니다</strong>공고·일정·체크리스트·프로필 등 이용자가 입력한 내용은 사용자의 기기(브라우저 <code>localStorage</code>)에만 저장됩니다.</div>
+    <div class="summary-item"><strong>✅ 중앙 서버로 보내지 않습니다</strong>이력서·전화번호·문서 등을 회원가입이나 서버 전송으로 수집하지 않습니다.</div>
+    <div class="summary-item"><strong>✅ 광고·분석 추적 없음</strong>앱에는 광고 SDK나 이용 행태 추적 도구가 들어 있지 않습니다.</div>
+  </div>
+
+  <section class="card">
+    <h2>1. 수집하지 않는 정보</h2>
+    <p>앱은 회원가입·로그인 절차가 없으며, 다음 정보를 <strong>수집하거나 중앙 서버로 전송하지 않습니다.</strong></p>
+    <ul>
+      <li>이력서, 자기소개서, 자격증·경력증명서 등 <strong>문서 파일의 내용</strong></li>
+      <li>주민등록번호, 계좌번호, 비밀번호 등 민감한 개인정보</li>
+      <li>위치 정보, 연락처, 사진·동영상, 마이크, 카메라 정보</li>
+      <li>앱 이용 기록·검색어·클릭 같은 행태 정보</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. 기기에 저장되는 정보 (이용자가 직접 입력한 경우에만)</h2>
+    <p>앱은 이용자가 화면에서 직접 입력하거나 선택한 다음 정보를 <strong>사용자의 기기 브라우저 저장소(localStorage)에만</strong> 저장합니다. 이 정보는 외부로 전송되지 않으며, 협회나 제3자가 볼 수 없습니다.</p>
+    <ul>
+      <li><strong>공고 정보</strong>: 기관명, 공고명, 과목 분야, 지역, 기관 유형·공신력 등급, 마감일, 강사료, 요일·시간대·수업 시간·수업 기간, 거리·이동시간, 예상 강사료, 메모, 공고 링크</li>
+      <li><strong>진행 상태</strong>: 관심·지원완료·서류합격·면접대기·최종확정·패스 등 이용자가 선택한 상태</li>
+      <li><strong>제출 서류 체크리스트</strong>: 항목별 준비 여부와 메모, 이용자가 ‘파일 찾기’로 선택한 <strong>파일 이름과 크기</strong>(파일 내용은 읽거나 업로드하지 않음), 구글 드라이브 등에 저장된 파일·폴더 링크(이용자가 붙여넣은 주소)</li>
+      <li><strong>대표 강사 프로필</strong>(선택 입력): 성명/활동명, 이메일, 연락처, 거주 지역, 홈페이지·포트폴리오 링크, 관심 과목, 주력 분야, 자기소개, 학력·경력 요약, 보유 자격증·특허 요약</li>
+      <li><strong>출퇴근·경력 설정</strong>(선택 입력): 출발지 메모, 출퇴근 방법, 대중교통 요금, 차량 연비·유가·톨게이트·주차비, 경력 단계</li>
+      <li><strong>강의계획서 초안 입력값</strong>: 강좌명, 대상, 회차, 수업 시간, 수업 방식, 기관명</li>
+    </ul>
+    <p class="small">프로필·설정 항목은 비워 두어도 앱을 사용할 수 있습니다. 앱의 모든 계산(교통비·실질 시급·추천·겹침 체크·강의계획서 초안)은 이용자의 기기 안에서만 처리됩니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. 정보의 이용 목적</h2>
+    <ul>
+      <li>강사 공고 목록·시간표·진행 상태 관리</li>
+      <li>교통비·실질 시간당 강사료·맞춤 추천·우선순위 계산</li>
+      <li>기존 일정과의 겹침 확인 및 겹치지 않는 시간대 제안</li>
+      <li>지원 메일 초안, 강의계획서 초안 작성 및 복사·인쇄</li>
+    </ul>
+    <p>위 목적은 모두 <strong>이용자의 기기 안에서</strong> 처리되며, 협회가 별도로 수집·보관·활용하지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. 제3자 제공 및 처리 위탁</h2>
+    <p>협회는 앱을 통해 수집한 개인정보를 외부에 제공·판매하지 않으며, 개인정보 처리 업무를 제3자에게 위탁하지 않습니다.</p>
+    <ul>
+      <li>앱에는 광고·분석·트래킹 SDK가 포함되어 있지 않습니다.</li>
+      <li>앱 안의 버튼으로 <strong>외부 사이트</strong>(5060도 쉬운 AI 질문방 오픈톡방, dreamlabai.org, 이메일 앱 등)로 이동하는 경우, 그 서비스에는 해당 서비스의 개인정보처리방침이 적용됩니다.</li>
+      <li>향후 Google Play 스토어를 통해 앱을 설치하는 경우, 설치·이용에 관한 통계는 Google Play의 정책에 따라 Google에서 처리할 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. 보관 기간과 파기</h2>
+    <ul>
+      <li>기기에 저장된 정보는 <strong>이용자가 삭제하거나 기기·브라우저 저장소를 정리할 때까지</strong> 기기에만 보관됩니다.</li>
+      <li><strong>앱 내에서 삭제</strong>: 공고 상세 화면의 ‘공고 삭제’, ‘예시 모두 지우기’ 버튼으로 언제든 삭제할 수 있습니다.</li>
+      <li><strong>브라우저에서 삭제</strong>: 브라우저 설정 → 사이트 데이터·캐시 삭제, 또는 홈 화면에 추가한 앱 아이콘 삭제·앱 제거로 기기의 저장 내용이 삭제됩니다.</li>
+      <li>협회 서버에는 이용자의 정보가 저장되지 않으므로, 서버에 보관 후 파기하는 개인정보가 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>6. 이용자의 권리</h2>
+    <p>이용자는 기기에 저장된 자신의 정보를 언제든 직접 열람·수정·삭제할 수 있습니다(앱 화면에서 입력·수정·삭제, 브라우저 저장 데이터 삭제). 앱이 서버로 정보를 보내지 않으므로 별도의 열람 요청 절차가 필요하지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>7. 안전성 확보 조치</h2>
+    <ul>
+      <li>정보를 중앙 서버로 전송하거나 보관하지 않아, 서버 해킹·대량 유출 위험을 줄였습니다.</li>
+      <li>앱은 외부로 데이터를 보내지 않고 기기 안에서만 동작합니다.</li>
+      <li>기기 분실·공용 기기 사용에 대비해 <strong>기기 잠금(비밀번호·생체 인증)</strong>을 설정하고, 공용 기기에서는 사용 후 브라우저 사이트 데이터를 삭제해 주세요.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>8. 아동의 개인정보</h2>
+    <p>앱은 강사·성인 이용자를 대상으로 하며, 만 14세 미만 아동을 대상으로 하지 않습니다. 아동의 개인정보를 수집하지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>9. 앱 권한 안내</h2>
+    <p>앱은 카메라·위치·연락처·마이크 등 기기 권한을 요청하지 않습니다. ‘파일 찾기’는 이용자가 버튼을 눌렀을 때만 기기의 파일 선택 화면을 열어 <strong>선택한 파일의 이름과 크기</strong>만 기기에 기록하며, 파일 내용은 읽거나 외부로 보내지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>10. 개인정보처리방침의 변경</h2>
+    <p>이 방침이 변경되면 시행일과 변경 내용을 이 페이지에 게시합니다. 중요한 변경이 있는 경우 페이지 상단에 별도로 알려 드립니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>11. 문의 및 개인정보 보호책임자</h2>
+    <ul class="meta-list">
+      <li><b>운영자</b><span>한국AI활용지도사교육연구협회 (드림랩)</span></li>
+      <li><b>책임자</b><span>고현미 (협회장)</span></li>
+      <li><b>이메일</b><span><a href="mailto:dreamlab8833@gmail.com">dreamlab8833@gmail.com</a></span></li>
+      <li><b>소재지</b><span>경기도 용인시 기흥구 공세로 150-29, B01-G432호</span></li>
+      <li><b>시행일</b><span>2026년 12월 27일</span></li>
+    </ul>
+  </section>
+
+  <div class="actions">
+    <a class="primary" href="/app/">무료로 앱 열기 →</a>
+    <a href="/apply/">앱 소개 보기</a>
+  </div>
+
+  <footer>
+    <div>한국AI활용지도사교육연구협회 (드림랩) · <a href="https://dreamlabai.org/pk" target="_blank" rel="noopener">dreamlabai.org</a></div>
+    <div>입력한 내용은 이용자의 기기에만 저장되며 서버로 전송되지 않습니다.</div>
+  </footer>
+</main>
+</body>
+</html>

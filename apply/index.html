@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>강사모집 지원기 — 무료 웹앱 오픈 | 한국AI활용지도사교육연구협회</title>
+<meta name="description" content="오픈 기다리지 마세요! 현역 AI 강사가 만든 무료 강사모집 지원기, 오늘 바로 쓰세요. 대중교통·자차 연비부터 실질 시급, 내 경력 맞춤 추천, 겹침 체크와 우선순위, 강의계획서 초안까지 한 앱에.">
+<meta name="theme-color" content="#14181F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="강사모집 지원기 — 무료 웹앱 오픈">
+<meta property="og:description" content="공고만 보여주는 앱은 이제 끝! 대중교통·자차 연비부터 실질 시급, 내 경력 맞춤 추천까지 — 오늘 바로 무료로 쓰세요.">
+<meta property="og:url" content="https://dreamlabai.org/apply/">
+<meta property="og:image" content="https://dreamlabai.org/app/icons/icon-512.png">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #EFF1F4;
+  --text: #111214;
+  --quiet: #5F6570;
+  --faint: #8B929C;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #1E7E34;
+  --green-bg: rgba(30, 126, 52, .10);
+  --amber: #B26A00;
+  --amber-bg: rgba(178, 106, 0, .12);
+  --blue: #2B59C3;
+  --blue-bg: rgba(43, 89, 195, .10);
+  --purple: #5E5CE6;
+  --purple-bg: rgba(94, 92, 230, .12);
+  --radius: 22px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; }
+img { max-width: 100%; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(246, 247, 249, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(17, 18, 20, .06);
+}
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  min-width: 0;
+}
+.brand img { width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0; }
+.brand span { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar a.open {
+  flex-shrink: 0;
+  background: var(--key);
+  color: var(--on-key);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* Hero */
+.hero {
+  margin-top: 16px;
+  border-radius: 28px;
+  padding: 26px 20px 24px;
+  color: #FFFFFF;
+  background: linear-gradient(150deg, #14181F 0%, #1E2A44 55%, #2C4A78 100%);
+  overflow: hidden;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, .14);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+.hero h1 {
+  margin: 14px 0 0;
+  font-size: 30px;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.hero h1 em {
+  font-style: normal;
+  color: #FFD66B;
+}
+.hero .lead {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .86);
+}
+.cta-stack {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 120ms ease-out;
+}
+.cta:active { transform: scale(.98); }
+.cta-primary { background: #FFFFFF; color: #111214; }
+.cta-kakao { background: #FEE500; color: #191600; }
+.cta-ghost { background: var(--fill); color: var(--text); }
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.hero-trust span {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .8);
+  background: rgba(255, 255, 255, .10);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* Section */
+section.block { margin-top: 30px; }
+.eyebrow {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: 0.01em;
+}
+h2 {
+  margin: 6px 0 0;
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+.block .sub {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--quiet);
+}
+
+/* Feature cards */
+.cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (min-width: 760px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+}
+.card {
+  background: var(--card);
+  border: 1px solid rgba(17, 18, 20, .06);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.card .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.card h3 {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.card p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--quiet);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.tag.green { background: var(--green-bg); color: var(--green); }
+.tag.amber { background: var(--amber-bg); color: var(--amber); }
+.tag.blue { background: var(--blue-bg); color: var(--blue); }
+.tag.purple { background: var(--purple-bg); color: var(--purple); }
+.formula {
+  margin-top: 12px;
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Highlight band (headline differentiator) */
+.killer {
+  margin-top: 16px;
+  background: var(--card);
+  border: 1.5px solid var(--key);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.killer h2 { font-size: 24px; }
+.killer .formula { background: var(--key); color: var(--on-key); }
+.killer .formula b { color: #FFD66B; }
+
+/* Install steps */
+.steps {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+@media (min-width: 760px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+.step-card {
+  background: var(--card);
+  border: 1px solid rgba(17, 18, 20, .06);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.step-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.step-card ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.step-card li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.step-card li b {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+/* Final CTA */
+.final-cta {
+  margin-top: 30px;
+  background: var(--card);
+  border: 1px solid rgba(17, 18, 20, .06);
+  border-radius: 26px;
+  padding: 24px 18px;
+  text-align: center;
+}
+.final-cta h2 { font-size: 22px; }
+.final-cta p { margin: 8px 0 0; font-size: 14px; color: var(--quiet); line-height: 1.6; }
+.final-cta .cta-stack { max-width: 420px; margin: 18px auto 0; }
+
+footer.site {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(17, 18, 20, .08);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--faint);
+  text-align: center;
+}
+footer.site a { color: var(--quiet); text-underline-offset: 2px; }
+footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://dreamlabai.org/pk" target="_blank" rel="noopener">
+      <img src="/app/dreamlab-logo.png" alt="">
+      <span>드림랩 · 강사모집 지원기</span>
+    </a>
+    <a class="open" href="/app/">무료로 바로 열기 →</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="pill">무료 웹앱 오픈 · 설치·회원가입 없음</span>
+    <h1>오픈 기다리지 마세요!<br><em>현역 AI 강사</em>가 만든<br>무료 강사모집 지원기,<br>오늘 바로 쓰세요</h1>
+    <p class="lead">강사 공고 정리부터 출퇴근 손익 계산·실질 시급, 내 경력 맞춤 추천, 겹침 체크와 우선순위, 강의계획서 초안까지 — 지금 바로 무료로 쓰세요.</p>
+    <div class="cta-stack">
+      <a class="cta cta-primary" href="/app/">무료로 바로 열기 →</a>
+      <a class="cta cta-kakao" href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">💬 5060도 쉬운 AI 질문방 오픈톡방</a>
+    </div>
+    <div class="hero-trust">
+      <span>로그인 없음</span>
+      <span>입력한 내용은 내 휴대폰에만 저장</span>
+      <span>무료</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="killer">
+      <div class="eyebrow">#1 차별점 · 공고만 보여주는 앱은 이제 끝!</div>
+      <h2>대중교통·자차 연비부터 실질 시급,<br>내 경력 맞춤 추천까지</h2>
+      <p class="sub" style="margin:8px 0 0;font-size:14.5px;line-height:1.65;color:var(--quiet);">
+        강사료가 높아 보여도 왕복 이동시간과 교통비를 빼면 남는 게 거의 없는 공고가 많아요.
+        출퇴근 방법(대중교통·자차)과 내 경력 단계를 한 번만 설정해 두면,
+        <strong>모든 공고를 내 손익과 이력 가치로 다시 계산해 드려요.</strong>
+      </p>
+      <div class="formula">
+        왕복 교통비 = <b>자차</b> (왕복 km ÷ 연비) × 유가 + 톨게이트·주차비 &nbsp;/&nbsp; <b>대중교통</b> 왕복 요금<br>
+        1회 순수익 = 1회 강사료 − 왕복 교통비<br>
+        실질 시간당 강사료 = 1회 순수익 ÷ (수업시간 + 왕복 이동시간)
+      </div>
+      <div class="tags">
+        <span class="tag">🚌 대중교통</span>
+        <span class="tag">🚗 경차·소형·중형·하이브리드·전기차 연비 프리셋</span>
+        <span class="tag">⛽ 유가 직접 수정</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <span class="num">1</span>
+        <h3>지금 당장 무료 사용</h3>
+        <p>출시 발표를 기다릴 필요 없어요. 앱 설치나 회원가입 없이 지금 열면 바로 쓸 수 있고, 무료예요.</p>
+        <div class="tags"><span class="tag green">오늘 바로</span><span class="tag">설치 없음</span></div>
+      </article>
+
+      <article class="card">
+        <span class="num">2</span>
+        <h3>내 경력 맞춤 추천 · 왜?까지</h3>
+        <p>내 경력 단계(초보·중급·베테랑)와 기관 공신력(대학부설·교육청·평생학습관·도서관 등)을 함께 계산해 <strong>적극 추천 / 추천 / 조건부 검토 / 비추천</strong>과 “왜 그런지” 이유를 알려줘요. 경력 단계를 바꾸면 결과도 바로 바뀌어요.</p>
+        <div class="tags">
+          <span class="tag green">적극 추천</span>
+          <span class="tag blue">추천</span>
+          <span class="tag amber">조건부 검토</span>
+          <span class="tag">비추천</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="num">3</span>
+        <h3>겹치는 공고? 다 지원하시고,<br>둘 다 붙으면 1순위만 골라 드려요</h3>
+        <p>확정된 강의와 겹치는 공고는 <strong>“일정 조정 가능할 때만 지원”</strong>으로 경고해요. 아직 확정되지 않은 모집중·지원완료·면접대기 후보끼리 겹치면 <strong>“중복 지원 OK · 둘 다 붙으면 우선순위 비교”</strong>. 둘 다 합격하면 실질 시급·순수익·공신력·내 경력 단계로 <strong>🏆 1순위 선택 추천</strong>과 2순위 예비를 알려줘요.</p>
+        <div class="formula" style="background:var(--purple-bg);color:#4B49C6;font-weight:700;margin-top:10px;">🔵 중복 지원 OK · 둘 다 붙으면 우선순위 비교</div>
+        <div class="tags">
+          <span class="tag purple">🏆 1순위 선택 추천</span>
+          <span class="tag">2순위 예비</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="num">4</span>
+        <h3>겹치지 않는 시간표 · 이동시간 체크</h3>
+        <p>기존 스케줄과 시간이 직접 겹치는지, 이동시간이 부족한지 자동으로 잡아 주고, 확정 강의 기준으로 <strong>겹치지 않는 빈 시간대</strong>를 요일별로 제안해요. 새 공고를 넣을 때 바로 확인하니 이중 예약을 막을 수 있어요.</p>
+        <div class="tags">
+          <span class="tag amber">⚠️ 직접 겹침</span>
+          <span class="tag amber">⏱️ 이동시간 부족</span>
+          <span class="tag green">겹치지 않는 시간대 제안</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="num">5</span>
+        <h3>강의계획서 초안 즉시 작성</h3>
+        <p>강좌명·대상(초등/중고등/성인/5060 시니어)·회차·시간·수업 방식을 고르면 차시별 커리큘럼과 학습 목표가 담긴 <strong>강의계획서 초안</strong>을 만들어 드려요. 공고에서 바로 불러오고, <strong>복사하기 · 인쇄/PDF 저장</strong>까지 한 번에.</p>
+        <div class="tags">
+          <span class="tag">4회 · 8회 · 12회</span>
+          <span class="tag">차시별 커리큘럼 표</span>
+          <span class="tag">기관 양식에 맞게 수정용 초안</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="num">6</span>
+        <h3>서류함·체크리스트·D-day 통합<br>+ 현역 협회·AI 활용 지도사 교육과 직결</h3>
+        <p>공고 추가, 진행 상태, 제출 서류 체크리스트, 마감 D-day, 지원 메일 초안까지 한 앱에 모았어요. 현역 AI 강사이자 <strong>한국AI활용지도사교육연구협회(드림랩)</strong>가 운영하며, AI 활용 지도사 교육·무료 특강·질문방으로 이어져요.</p>
+        <div class="tags">
+          <span class="tag">마감 D-day</span>
+          <span class="tag">서류 체크리스트</span>
+          <span class="tag">메일 초안 복사</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="eyebrow">휴대폰 홈 화면에 추가하는 법</div>
+    <h2>한 번 추가하면 앱처럼<br>한 번에 열려요</h2>
+    <p class="sub">아래 3단계만 따라 하세요. 5060 어르신도 어렵지 않아요.</p>
+    <div class="steps">
+      <div class="step-card">
+        <h3>📱 갤럭시 · 안드로이드 (크롬)</h3>
+        <ol>
+          <li><b>1</b><span>크롬에서 <strong>dreamlabai.org/app/</strong> 을 엽니다. (이 페이지 위 “무료로 바로 열기” 버튼을 눌러도 돼요)</span></li>
+          <li><b>2</b><span>오른쪽 위 <strong>⋮</strong> 메뉴를 누릅니다.</span></li>
+          <li><b>3</b><span><strong>홈 화면에 추가</strong> → <strong>추가</strong>를 누르면 끝! 홈 화면에 아이콘이 생겨요.</span></li>
+        </ol>
+      </div>
+      <div class="step-card">
+        <h3>🍎 아이폰 (사파리)</h3>
+        <ol>
+          <li><b>1</b><span>사파리에서 <strong>dreamlabai.org/app/</strong> 을 엽니다.</span></li>
+          <li><b>2</b><span>아래쪽 <strong>공유</strong> 버튼(⬆ 네모)을 누릅니다.</span></li>
+          <li><b>3</b><span><strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong>를 누르면 끝!</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <h2>지금 바로, 무료로 열어 보세요</h2>
+    <p>처음 열면 써 보라고 <strong>[예시] 공고 3건</strong>이 채워져 있어요. 카드를 눌러 수정하거나 한 번에 지우고 내 공고만 관리하면 돼요.</p>
+    <div class="cta-stack">
+      <a class="cta cta-primary" href="/app/" style="background:var(--key);color:var(--on-key);">무료로 바로 열기 →</a>
+      <a class="cta cta-kakao" href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">💬 5060도 쉬운 AI 질문방 오픈톡방</a>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="links">
+      <a href="/app/">강사모집 지원기 열기</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="https://dreamlabai.org/pk" target="_blank" rel="noopener">dreamlabai.org</a>
+      <a href="mailto:dreamlab8833@gmail.com">dreamlab8833@gmail.com</a>
+    </div>
+    <div>한국AI활용지도사교육연구협회 (드림랩)</div>
+    <div>입력한 내용은 내 기기(브라우저)에만 저장되며 서버로 전송되지 않아요.</div>
+  </footer>
+
+</main>
+</body>
+</html>
