@@ -2156,6 +2156,7 @@ a.brand-card:active { transform: scale(.985); }
       </div>
       <span class="brand-link">5060도 쉬운 AI 질문방 오픈톡방</span>
     </a>
+    <div data-invite></div>
   </section>
 
   <!-- TAB 2: APPLIED / SAVED (2027 강의 시간표 style) -->
@@ -5037,6 +5038,7 @@ a.brand-card:active { transform: scale(.985); }
   }
 })();
 </script>
+<script src="invite.js?v=1" defer></script>
 <script>
 /* 유입 채널 표시(/apply/ 와 같은 규칙): ?src=web|play|pickle 또는 구글 플레이 앱(TWA)에서 열리면 기억하고,
    홈페이지로 가는 링크(data-from)에 ?from=app_<채널> 을 붙인다. */
@@ -5049,9 +5051,14 @@ a.brand-card:active { transform: scale(.985); }
     if (ch) { try { localStorage.setItem('ih_src', ch); } catch (e) {} }
     else { try { ch = localStorage.getItem('ih_src') || ''; } catch (e) {} }
     if (!OK[ch]) ch = 'web';
+    /* 초대 링크(?ref=코드)로 들어왔으면 소개한 사람 코드도 함께 넘긴다 */
+    var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^0-9A-Za-z가-힣_-]/g, '').slice(0, 20);
+    if (ref) { try { localStorage.setItem('ih_ref_from', ref); } catch (e) {} }
+    else { try { ref = localStorage.getItem('ih_ref_from') || ''; } catch (e) {} }
+    var tag = 'app_' + ch + (ref ? '-ref-' + ref : '');
     document.querySelectorAll('a[data-from]').forEach(function (a) {
       var u = new URL(a.getAttribute('href'), location.href);
-      u.searchParams.set('from', 'app_' + ch);
+      u.searchParams.set('from', tag);
       a.href = u.href;
     });
   } catch (e) {}

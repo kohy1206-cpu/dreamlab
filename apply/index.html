@@ -572,6 +572,12 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
     </div>
   </section>
 
+  <section class="block">
+    <div class="eyebrow">함께 쓰면 더 좋아요</div>
+    <h2>동료 강사에게<br>링크 하나로 알려 주세요</h2>
+    <div data-invite></div>
+  </section>
+
   <section class="final-cta">
     <h2>지금 바로, 무료로 열어 보세요</h2>
     <p>처음 열면 써 보라고 <strong>[예시] 공고 3건</strong>이 채워져 있어요. 카드를 눌러 수정하거나 한 번에 지우고 내 공고만 관리하면 돼요.</p>
@@ -593,6 +599,7 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
   </footer>
 
 </main>
+<script src="/app/invite.js?v=1" defer></script>
 <script>
 /* 유입 채널 표시: ?src=web|play|pickle 로 들어오거나 구글 플레이 앱(TWA)에서 열리면 기억해 두고,
    홈페이지로 가는 링크(data-from)에 ?from=app_<채널> 을 붙인다. 홈페이지가 이 값으로 특강 신청 유입경로를 기록한다. */
@@ -605,9 +612,14 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
     if (ch) { try { localStorage.setItem('ih_src', ch); } catch (e) {} }
     else { try { ch = localStorage.getItem('ih_src') || ''; } catch (e) {} }
     if (!OK[ch]) ch = 'web';
+    /* 초대 링크(?ref=코드)로 들어왔으면 소개한 사람 코드도 함께 넘긴다 */
+    var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^0-9A-Za-z가-힣_-]/g, '').slice(0, 20);
+    if (ref) { try { localStorage.setItem('ih_ref_from', ref); } catch (e) {} }
+    else { try { ref = localStorage.getItem('ih_ref_from') || ''; } catch (e) {} }
+    var tag = 'app_' + ch + (ref ? '-ref-' + ref : '');
     document.querySelectorAll('a[data-from]').forEach(function (a) {
       var u = new URL(a.getAttribute('href'), location.href);
-      u.searchParams.set('from', 'app_' + ch);
+      u.searchParams.set('from', tag);
       a.href = u.href;
     });
   } catch (e) {}
