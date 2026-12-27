@@ -1,6 +1,7 @@
 /* 강사모집 지원기 · 무료 체험 크레딧 (정적 MVP, 이 기기에만 저장)
    - 지급: 처음 열 때 신규 가입 50 · 1/3 무료특강 코드 +100 · 14일 체험단 완주 코드 +500 (누적 최대 650)
-   - 차감: 강의계획서 초안 10 · 지원 메일 초안(공고별 1회) 3 · 강의계획서 인쇄/PDF 5
+   - 차감(2026-12-28 지니쌤 확정): 공고 자세히 보기 1 · 지원서 작성 5 · 지원 제출 5 (모두 공고별 1번)
+     강의계획서 초안 10 · 인쇄/PDF 5 · 시간표·서류함·실질 시급 0
    - 현금 가치가 없는 체험 크레딧. 판매하지 않으며, 리뷰·별점과 연결하지 않는다.
    - 코드 원문은 저장소에 넣지 않고 SHA-256 해시만 둔다. 같은 코드는 한 기기에서 1번만 쓸 수 있다.
    - 서버가 없어서 브라우저 데이터를 지우면 잔액도 사라진다(그 경우 가입 50은 다시 지급). */
@@ -8,7 +9,7 @@
   'use strict';
   var KEY = 'ih_credits_v1';
   var SIGNUP = 50;
-  var COSTS = { plan: 10, mail: 3, print: 5 };
+  var COSTS = { detail: 1, write: 5, submit: 5, plan: 10, print: 5 };
   var CODES = {"lecture":{"amt":100,"label":"1/3 \ubb34\ub8cc\ud2b9\uac15 \ucc38\uc5ec","until":"2027-01-31","hashes":["8a49153e8b6f6c3395c46ca31dbd79483cbc861e5cb5121e5da4dd25323fcd2b"]},"tester":{"amt":500,"label":"14\uc77c \uccb4\ud5d8\ub2e8 \uc644\uc8fc","until":"2027-03-31","hashes":["a3533df366f8ed0070a9e75fb228707dc18eb4bcd9ab7e1278d79f744205818f","554073d20f376937f1de5aad457cc9f23796b1a548d5b390b3d7999aa828bbb5","8d8828d5ed1970d8ebc107eb37cb9c0f920fa5814931fe660e5110e0db5a179b","77b7212394ea017562d9daf2deda2b4f7151f09179e7df5294ea4751b30e230f","c4c7ee38311fc937f34d24b6d36f70b7749c8961ae622f048972bb406c702329","15c968032537d481e81ded75ee4e8e73f525f0153b42f073c43ecae26f536d23","49c021f04b435452c30d97c98d7308bad9f1837a08f72009bbbfae38788e4998","b590ed13bf77119b034035eddf8400845889de967e19fab4f74bf5aa16ff2e41","55f4dc4f25a9effca6ab80d12478c8d668870af2e55a03ceeb71214c534ceeac","ebecf07b9f6e8757437731b5e0b27631390b7fc695b3a240f446415cee173e9e","c364aab1e22e9bf3ca68d6206c1497276f242b3354e7cc142cc57528e5cbf3c8","b10e488539c3fb27796e63d1c51b8f54f8258f5ff0470e4b9ce7366a6ec88263","94658f5cd4b256d943e6a913858f9b09b9d7dfa98f243df0098c633095934ba3","cd54b69063412ae9a7ae311f12aca09399dacd8a9aa7c0e0382502bdf14eff9c","8634294962d51698edd0e2644e99acfd5d47070d31daa7c8ab7fcf30b710f897","99a3642f0ec071a39cd85702c435426cd331c876ea73b6bd997c1740e3191feb","4e533afb241aa660a105fd6663fce952fd01e7af1fefb84840aa86defdf690a6","5982bc5bb450c2e5ca184ce153155366fe5d70228d4cba0bf201409785ad41b7","d6d1872517e0e7cc574053d2ff32d217f5ea95cf13b6aa4909e57b9a17b3700d","0c393527e12578594ea93145b6fb23e46d4751419ce2c962f97936d687f9697b","765b9117f78de63afd2c7140fd59df1788f972245dfce27d8d8820e947fa000f","ba31a3d3718aec389293bc240ec473a27e4e0e380e91d4a20c395233ebf07df0","3873a13b92a9d000d12e383f1b2f84a488bfa1b6f868c6bb23e889cfe16855cb","eabad20b255085a3ecb68c5566d96c698a1349a05d0bc8af957d9a1344f3e12f","db977c02ab7eead96b5391f22a92c88cd8d6488f2144503cefba24ea92027c69","69f85252aceb3d8a95b674c82c10e10b2c7c102af876a1ab760cf0db7fab9520","6ed1c86cd39044d3c6fd213a784e594994db9cda8533be0ec2bb826a913f3ab0","6691ad0dca2c38f8cdf342bf37c59697b983d489e6320aa7e7eed8f380bf0367","c46928e5c78f60af0454c927839181a06688d751c8d9b08f5fb7b9db8466a275","6bf49d6e98008e93614408259a0c6fa0630509a41012ae5c638723e4736fc99f","0ed271a5789637156d02cfe1abe565517e88563ef39dffcd5732cb77681082da","39421cd53eaee22879fed91c9902a7ccb18b997aecbab7343132d31186d7b3f0","a9020b9c1a5ccf15bb68f5b65e50b62a06ecea0ca70bf40bcb5e827a604b5694","7625ee8af9a263f14da5f8c9daaed9b8850cfa401e1e0abcbe5378eb0bbcf17d","a0430ba4f1e452fbb0b2e69bd10dbd0a795659baa1a80c658d55529dba97513b","5972e55c3fab6f5258c5077681c78ad032b95ee8827d3b095628276d9ef189a9","5bd562e29a2c870d0c092c3e2e52368357b8033c3a74a78fa92dbcfb9154c63a","3d19f41048be7964bb748bf90fa9286d2cbf1ced54ea6aaae9c95f87119c0007","ebc42bd8086304f207268b5fa8ef51b18ae71becec0b50458beae5bb3eb57e92","6ce51e3778b903670c18662836a8c311126d2480395cf96d33adf0610acf54e8"]}};
   var CH = window.IH_CHANNEL || 'web';
 
@@ -99,9 +100,11 @@
   }
   function costHtml() {
     return '<ul class="ihc-list">' +
-      '<li><span>공고 관리 · 시간표 · 실질 시급 · 서류함</span><span class="m">무료</span></li>' +
+      '<li><span>시간표 · 내 서류함 · 실질 시급 계산</span><span class="m">무료</span></li>' +
+      '<li><span>공고 자세히 보기 (공고별 1번)</span><span class="m">' + COSTS.detail + '</span></li>' +
+      '<li><span>지원서 작성 (공고별 1번)</span><span class="m">' + COSTS.write + '</span></li>' +
+      '<li><span>지원 제출 · 메일 복사 (공고별 1번)</span><span class="m">' + COSTS.submit + '</span></li>' +
       '<li><span>강의계획서 초안 만들기</span><span class="m">' + COSTS.plan + '</span></li>' +
-      '<li><span>지원 메일 초안 복사 (공고별 1번)</span><span class="m">' + COSTS.mail + '</span></li>' +
       '<li><span>강의계획서 인쇄 · PDF 저장</span><span class="m">' + COSTS.print + '</span></li>' +
     '</ul>';
   }

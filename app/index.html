@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <script src="channel.js?v=1"></script>
 <script src="gate.js?v=3"></script>
-<script src="credits.js?v=1" defer></script>
+<script src="credits.js?v=2" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>강사모집 지원기 / 드림랩</title>
 <meta name="description" content="강사모집 공고 정리, 요일×시간대 겹침 확인, 제출 서류 체크리스트와 D-day를 한곳에서 관리하는 무료 웹앱. 설치·회원가입 없이 로그인 없이 바로 쓰고, 입력한 내용은 내 기기에만 저장됩니다.">
@@ -4521,6 +4521,10 @@ a.brand-card:active { transform: scale(.985); }
     openSheet('sheet-detail');
   }
 
+  function openPreviewPaid(jobId) {
+    if (window.IHCredits) IHCredits.spend('write', '지원서 작성', 'write:' + jobId).then(function (ok) { if (ok) openPreview(jobId); });
+    else openPreview(jobId);
+  }
   function openPreview(jobId) {
     var job = getJobs().find(function (j) { return j.id === jobId; });
     if (!job) return;
@@ -5078,13 +5082,19 @@ a.brand-card:active { transform: scale(.985); }
     if (ttBtn) { openTtDetail(ttBtn.dataset.ttOpen); return; }
 
     var jobBtn = t.closest('[data-open-job]');
-    if (jobBtn) { closeSheet('sheet-tt'); openJobDetail(jobBtn.dataset.openJob); return; }
+    if (jobBtn) {
+      closeSheet('sheet-tt');
+      var dId = jobBtn.dataset.openJob;
+      if (window.IHCredits) IHCredits.spend('detail', '공고 자세히 보기', 'detail:' + dId).then(function (ok) { if (ok) openJobDetail(dId); });
+      else openJobDetail(dId);
+      return;
+    }
 
     var prevBtn = t.closest('[data-open-preview]');
-    if (prevBtn) { openPreview(prevBtn.dataset.openPreview); return; }
+    if (prevBtn) { openPreviewPaid(prevBtn.dataset.openPreview); return; }
 
     var qaBtn = t.closest('[data-quick-apply]');
-    if (qaBtn) { openPreview(qaBtn.dataset.quickApply); return; }
+    if (qaBtn) { openPreviewPaid(qaBtn.dataset.quickApply); return; }
 
     var editBtn = t.closest('[data-edit-job]');
     if (editBtn) { closeSheet('sheet-tt'); openEditJob(editBtn.dataset.editJob); return; }
@@ -5114,7 +5124,7 @@ a.brand-card:active { transform: scale(.985); }
         showToast(isSubject ? '메일 제목을 복사했어요' : '메일 본문을 복사했어요');
       };
       if (window.IHCredits) {
-        IHCredits.spend('mail', '지원 메일 초안 복사', 'mail:' + cj.id).then(function (ok) { if (ok) doCopy(); });
+        IHCredits.spend('submit', '지원 제출 · 메일 복사', 'submit:' + cj.id).then(function (ok) { if (ok) doCopy(); });
       } else doCopy();
       return;
     }
