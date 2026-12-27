@@ -12,7 +12,7 @@
   "navigationDividerColorDark": "#00000000",
   "backgroundColor": "#F6F7F9",
   "enableNotifications": false,
-  "startUrl": "/app/",
+  "startUrl": "/app/?src=play",
   "iconUrl": "https://dreamlabai.org/app/icons/icon-512.png",
   "maskableIconUrl": "https://dreamlabai.org/app/icons/icon-512.png",
   "splashScreenFadeOutDuration": 300,

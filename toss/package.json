@@ -1,0 +1,16 @@
+{
+  "name": "instructor-hub-toss",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "강사모집 지원기 · 앱인토스(토스 미니앱) 빌드. 기능 코드는 ../app 과 같고, build.mjs 가 토스 기준에 맞게 바꾼다.",
+  "scripts": {
+    "prepare-dist": "node build.mjs",
+    "dev": "node build.mjs && npx --no-install ait dev",
+    "build": "node build.mjs && ait build",
+    "deploy": "ait deploy"
+  },
+  "devDependencies": {
+    "@apps-in-toss/web-framework": "3.13.0"
+  }
+}

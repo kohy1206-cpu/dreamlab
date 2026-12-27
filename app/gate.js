@@ -27,6 +27,7 @@
     }
     if (document.referrer.indexOf(TWA_REF) === 0) save();
   } catch (e) {}
+  if (window.IH_CHANNEL === 'toss') return;
   if (isOpen()) return;
 
   root.classList.add('ih-locked');

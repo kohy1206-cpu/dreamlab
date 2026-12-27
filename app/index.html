@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<script src="gate.js?v=2"></script>
+<script src="channel.js?v=1"></script>
+<script src="gate.js?v=3"></script>
+<script src="credits.js?v=1" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>강사모집 지원기 / 드림랩</title>
 <meta name="description" content="강사모집 공고 정리, 요일×시간대 겹침 확인, 제출 서류 체크리스트와 D-day를 한곳에서 관리하는 무료 웹앱. 설치·회원가입 없이 로그인 없이 바로 쓰고, 입력한 내용은 내 기기에만 저장됩니다.">
@@ -1425,6 +1427,22 @@ body.track-mode {
 .ttp-sub { font-size: 12.5px; font-weight: 800; color: var(--quiet); margin: 0 0 6px; }
 .ttp-hint { font-size: 12px; color: var(--quiet); background: var(--fill); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.5; }
 
+/* Channel shells: web (default) · play (Google Play TWA) · toss (Apps in Toss) */
+html[data-ch="toss"] .top-brandbar,
+html[data-ch="toss"] .brand-card,
+html[data-ch="toss"] .site-foot,
+html[data-ch="toss"] .install-bar,
+html[data-ch="toss"] [data-invite],
+html[data-ch="play"] .install-bar { display: none !important; }
+html[data-ch="toss"] { color-scheme: light; }
+html[data-ch="toss"] .nav {
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+}
+
 /* Top single-line brand bar (entire bar opens dreamlabai.org) */
 a.top-brandbar {
   display: flex;
@@ -2161,6 +2179,7 @@ a.brand-card:active { transform: scale(.985); }
     </div>
     <span class="top-brand-link">dreamlabai.org</span>
   </a>
+  <div data-credit-chip></div>
 
   <!-- PWA INSTALL GUIDE (dismissible) -->
   <div class="install-bar" id="install-bar" hidden>
@@ -4853,10 +4872,15 @@ a.brand-card:active { transform: scale(.985); }
     '</div>';
   }
 
-  function generateLessonPlan() {
+  var planSeq = 0;
+  function generateLessonPlan(paid) {
     var topicEl = document.getElementById('lp-topic');
     var topic = topicEl.value.trim();
     if (!topic) { showToast('강좌명 / 주제를 먼저 입력해 주세요'); topicEl.focus(); return; }
+    if (window.IHCredits && !paid) {
+      IHCredits.spend('plan', '강의계획서 초안 만들기').then(function (ok) { if (ok) generateLessonPlan(true); });
+      return;
+    }
     var cfg = {
       topic: topic,
       audience: document.getElementById('lp-audience').value,
@@ -4866,6 +4890,7 @@ a.brand-card:active { transform: scale(.985); }
       org: document.getElementById('lp-org').value.trim()
     };
     currentPlan = lpBuildPlan(cfg);
+    currentPlan.seq = ++planSeq;
     var out = document.getElementById('lp-output');
     out.innerHTML = buildPlanHtml(currentPlan);
     out.hidden = false;
@@ -5084,8 +5109,13 @@ a.brand-card:active { transform: scale(.985); }
       if (!cj) return;
       var draft = buildEmailDraft(cj);
       var isSubject = cp[1] === 'subject';
-      copyText(isSubject ? draft.subject : draft.body);
-      showToast(isSubject ? '메일 제목을 복사했어요' : '메일 본문을 복사했어요');
+      var doCopy = function () {
+        copyText(isSubject ? draft.subject : draft.body);
+        showToast(isSubject ? '메일 제목을 복사했어요' : '메일 본문을 복사했어요');
+      };
+      if (window.IHCredits) {
+        IHCredits.spend('mail', '지원 메일 초안 복사', 'mail:' + cj.id).then(function (ok) { if (ok) doCopy(); });
+      } else doCopy();
       return;
     }
 
@@ -5129,10 +5159,15 @@ a.brand-card:active { transform: scale(.985); }
     }
     if (t.closest('#lp-print')) {
       if (!currentPlan) return;
-      var prevTitle = document.title;
-      document.title = '강의계획서_초안_' + currentPlan.cfg.topic;
-      window.print();
-      setTimeout(function () { document.title = prevTitle; }, 500);
+      var doPrint = function () {
+        var prevTitle = document.title;
+        document.title = '강의계획서_초안_' + currentPlan.cfg.topic;
+        window.print();
+        setTimeout(function () { document.title = prevTitle; }, 500);
+      };
+      if (window.IHCredits) {
+        IHCredits.spend('print', '강의계획서 인쇄 · PDF 저장', 'print:' + (currentPlan.seq || 0)).then(function (ok) { if (ok) doPrint(); });
+      } else doPrint();
       return;
     }
     var mkBtn = t.closest('[data-make-plan]');
@@ -5403,7 +5438,7 @@ a.brand-card:active { transform: scale(.985); }
   }
   showBar();
 
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && window.IH_CHANNEL !== 'toss') {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
