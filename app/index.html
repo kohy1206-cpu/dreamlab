@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<script src="gate.js?v=1"></script>
+<script src="gate.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>강사모집 지원기 — 무료 웹앱 | 한국AI활용지도사교육연구협회</title>
+<title>강사모집 지원기 / 드림랩</title>
 <meta name="description" content="강사모집 공고 정리, 요일×시간대 겹침 확인, 제출 서류 체크리스트와 D-day를 한곳에서 관리하는 무료 웹앱. 설치·회원가입 없이 로그인 없이 바로 쓰고, 입력한 내용은 내 기기에만 저장됩니다.">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="강사지원기">
 <meta property="og:type" content="website">
-<meta property="og:title" content="강사모집 지원기 — 무료 웹앱 오픈">
+<meta property="og:title" content="강사모집 지원기 / 드림랩">
 <meta property="og:description" content="오픈 기다리지 마세요! 현역 AI 강사가 만든 무료 강사모집 지원기, 오늘 바로 쓰세요.">
 <meta property="og:url" content="https://dreamlabai.org/app/">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1507,6 +1507,10 @@ a.brand-card:active { transform: scale(.985); }
   cursor: pointer;
 }
 
+/* 드림랩 / 브랜드 표기 */
+.dl-mark { font-weight: 900; color: var(--text); }
+.dl-sep { margin: 0 5px; font-weight: 400; color: var(--faint); }
+
 /* Footer */
 .site-foot {
   display: flex;
@@ -1998,7 +2002,7 @@ a.brand-card:active { transform: scale(.985); }
   <a class="top-brandbar" href="https://dreamlabai.org/" data-from target="_blank" rel="noopener">
     <div class="top-brand-left">
       <img class="top-brand-logo" src="dreamlab-logo.png" alt="한국AI활용지도사교육연구협회">
-      <span class="top-brand-name">한국AI활용지도사교육연구협회</span>
+      <span class="top-brand-name"><span class="dl-mark">드림랩</span><span class="dl-sep">/</span>한국AI활용지도사교육연구협회</span>
     </div>
     <span class="top-brand-link">dreamlabai.org</span>
   </a>
@@ -2152,7 +2156,7 @@ a.brand-card:active { transform: scale(.985); }
       <div class="brand-top">
         <img class="brand-logo" src="dreamlab-logo.png" alt="한국AI활용지도사교육연구협회">
         <div class="brand-body">
-          <div class="brand-name">한국AI활용지도사교육연구협회</div>
+          <div class="brand-name"><span class="dl-mark">드림랩</span><span class="dl-sep">/</span>한국AI활용지도사교육연구협회</div>
           <div class="brand-slogan">강사 활동 도움이 필요하거나 무료특강·모집 소식이 궁금하신가요?</div>
         </div>
       </div>
@@ -2388,7 +2392,7 @@ a.brand-card:active { transform: scale(.985); }
       <div class="brand-top">
         <img class="brand-logo" src="dreamlab-logo.png" alt="한국AI활용지도사교육연구협회">
         <div class="brand-body">
-          <div class="brand-name">한국AI활용지도사교육연구협회</div>
+          <div class="brand-name"><span class="dl-mark">드림랩</span><span class="dl-sep">/</span>한국AI활용지도사교육연구협회</div>
           <div class="brand-slogan">강사 활동 도움이 필요하거나 무료특강·모집 소식이 궁금하신가요?</div>
         </div>
       </div>
@@ -2397,6 +2401,8 @@ a.brand-card:active { transform: scale(.985); }
   </section>
 
   <footer class="site-foot">
+    <span><span class="dl-mark">드림랩</span><span class="dl-sep">/</span>한국AI활용지도사교육연구협회</span>
+    <span aria-hidden="true">·</span>
     <a href="/privacy/">개인정보처리방침</a>
     <span aria-hidden="true">·</span>
     <span>입력한 내용은 이 기기에만 저장돼요</span>

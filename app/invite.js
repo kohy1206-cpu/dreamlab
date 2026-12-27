@@ -87,7 +87,7 @@
         '<button type="button" data-iv="save">링크에 넣기</button>' +
       '</div>' +
       '<div class="iv-fallback" hidden><p>자동 복사가 안 되는 화면이에요. 아래 글을 길게 눌러 복사해 주세요.</p><textarea readonly></textarea></div>' +
-      '<p class="iv-note">받은 분은 무료특강 후기·오픈톡방 인증 후 받은 입장 코드로 열 수 있어요. 입장 코드는 링크에 넣지 마세요. 초대 코드는 누가 소개했는지 링크에 표시해 주는 용도예요. 영문·숫자로 정하면 링크가 깔끔해요. 코드는 이 기기에만 저장되고, 초대한 인원이 자동으로 집계되지는 않아요.</p>';
+      '<p class="iv-note">받은 분은 무료특강 후기·오픈톡방 인증 후 받은 비밀번호로 열 수 있어요. 비밀번호는 링크에 넣지 마세요. 초대 코드는 누가 소개했는지 링크에 표시해 주는 용도예요. 영문·숫자로 정하면 링크가 깔끔해요. 코드는 이 기기에만 저장되고, 초대한 인원이 자동으로 집계되지는 않아요.</p>';
     host.appendChild(card);
     var linkEl = card.querySelector('[data-iv-link]');
     var input = card.querySelector('[data-iv-code]');
