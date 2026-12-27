@@ -1443,6 +1443,36 @@ html[data-ch="toss"] .nav {
   box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
 }
 
+/* 내 조건으로 실제 공고 찾기 */
+.find-real {
+  margin: 14px 0 6px;
+  background: var(--card);
+  border: 1px solid rgba(17, 18, 20, .06);
+  border-radius: 18px;
+  padding: 14px;
+}
+.find-real-head { font-size: 15px; font-weight: 800; color: var(--text); }
+.find-real-cond { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--quiet); overflow-wrap: anywhere; }
+.find-real-cond strong { color: var(--text); }
+.find-real-src { color: var(--faint); font-size: 12px; }
+.find-real-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.find-real-btn {
+  flex: 1 1 140px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  padding: 0 10px;
+}
+.find-real-btn.key { background: var(--key); color: var(--on-key); }
+.find-real-hint { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+
 /* Top single-line brand bar (entire bar opens dreamlabai.org) */
 a.top-brandbar {
   display: flex;
@@ -2326,6 +2356,8 @@ a.brand-card:active { transform: scale(.985); }
 
     <div class="jobs-grid" id="jobs-list"></div>
 
+    <div class="find-real" id="find-real"></div>
+
     <a class="brand-card" href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">
       <div class="brand-top">
         <img class="brand-logo" src="dreamlab-logo.png" alt="한국AI활용지도사교육연구협회">
@@ -2528,7 +2560,7 @@ a.brand-card:active { transform: scale(.985); }
         <input class="field field-fill" id="p-site" type="url" placeholder="https://...">
       </div>
       <div style="margin-top:12px;">
-        <label class="f-label" for="p-subjects">관심 모집 과목 (콤마로 구분, 브리핑 기준)</label>
+        <label class="f-label" for="p-subjects">관심 모집 과목 (콤마로 구분, 실제 공고 찾기 기준)</label>
         <input class="field field-fill" id="p-subjects" placeholder="예: AI·디지털, 코딩·SW, 미술·공예">
       </div>
       <div style="margin-top:12px;">
@@ -3885,7 +3917,51 @@ a.brand-card:active { transform: scale(.985); }
     );
   }
 
+  /* 내 조건(필터 칩 → 없으면 내 서류함 프로필)으로 실제 공고 검색 링크를 만든다.
+     정적 웹이라 다른 사이트의 공고를 직접 가져올 수는 없어서, 조건이 들어간 검색 결과로 바로 보내 준다. */
+  function findRealTerms() {
+    var p = getProfile();
+    var used = [];
+    var region = '';
+    if (selCities.length) region = selCities.slice(0, 2).join(' ');
+    else if (selRegions.length) region = selRegions.slice(0, 2).join(' ');
+    else if (p.region) region = String(p.region).trim().split(/\s+/).slice(0, 2).join(' ');
+    if (region) used.push(region);
+    var org = selOrgs.length ? selOrgs.slice(0, 2).join(' ') : '';
+    if (org) used.push(org);
+    var subs = selSubjects.length ? selSubjects.slice(0, 2) : String(p.subjects || '').split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 2);
+    subs = subs.map(function (x) { return x.split('·')[0].trim(); }).filter(Boolean);
+    used = used.concat(subs);
+    var q = searchQuery.trim();
+    if (q) used.push(q);
+    var head = (region ? region + ' ' : '') + (org ? org + ' ' : '');
+    var tail = (q ? q + ' ' : '') + '강사 모집';
+    function build(or) { return head + (subs.length > 1 ? '(' + subs.join(or) + ') ' : subs.length ? subs[0] + ' ' : '') + tail; }
+    var fromProfile = !selCities.length && !selRegions.length && !selSubjects.length && !!(p.region || p.subjects);
+    return { query: build(' OR '), naver: build(' | '), used: used, fromProfile: fromProfile };
+  }
+  function renderFindReal() {
+    var box = document.getElementById('find-real');
+    if (!box) return;
+    var t = findRealTerms();
+    var enc = encodeURIComponent(t.query);
+    var encN = encodeURIComponent(t.naver);
+    var encPub = encodeURIComponent(t.query + ' (site:go.kr OR site:or.kr OR site:ac.kr)');
+    box.innerHTML =
+      '<div class="find-real-head">🔎 내 조건으로 실제 공고 찾기</div>' +
+      '<div class="find-real-cond">' + (t.used.length
+        ? '검색 조건: <strong>' + esc(t.used.join(' · ')) + '</strong>' + (t.fromProfile ? ' <span class="find-real-src">(내 서류함 프로필 기준)</span>' : '')
+        : '위에서 <strong>지역·과목·기관</strong>을 고르거나, 내 서류함에 <strong>거주 지역·관심 과목</strong>을 넣으면 그 조건으로 찾아 드려요.') + '</div>' +
+      '<div class="find-real-btns">' +
+        '<a class="find-real-btn key" href="https://www.google.com/search?q=' + enc + '&tbs=qdr:m" target="_blank" rel="noopener">구글 · 최근 1개월</a>' +
+        '<a class="find-real-btn" href="https://www.google.com/search?q=' + encPub + '&tbs=qdr:m" target="_blank" rel="noopener">공공기관·대학 공고만</a>' +
+        '<a class="find-real-btn" href="https://search.naver.com/search.naver?where=web&nso=so:dd,p:1m&query=' + encN + '" target="_blank" rel="noopener">네이버 · 최신순</a>' +
+      '</div>' +
+      '<div class="find-real-hint">마음에 드는 공고를 찾으면 오른쪽 위 <strong>+</strong>로 기관·마감일·강사료·링크를 넣어 두세요. 그때부터 실질 시급, 시간표 겹침, D-day를 계산해 드려요.</div>';
+  }
+
   function renderJobs() {
+    renderFindReal();
     var jobs = getJobs();
     var openCount = 0, urgentCount = 0, savedCount = 0, appliedCount = 0;
     jobs.forEach(function (j) {
@@ -3933,7 +4009,7 @@ a.brand-card:active { transform: scale(.985); }
       box.innerHTML =
         '<div class="empty" style="grid-column:1/-1;">' +
           '<svg class="empty-pic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 15v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="31" cy="31" r="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M35 35l4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
-          '<div>조건에 맞는 공고가 없어요.<br>필터를 바꾸거나 오른쪽 위 + 버튼으로 새 공고를 추가해 보세요.</div>' +
+          '<div>내 공고함에는 이 조건의 공고가 아직 없어요.<br>이 앱은 내가 찾은 공고를 모아 실질 시급·겹침·마감을 정리해 주는 앱이에요.<br><strong>아래 「내 조건으로 실제 공고 찾기」</strong>로 찾은 뒤 + 버튼으로 넣어 보세요.</div>' +
         '</div>';
       return;
     }
