@@ -88,6 +88,14 @@ img { max-width: 100%; }
   white-space: nowrap;
 }
 
+@media (max-width: 360px) {
+  .topbar-inner { padding: 10px 12px; gap: 8px; }
+  .brand { gap: 6px; }
+  .brand img { width: 26px; height: 26px; }
+  .brand span { font-size: 12px; }
+  .topbar a.open { font-size: 12px; padding: 8px 11px; }
+}
+
 .wrap {
   max-width: 960px;
   margin: 0 auto;
@@ -404,7 +412,7 @@ footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; ga
   <div class="topbar-inner">
     <a class="brand" href="https://dreamlabai.org/" data-from target="_blank" rel="noopener">
       <img src="/app/dreamlab-logo.png" alt="">
-      <span><span class="dl-mark">드림랩</span><span class="dl-sep">/</span>강사모집 지원기</span>
+      <span>강사모집 지원기<span class="dl-sep">/</span><span class="dl-mark">드림랩</span></span>
     </a>
     <a class="open" href="/app/">무료로 바로 열기 →</a>
   </div>

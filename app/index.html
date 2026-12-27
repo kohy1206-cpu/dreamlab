@@ -407,7 +407,7 @@ select.field {
 body.track-mode {
   background: var(--ground);
 }
-#view-track {
+#view-track, #sheet-tt {
   --tk-bg: var(--ground);
   --tk-card: var(--card);
   --tk-border: rgba(17, 18, 20, .08);
@@ -431,7 +431,7 @@ body.track-mode {
   body.track-mode {
     background: var(--ground);
   }
-  #view-track {
+  #view-track, #sheet-tt {
     --tk-bg: var(--ground);
     --tk-card: var(--card);
     --tk-border: rgba(255, 255, 255, .10);
@@ -1280,6 +1280,128 @@ body.track-mode {
 }
 .toast.show { opacity: 1; }
 
+/* 3-period timetable (오전·오후·저녁) + compact cards + detail popup */
+.tk-tt-grid.tk-tt-3p {
+  grid-template-columns: 46px repeat(7, minmax(104px, 1fr));
+  min-width: 800px;
+  align-items: stretch;
+}
+.tk-tt-corner { border-bottom: 1px solid var(--tk-border); }
+.tk-tt-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--fill);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--tk-ink);
+  text-align: center;
+  padding: 6px 2px;
+}
+.tk-tt-ph small { font-size: 9.5px; font-weight: 600; color: var(--tk-muted); }
+.tk-tt-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 54px;
+  border-radius: 10px;
+  border: 1px dashed transparent;
+}
+.tk-tt-cell.empty { border-color: var(--tk-border); }
+.tk-card.tk-mini { padding: 7px 7px 6px; }
+.tk-mini-org {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--tk-ink);
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.tk-mini-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tk-teal);
+  margin-top: 2px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.tk-card.pending .tk-mini-title { color: var(--tk-ink); }
+.tk-mini-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 5px;
+  margin-top: 5px;
+}
+.tk-mini-time { font-size: 10.5px; font-weight: 700; color: var(--tk-muted); white-space: nowrap; }
+.tk-mini-foot .tk-badge { font-size: 9.5px; padding: 1px 5px; }
+.tk-p3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.tk-p3-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tk-p3-head {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--tk-ink);
+  background: var(--fill);
+  border-radius: 8px;
+  padding: 4px 2px;
+}
+.tk-p3-head small { display: block; font-size: 9.5px; font-weight: 600; color: var(--tk-muted); }
+.tk-p3-empty {
+  border: 1px dashed var(--tk-border);
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--tk-muted);
+}
+.tk-p3-extra { margin-top: 8px; }
+.tk-p3-extra-head { font-size: 11.5px; font-weight: 800; color: var(--tk-muted); margin-bottom: 6px; }
+#sheet-tt { align-items: center; padding: 16px; }
+#sheet-tt .sheet { max-width: 440px; border-radius: 22px; padding: 18px; max-height: 86vh; }
+.ttp-meta { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-top: 4px; }
+.ttp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+.ttp-stat {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 8px;
+  min-width: 0;
+}
+.ttp-stat-k { font-size: 11px; font-weight: 700; color: var(--quiet); }
+.ttp-stat-v { font-size: 15.5px; font-weight: 900; color: var(--text); margin-top: 3px; line-height: 1.2; overflow-wrap: anywhere; }
+.ttp-stat-s { font-size: 10.5px; color: var(--faint); margin-top: 3px; line-height: 1.3; }
+.ttp-stat.key { background: var(--tk-green-bg); }
+.ttp-note {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 14px;
+}
+.ttp-note.empty { color: var(--faint); }
+.ttp-sub { font-size: 12.5px; font-weight: 800; color: var(--quiet); margin: 0 0 6px; }
+.ttp-hint { font-size: 12px; color: var(--quiet); background: var(--fill); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.5; }
+
 /* Top single-line brand bar (entire bar opens dreamlabai.org) */
 a.top-brandbar {
   display: flex;
@@ -1330,6 +1452,16 @@ a.top-brandbar:active { transform: scale(.985); }
   border-radius: 8px;
   background: var(--fill);
   white-space: nowrap;
+}
+
+/* Narrow phones: whole bar (협회 / 드림랩 + link) on one line without "…" */
+@media (max-width: 430px) {
+  a.top-brandbar { padding: 7px 9px; gap: 6px; }
+  .top-brand-left { gap: 6px; }
+  .top-brand-logo { width: 20px; height: 20px; border-radius: 5px; }
+  .top-brand-name { font-size: 2.8vw; letter-spacing: -0.03em; text-overflow: clip; }
+  .top-brand-name .dl-sep { margin: 0 3px; }
+  .top-brand-link { font-size: 2.6vw; padding: 3px 6px; letter-spacing: -0.01em; }
 }
 
 /* Brand footer card (entire card opens the open chat, 1-line name) */
@@ -2002,7 +2134,7 @@ a.brand-card:active { transform: scale(.985); }
   <a class="top-brandbar" href="https://dreamlabai.org/" data-from target="_blank" rel="noopener">
     <div class="top-brand-left">
       <img class="top-brand-logo" src="dreamlab-logo.png" alt="한국AI활용지도사교육연구협회">
-      <span class="top-brand-name"><span class="dl-mark">드림랩</span><span class="dl-sep">/</span>한국AI활용지도사교육연구협회</span>
+      <span class="top-brand-name">한국AI활용지도사교육연구협회<span class="dl-sep">/</span><span class="dl-mark">드림랩</span></span>
     </div>
     <span class="top-brand-link">dreamlabai.org</span>
   </a>
@@ -2437,6 +2569,10 @@ a.brand-card:active { transform: scale(.985); }
 </div>
 
 <!-- PREVIEW & APPLY SHEET -->
+<div class="sheet-back" id="sheet-tt" role="dialog" aria-modal="true" aria-label="시간표 상세">
+  <div class="sheet" id="sheet-tt-body"></div>
+</div>
+
 <div class="sheet-back" id="sheet-preview" role="dialog" aria-modal="true">
   <div class="sheet" id="sheet-preview-body"></div>
 </div>
@@ -3778,53 +3914,117 @@ a.brand-card:active { transform: scale(.985); }
     return j.slot || s || '시간 확인';
   }
 
-  function ttCardHtml(j, st) {
+  function ttBadge(j, st) {
     var pending = st !== 'confirmed';
     var amber = !pending && isInProgress(j);
-    var sd = parseStartDate(j);
-    var cls = 'tk-card' + (pending ? (' pending' + (ttDimPending ? ' dimmed' : '')) : (amber ? ' amber' : ''));
-    var badgeTxt = '';
-    var badgeCls = 'tk-badge';
+    var txt = '', cls = 'tk-badge';
     if (st === 'confirmed') {
-      if (/계약 완료/.test(j.method || '')) badgeTxt = '최종합격';
-      else if (amber && /모집/.test(j.method || '')) { badgeTxt = '모집중'; badgeCls += ' amber'; }
-      else if (amber) { badgeTxt = '개설예상'; badgeCls += ' amber'; }
-      else badgeTxt = '개설확정';
+      if (/계약 완료/.test(j.method || '')) txt = '최종합격';
+      else if (amber && /모집/.test(j.method || '')) { txt = '모집중'; cls += ' amber'; }
+      else if (amber) { txt = '개설예상'; cls += ' amber'; }
+      else txt = '개설확정';
     } else if (st === 'interview') {
-      badgeTxt = '면접대기'; badgeCls += ' pending';
+      txt = '면접대기'; cls += ' pending';
     } else if (st === 'docpass') {
-      badgeTxt = '서류합격'; badgeCls += ' pending';
+      txt = '서류합격'; cls += ' pending';
     } else {
-      badgeTxt = '지원완료'; badgeCls += ' pending';
+      txt = '지원완료'; cls += ' pending';
     }
-    var orgLabel = j.org + (j.region ? ' (' + j.region + ')' : '');
-    var pillHtml = '';
-    if (!pending && sd) {
-      pillHtml = '<div class="tk-start-pill">개강 ' + sd.iso + '(' + sd.wdShort + ')</div>';
-    }
-    var daysStr = j.day ? ('매주 ' + String(j.day).replace(/\s+/g, '·') + ' ' + timeOnly(j)) : (j.start || '일정 확인');
-    var evT = evaluateJob(j);
-    var infoRows =
-      '<div class="tk-kv">' +
-        '<span class="tk-kv-k">' + (pending ? '발표' : '개강일') + '</span>' +
-        '<span class="tk-kv-v">' + esc(pending ? (j.start || j.deadline || '발표 대기') : (sd ? sd.iso + '(' + sd.wdShort + ')' : (j.start || '확정'))) + '</span>' +
-        '<span class="tk-kv-k">시간</span>' +
-        '<span class="tk-kv-v">' + esc(daysStr) + '</span>' +
-        '<span class="tk-kv-k">강사료</span>' +
-        '<span class="tk-kv-v">' + esc(j.pay || '공고 확인') + '</span>' +
-        (evT ? '<span class="tk-kv-k">실질 시급</span><span class="tk-kv-v">' + esc(fmtWon(evT.calc.effective)) + '/h · ' + esc(evT.label) + '</span>' : '') +
-        (j.note ? '<span class="tk-kv-k">메모</span><span class="tk-kv-v">' + esc(j.note) + '</span>' : '') +
-      '</div>';
+    return { txt: txt, cls: cls, pending: pending, amber: amber };
+  }
 
-    return '<button type="button" class="' + cls + '" data-open-job="' + esc(j.id) + '">' +
-      '<div class="tk-card-top">' +
-        '<div class="tk-card-org">' + esc(orgLabel) + '</div>' +
-        '<span class="' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
-      '</div>' +
-      '<div class="tk-card-title">' + esc(j.title) + '</div>' +
-      pillHtml +
-      infoRows +
+  /* 오전(~12:00) · 오후(12:00~18:00) · 저녁(18:00~) — start time first, then the 시간대 select */
+  var TT_PERIODS = [
+    { k: 'am', name: '오전', range: '~12시' },
+    { k: 'pm', name: '오후', range: '12~18시' },
+    { k: 'eve', name: '저녁', range: '18시~' }
+  ];
+  function ttPeriod(j) {
+    var m = String(j.startTime || '').match(/^(\d{1,2}):\d{2}/) || String(timeOnly(j)).match(/^(\d{1,2}):\d{2}/);
+    if (m) {
+      var h = Number(m[1]);
+      return h < 12 ? 'am' : (h < 18 ? 'pm' : 'eve');
+    }
+    var sl = String(j.slot || '');
+    if (/오전/.test(sl)) return 'am';
+    if (/저녁|야간/.test(sl)) return 'eve';
+    if (/오후/.test(sl)) return 'pm';
+    return '';
+  }
+
+  function ttTime(j) {
+    if (j.startTime && j.endTime) return j.startTime + '~' + j.endTime;
+    return timeOnly(j);
+  }
+
+  function ttCardHtml(j, st) {
+    var b = ttBadge(j, st);
+    var cls = 'tk-card tk-mini' + (b.pending ? (' pending' + (ttDimPending ? ' dimmed' : '')) : (b.amber ? ' amber' : ''));
+    return '<button type="button" class="' + cls + '" data-tt-open="' + esc(j.id) + '" aria-haspopup="dialog">' +
+      '<div class="tk-mini-org">' + esc(j.org) + '</div>' +
+      '<div class="tk-mini-title">' + esc(j.title) + '</div>' +
+      '<div class="tk-mini-foot"><span class="tk-mini-time">' + esc(ttTime(j)) + '</span>' +
+        '<span class="' + b.cls + '">' + esc(b.txt) + '</span></div>' +
     '</button>';
+  }
+
+  function openTtDetail(jobId) {
+    var j = getJobs().find(function (x) { return x.id === jobId; });
+    if (!j) return;
+    var st = getStatus(j.id);
+    var b = ttBadge(j, st);
+    var sd = parseStartDate(j);
+    var ev = evaluateJob(j);
+    var calc = ev ? ev.calc : calcProfit(j);
+    var orgLabel = j.org + (j.region ? ' (' + j.region + ')' : '');
+    var when = (j.day ? '매주 ' + String(j.day).replace(/\s+/g, '·') + ' · ' : '') + ttTime(j);
+    var stats = '';
+    if (calc) {
+      var nominal = calc.classHours > 0 ? calc.fee / calc.classHours : 0;
+      stats =
+        '<div class="ttp-stats">' +
+          '<div class="ttp-stat"><div class="ttp-stat-k">시간당 강사료</div><div class="ttp-stat-v">' + esc(fmtWon(nominal)) + '</div>' +
+            '<div class="ttp-stat-s">1회 ' + esc(fmtWon(calc.fee)) + ' ÷ ' + esc(String(calc.classHours)) + '시간</div></div>' +
+          '<div class="ttp-stat key"><div class="ttp-stat-k">실질 급여 (1회)</div><div class="ttp-stat-v">' + esc(fmtWon(calc.net)) + '</div>' +
+            '<div class="ttp-stat-s">교통비 ' + esc(fmtWon(calc.transport)) + ' 뺀 금액</div></div>' +
+          '<div class="ttp-stat key"><div class="ttp-stat-k">실질 시급</div><div class="ttp-stat-v">' + esc(fmtWon(calc.effective)) + '</div>' +
+            '<div class="ttp-stat-s">이동 왕복 ' + esc(String(calc.travelMin * 2)) + '분 포함</div></div>' +
+        '</div>';
+    } else {
+      stats = '<div class="ttp-hint">1회 강사료와 수업시간을 넣으면 시간당 강사료와 실질 급여(교통비·이동시간 포함)를 계산해 드려요. 아래 <strong>수정</strong>에서 넣을 수 있어요.</div>';
+    }
+    var rows =
+      '<div class="kv"><span class="kv-k">수업 시간</span><span class="kv-v">' + esc(when) + '</span></div>' +
+      '<div class="kv"><span class="kv-k">' + (b.pending ? '발표' : '개강일') + '</span><span class="kv-v">' +
+        esc(b.pending ? (j.start || j.deadline || '발표 대기') : (sd ? sd.iso + '(' + sd.wdShort + ')' : (j.start || '확정'))) + '</span></div>' +
+      '<div class="kv"><span class="kv-k">강사료 (공고 표기)</span><span class="kv-v">' + esc(j.pay || '공고 확인') + '</span></div>';
+    if (calc) {
+      rows +=
+        '<div class="kv"><span class="kv-k">왕복 교통비</span><span class="kv-v" style="max-width:62%;">' + esc(fmtWon(calc.transport)) + ' · ' + esc(calc.transportBasis) + '</span></div>' +
+        '<div class="kv"><span class="kv-k">총 투입 시간</span><span class="kv-v">' + esc(fmtHoursByMin(calc.totalMinutes)) + ' (수업 + 이동 왕복)</span></div>' +
+        (calc.totalNet != null ? '<div class="kv"><span class="kv-k">전체 ' + esc(String(calc.sessions)) + '회 실질 급여</span><span class="kv-v">' + esc(fmtWon(calc.totalNet)) + '</span></div>' : '') +
+        (ev ? '<div class="kv"><span class="kv-k">추천</span><span class="kv-v"><span class="rec-badge rec-' + ev.level + '">' + esc(ev.label) + '</span></span></div>' : '') +
+        (calc.missingCommute ? '<div class="kv"><span class="kv-k">참고</span><span class="kv-v" style="max-width:62%;">거리·이동시간을 넣으면 더 정확해져요.</span></div>' : '');
+    }
+    var html =
+      '<div class="sheet-head">' +
+        '<div style="min-width:0;">' +
+          '<div class="job-tags" style="margin-bottom:6px;"><span class="' + b.cls + '">' + esc(b.txt) + '</span></div>' +
+          '<h2 class="sheet-title">' + esc(j.title) + '</h2>' +
+          '<div class="ttp-meta">' + esc(orgLabel) + '</div>' +
+        '</div>' +
+        '<button class="icon-btn" type="button" data-close="sheet-tt" aria-label="닫기" style="background:var(--fill);"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
+      '</div>' +
+      stats +
+      '<div class="kv-list">' + rows + '</div>' +
+      '<div class="ttp-sub">메모</div>' +
+      '<div class="ttp-note' + (j.note ? '' : ' empty') + '">' + esc(j.note || '메모가 없어요. 수정에서 남길 수 있어요.') + '</div>' +
+      '<div class="btn-row">' +
+        '<button class="btn" type="button" data-edit-job="' + esc(j.id) + '">수정</button>' +
+        '<button class="btn btn-primary" type="button" data-open-job="' + esc(j.id) + '">공고 전체 보기</button>' +
+      '</div>';
+    document.getElementById('sheet-tt-body').innerHTML = html;
+    openSheet('sheet-tt');
   }
 
   function waitItemHtml(j, st) {
@@ -3932,36 +4132,47 @@ a.brand-card:active { transform: scale(.985); }
     /* 4. Timetable area */
     var ttJobs = bySt.confirmed.concat(bySt.interview, bySt.docpass, bySt.applied).filter(function (j) { return !!j.day; });
     var ttArea = document.getElementById('tk-timetable-area');
+    var onDay = function (d) {
+      return ttJobs.filter(function (j) { return String(j.day).split(/[·,\s]+/).indexOf(d) !== -1; });
+    };
+    var hasUnknown = ttJobs.some(function (j) { return !ttPeriod(j); });
     if (ttViewMode === 'grid') {
-      var gridHtml = '<div class="tk-tt-wrap"><div class="tk-tt-grid">';
-      DAYS.forEach(function (d) {
-        var dayItems = ttJobs.filter(function (j) {
-          return String(j.day).split(/[·,\s]+/).indexOf(d) !== -1;
+      var rowsDef = TT_PERIODS.concat(hasUnknown ? [{ k: '', name: '미정', range: '시간' }] : []);
+      var gridHtml = '<div class="tk-tt-wrap"><div class="tk-tt-grid tk-tt-3p"><div class="tk-tt-corner"></div>';
+      DAYS.forEach(function (d) { gridHtml += '<div class="tk-tt-dayhead">' + d + '</div>'; });
+      rowsDef.forEach(function (p) {
+        gridHtml += '<div class="tk-tt-ph">' + p.name + '<small>' + p.range + '</small></div>';
+        DAYS.forEach(function (d) {
+          var items = onDay(d).filter(function (j) { return ttPeriod(j) === p.k; });
+          gridHtml += '<div class="tk-tt-cell' + (items.length ? '' : ' empty') + '">' +
+            items.map(function (j) { return ttCardHtml(j, getStatus(j.id)); }).join('') + '</div>';
         });
-        gridHtml += '<div class="tk-tt-col"><div class="tk-tt-dayhead">' + d + '</div>';
-        if (!dayItems.length) {
-          gridHtml += '<div class="tk-tt-empty">비어 있음</div>';
-        } else {
-          dayItems.forEach(function (j) {
-            gridHtml += ttCardHtml(j, getStatus(j.id));
-          });
-        }
-        gridHtml += '</div>';
       });
       gridHtml += '</div></div>';
       ttArea.innerHTML = gridHtml;
     } else {
       var listHtml = '<div class="tk-daylist">';
+      var anyDay = false;
       DAYS.forEach(function (d) {
-        var dayItems = ttJobs.filter(function (j) {
-          return String(j.day).split(/[·,\s]+/).indexOf(d) !== -1;
-        });
+        var dayItems = onDay(d);
         if (!dayItems.length) return;
-        listHtml += '<div class="tk-daygroup"><div class="tk-daygroup-head"><span>' + d + '요일</span><span class="tk-panel-meta">' + dayItems.length + '건</span></div><div class="tk-daygroup-items">';
-        dayItems.forEach(function (j) { listHtml += ttCardHtml(j, getStatus(j.id)); });
-        listHtml += '</div></div>';
+        anyDay = true;
+        listHtml += '<div class="tk-daygroup"><div class="tk-daygroup-head"><span>' + d + '요일</span><span class="tk-panel-meta">' + dayItems.length + '건</span></div><div class="tk-p3">';
+        TT_PERIODS.forEach(function (p) {
+          var items = dayItems.filter(function (j) { return ttPeriod(j) === p.k; });
+          listHtml += '<div class="tk-p3-col"><div class="tk-p3-head">' + p.name + '<small>' + p.range + '</small></div>' +
+            (items.length ? items.map(function (j) { return ttCardHtml(j, getStatus(j.id)); }).join('') : '<div class="tk-p3-empty">비어 있음</div>') +
+          '</div>';
+        });
+        listHtml += '</div>';
+        var unknown = dayItems.filter(function (j) { return !ttPeriod(j); });
+        if (unknown.length) {
+          listHtml += '<div class="tk-p3-extra"><div class="tk-p3-extra-head">시간 미정</div><div class="tk-p3">' +
+            unknown.map(function (j) { return ttCardHtml(j, getStatus(j.id)); }).join('') + '</div></div>';
+        }
+        listHtml += '</div>';
       });
-      if (listHtml === '<div class="tk-daylist">') {
+      if (!anyDay) {
         listHtml += '<div class="tk-panel"><div class="tk-empty-inline">요일이 등록된 강의·일정이 아직 없어요.</div></div>';
       }
       listHtml += '</div>';
@@ -4714,8 +4925,11 @@ a.brand-card:active { transform: scale(.985); }
       renderTrack(); return;
     }
 
+    var ttBtn = t.closest('[data-tt-open]');
+    if (ttBtn) { openTtDetail(ttBtn.dataset.ttOpen); return; }
+
     var jobBtn = t.closest('[data-open-job]');
-    if (jobBtn) { openJobDetail(jobBtn.dataset.openJob); return; }
+    if (jobBtn) { closeSheet('sheet-tt'); openJobDetail(jobBtn.dataset.openJob); return; }
 
     var prevBtn = t.closest('[data-open-preview]');
     if (prevBtn) { openPreview(prevBtn.dataset.openPreview); return; }
@@ -4724,7 +4938,7 @@ a.brand-card:active { transform: scale(.985); }
     if (qaBtn) { openPreview(qaBtn.dataset.quickApply); return; }
 
     var editBtn = t.closest('[data-edit-job]');
-    if (editBtn) { openEditJob(editBtn.dataset.editJob); return; }
+    if (editBtn) { closeSheet('sheet-tt'); openEditJob(editBtn.dataset.editJob); return; }
 
     var delBtn = t.closest('[data-delete-job]');
     if (delBtn) {
