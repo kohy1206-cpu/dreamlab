@@ -15,7 +15,7 @@ fs.mkdirSync(out, { recursive: true });
 let html = fs.readFileSync(path.join(src, 'index.html'), 'utf8');
 const must = (re, label) => { if (!re.test(html)) throw new Error('build: pattern not found: ' + label); html = html.replace(re, ''); };
 
-html = html.replace('<script src="channel.js?v=1"></script>', '<script>window.IH_CHANNEL = \'toss\';</script>\n<script src="channel.js?v=1"></script>');
+html = html.replace('<script src="channel.js?v=2"></script>', '<script>window.IH_CHANNEL = \'toss\';</script>\n<script src="channel.js?v=2"></script>');
 if (!html.includes("window.IH_CHANNEL = 'toss'")) throw new Error('build: channel hook not found');
 must(/<script src="gate\.js\?v=\d+"><\/script>\n?/, 'gate.js');
 must(/<script src="invite\.js\?v=\d+" defer><\/script>\n?/, 'invite.js');

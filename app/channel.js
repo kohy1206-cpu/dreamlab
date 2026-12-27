@@ -4,6 +4,35 @@
    - 나머지는 web. <html data-ch="..."> 로 CSS에서 채널별 표시를 바꾼다. */
 (function () {
   'use strict';
+  /* 저장소(localStorage)를 막는 브라우저(일부 앱 내 브라우저·강한 개인정보 보호 설정)에서도 앱이 멈추지 않게
+     메모리 저장소로 대신한다. 이 경우 창을 닫으면 입력한 내용이 사라지므로 안내를 띄운다. */
+  var blocked = false;
+  try { var k = '__ih_t'; window.localStorage.setItem(k, '1'); window.localStorage.removeItem(k); } catch (e) { blocked = true; }
+  if (blocked) {
+    var mem = {};
+    var shim = {
+      getItem: function (key) { key = String(key); return Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null; },
+      setItem: function (key, v) { mem[String(key)] = String(v); },
+      removeItem: function (key) { delete mem[String(key)]; },
+      clear: function () { mem = {}; },
+      key: function (i) { return Object.keys(mem)[i] || null; }
+    };
+    Object.defineProperty(shim, 'length', { get: function () { return Object.keys(mem).length; } });
+    try { Object.defineProperty(window, 'localStorage', { value: shim, configurable: true }); } catch (e) {}
+    window.IH_STORAGE_BLOCKED = true;
+    document.addEventListener('DOMContentLoaded', function () {
+      var bar = document.createElement('div');
+      bar.setAttribute('role', 'status');
+      bar.style.cssText = 'position:sticky;top:0;z-index:30;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#8a4b00;font-size:13px;font-weight:700;line-height:1.5';
+      bar.textContent = '이 브라우저는 저장을 막고 있어서, 창을 닫으면 입력한 내용과 크레딧이 사라져요. 크롬이나 사파리에서 열어 주세요.';
+      var main = document.querySelector('main') || document.body;
+      main.insertBefore(bar, main.firstChild);
+    });
+  }
+})();
+
+(function () {
+  'use strict';
   var ch = window.IH_CHANNEL;
   if (ch !== 'toss' && ch !== 'play' && ch !== 'web') {
     var q = '', s = '';
