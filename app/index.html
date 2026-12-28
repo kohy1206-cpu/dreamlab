@@ -1498,6 +1498,9 @@ html[data-ch="toss"] .nav {
 .find-real-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .find-real-btn {
   flex: 1 1 140px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -2642,6 +2645,17 @@ a.brand-card:active { transform: scale(.985); }
 
     <div class="note-box" style="margin-top:2px;">
       입력한 서류 메모와 프로필은 <strong>이 기기(브라우저)에만 저장</strong>되며 어디에도 전송되지 않아요. 실제 파일은 '파일 찾기'로 골라 <strong>파일명·크기만</strong> 이 기기에 기록하고, 원본 파일은 내 휴대폰·드라이브에 그대로 있어요.
+    </div>
+
+    <div class="find-real backup-card" id="backup-card">
+      <div class="find-real-head">💾 내 데이터 백업 · 불러오기</div>
+      <div class="find-real-cond">프로필·서류·담은 공고·지원 현황·시간표·강의계획서는 <strong>이 기기 안에만</strong> 저장돼요. 서버로 보내지 않아요.<br>휴대폰을 바꾸거나 브라우저 기록을 지우기 전에 백업 파일을 저장해 두세요.</div>
+      <div class="find-real-btns">
+        <button type="button" class="find-real-btn key" id="btn-backup">백업 파일 저장</button>
+        <button type="button" class="find-real-btn" id="btn-restore">백업 불러오기</button>
+        <input type="file" id="restore-file" accept=".json,application/json" hidden>
+      </div>
+      <div class="find-real-hint" id="backup-hint">백업 파일에는 내 개인정보가 들어 있어요. 다른 사람에게 보내지 마세요.</div>
     </div>
 
     <a class="brand-card" href="https://open.kakao.com/o/g3pg6Yqg" target="_blank" rel="noopener">
@@ -5352,6 +5366,73 @@ a.brand-card:active { transform: scale(.985); }
     updateFormCalcPreview();
     updateFormConflictPreview();
   });
+
+  /* ---------- 내 데이터 백업 · 불러오기 (기기 저장 데이터 → JSON 파일) ---------- */
+  var BACKUP_SKIP = { ih_src: 1 };
+  var CREDIT_KEY = 'ih_credits_v1';
+  function makeBackup() {
+    var data = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && !BACKUP_SKIP[k]) data[k] = localStorage.getItem(k);
+    }
+    return { app: 'instructor-hub', v: 1, at: new Date().toISOString(), count: Object.keys(data).length, data: data };
+  }
+  function downloadBackup() {
+    var b = makeBackup();
+    var text = JSON.stringify(b);
+    var d = new Date(), stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    var name = '강사모집지원기-백업-' + stamp + '.json';
+    try {
+      var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      var a = document.createElement('a');
+      a.href = url; a.download = name; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      setBackupHint('백업 파일을 저장했어요 (' + b.count + '개 항목). 다운로드 폴더에서 「' + name + '」을 찾아 안전한 곳에 두세요.');
+    } catch (e) {
+      copyText(text);
+      setBackupHint('이 화면에서는 파일 저장이 안 돼서 백업 내용을 복사했어요. 메모장에 붙여 넣어 .json 파일로 저장해 두세요.');
+    }
+  }
+  function setBackupHint(t) { var h = document.getElementById('backup-hint'); if (h) h.textContent = t; }
+  function restoreBackup(text) {
+    var b;
+    try { b = JSON.parse(text); } catch (e) { b = null; }
+    if (!b || b.app !== 'instructor-hub' || !b.data || typeof b.data !== 'object') { setBackupHint('강사모집 지원기 백업 파일이 아니에요. 「백업 파일 저장」으로 만든 .json 파일을 골라 주세요.'); return; }
+    var when = b.at ? new Date(b.at) : null;
+    var msg = (when && !isNaN(when) ? (when.getMonth() + 1) + '월 ' + when.getDate() + '일 ' : '') + '백업(' + Object.keys(b.data).length + '개 항목)으로 바꿀까요?\n지금 이 기기에 있는 프로필·공고·시간표는 백업 내용으로 바뀌어요.';
+    if (!window.confirm(msg)) return;
+    // 크레딧은 이 기기가 아직 가입 크레딧만 받은 새 기기일 때만 백업에서 가져온다 (같은 크레딧을 여러 번 되살리지 않게)
+    var cur = safeParse(localStorage.getItem(CREDIT_KEY), null);
+    var keepCredits = !!(cur && Array.isArray(cur.log) && cur.log.length > 1);
+    var remove = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && !BACKUP_SKIP[k] && !(keepCredits && k === CREDIT_KEY)) remove.push(k);
+    }
+    remove.forEach(function (k) { localStorage.removeItem(k); });
+    Object.keys(b.data).forEach(function (k) {
+      if (BACKUP_SKIP[k] || (keepCredits && k === CREDIT_KEY)) return;
+      if (typeof b.data[k] === 'string') localStorage.setItem(k, b.data[k]);
+    });
+    setBackupHint('불러왔어요. 화면을 새로 열게요…');
+    setTimeout(function () { location.reload(); }, 600);
+  }
+  (function () {
+    var bb = document.getElementById('btn-backup'), rb = document.getElementById('btn-restore'), fi = document.getElementById('restore-file');
+    if (bb) bb.addEventListener('click', downloadBackup);
+    if (rb && fi) {
+      rb.addEventListener('click', function () { fi.value = ''; fi.click(); });
+      fi.addEventListener('change', function () {
+        var f = fi.files && fi.files[0];
+        if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { setBackupHint('파일이 너무 커요. 백업 파일이 맞는지 확인해 주세요.'); return; }
+        var r = new FileReader();
+        r.onload = function () { restoreBackup(String(r.result || '')); };
+        r.readAsText(f);
+      });
+    }
+  })();
 
   function renderAll() {
     renderChips();

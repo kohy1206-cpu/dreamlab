@@ -3,7 +3,7 @@
    - 페이지 이동: network-first, 오프라인일 때 캐시된 앱 화면으로 대체
    - 이미지·매니페스트 등 정적 자산: stale-while-revalidate
    - 버전을 올리면 이전 'instructor-hub-' 캐시는 자동 삭제 */
-var VERSION = 'instructor-hub-v14-2026-12-28';
+var VERSION = 'instructor-hub-v15-2026-12-28';
 var SCOPE_URL = new URL('./', self.location.href);
 var SHELL_URL = new URL('./index.html', self.location.href).href;
 var PRECACHE = [
