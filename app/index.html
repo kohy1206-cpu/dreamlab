@@ -1462,6 +1462,27 @@ html[data-ch="toss"] .nav {
 .live-btn.key { background: var(--key); color: var(--on-key); }
 .live-more { min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
 
+/* 드림랩 추천 */
+.rec-block { display: grid; gap: 10px; background: linear-gradient(180deg, rgba(255, 196, 0, .10), rgba(255, 196, 0, 0) 160px); border-radius: 18px; padding: 12px 10px 4px; margin: 0 -2px; }
+.rec-head strong { display: block; font-size: 16px; font-weight: 900; color: var(--text); }
+.rec-head span { font-size: 12.5px; color: var(--quiet); }
+.rec-tabs { display: flex; gap: 6px; }
+.rec-tabs button { flex: 1; min-height: 38px; border: 0; border-radius: 10px; background: var(--fill); color: var(--quiet); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.rec-tabs button.on { background: var(--key); color: var(--on-key); }
+.live-tag.rec { background: #FFE9A8; color: #6B4E00; }
+.live-tag.closed { background: rgba(0, 0, 0, .06); color: var(--faint); }
+.rec-card { border-color: rgba(255, 180, 0, .35); }
+.rec-card.is-closed { opacity: .72; }
+.rec-key { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 13px; color: var(--quiet); }
+.rec-key b { color: var(--text); }
+.rec-dd { font-weight: 800; color: #D14343; }
+.rec-dd.off { color: var(--faint); }
+.rec-detail { margin-top: 10px; display: grid; gap: 6px; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+.rec-row { display: grid; grid-template-columns: 64px 1fr; gap: 8px; font-size: 13px; line-height: 1.5; }
+.rec-row span { color: var(--faint); }
+.rec-row b { font-weight: 600; color: var(--text); overflow-wrap: anywhere; white-space: pre-line; }
+.rec-divider { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: var(--text); }
+
 /* 내 조건으로 실제 공고 찾기 */
 .find-real {
   margin: 14px 0 6px;
@@ -3989,9 +4010,17 @@ a.brand-card:active { transform: scale(.985); }
   /* ---------- 실제 공고 (매일 자동 수집: app/data/live-jobs.json) ---------- */
   var liveData = null, liveShown = 30, liveLoading = false;
   var jobsMode = localStorage.getItem('ui:jobsmode') === 'mine' ? 'mine' : 'live';
+  var recData = null, recTab = 'open', recShown = 20, recDetail = {};
+  function loadRecommended() {
+    return fetch('data/recommended.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { recData = j && Array.isArray(j.items) ? j : { items: [] }; })
+      .catch(function () { recData = { items: [] }; });
+  }
   function loadLiveJobs() {
     if (liveLoading || liveData) return;
     liveLoading = true;
+    loadRecommended().then(function () { if (liveData) renderJobs(); });
     fetch('data/live-jobs.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { liveData = j && Array.isArray(j.items) ? j : { items: [] }; })
@@ -4014,6 +4043,113 @@ a.brand-card:active { transform: scale(.985); }
     var p = String(d || '').split('-');
     return p.length === 3 ? (+p[1]) + '월 ' + (+p[2]) + '일' : '';
   }
+  /* ---------- 드림랩 추천 (구글 시트 → data/recommended.json) ---------- */
+  function recToday() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function recIsOpen(it) { return it.open && !(it.deadline && it.deadline !== 'ongoing' && it.deadline < recToday()); }
+  function filterRec(wantOpen) {
+    if (!recData) return [];
+    var q = searchQuery.trim().toLowerCase();
+    return recData.items.filter(function (it) {
+      if (recIsOpen(it) !== wantOpen) return false;
+      if (selRegions.length > 0 && selRegions.indexOf(it.region) === -1) return false;
+      if (selRegions.indexOf('경기') !== -1 && it.region === '경기' && selCities.length > 0) {
+        var txt = (it.city || '') + ' ' + (it.org || '');
+        if (!selCities.some(function (c) { return txt.indexOf(c) !== -1 || txt.indexOf(c.replace(/[시군]$/, '')) !== -1; })) return false;
+      }
+      if (selOrgs.length > 0 && selOrgs.indexOf(it.orgType || '기타') === -1) return false;
+      if (selSubjects.length > 0 && !(it.subjects || []).some(function (x) { return selSubjects.indexOf(x) !== -1; })) return false;
+      if (q && [it.org, it.title, it.subject, it.category, it.region, it.city, it.orgTypeText, it.pay, it.summary].join(' ').toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function recDeadlineLabel(it) {
+    if (it.deadline === 'ongoing') return '상시 모집';
+    if (!it.deadline) return '마감일 원문 확인';
+    var d = ddayInfo(it.deadline);
+    return '마감 ' + liveDateLabel(it.deadline) + (recIsOpen(it) && d && d.num < 9999 ? ' · ' + (d.num === 0 ? 'D-day' : 'D-' + d.num) : '');
+  }
+  function recRow(label, v) { return v ? '<div class="rec-row"><span>' + label + '</span><b>' + esc(v) + '</b></div>' : ''; }
+  function recCardHtml(it) {
+    var open = recIsOpen(it);
+    var tags = ['<span class="live-tag rec">⭐ 드림랩 추천</span>'];
+    if (it.region) tags.push('<span class="live-tag">' + esc(it.region + (it.city ? ' ' + it.city : '')) + '</span>');
+    if (it.orgTypeText || it.orgType) tags.push('<span class="live-tag">' + esc(it.orgTypeText || it.orgType) + '</span>');
+    if (!open) tags.push('<span class="live-tag closed">모집종료</span>');
+    var shown = !!recDetail[it.id];
+    var detail = shown
+      ? '<div class="rec-detail">' + recRow('계약조건', it.contract) + recRow('수업', [it.days, it.time].filter(Boolean).join(' ')) + recRow('기간', it.period) +
+        recRow('자격', it.qualify) + recRow('제출서류', it.docs) + recRow('접수', it.method) + recRow('요약', it.summary) + '</div>'
+      : '';
+    return '<article class="live-card rec-card' + (open ? '' : ' is-closed') + '">' +
+      '<div class="live-meta">' + tags.join('') + '</div>' +
+      '<div class="live-title">' + esc(it.org ? it.org + (it.subject ? ' · ' + it.subject : '') : it.title) + '</div>' +
+      '<div class="rec-key"><span class="rec-dd' + (open ? '' : ' off') + '">' + esc(recDeadlineLabel(it)) + '</span>' + (it.pay ? '<span>강사료 <b>' + esc(it.pay) + '</b></span>' : '') + '</div>' +
+      '<div class="live-sub">' + esc((it.subjects && it.subjects.length ? it.subjects.join(' · ') : (it.category || '여러 분야'))) + '</div>' +
+      detail +
+      '<div class="live-actions">' +
+        (shown ? '' : '<button type="button" class="live-btn" data-rec-detail="' + esc(it.id) + '">자세히 보기</button>') +
+        (it.link ? '<a class="live-btn" href="' + esc(it.link) + '" target="_blank" rel="noopener">원문</a>' : '') +
+        (open ? '<button type="button" class="live-btn key" data-rec-add="' + esc(it.id) + '">+ 담기</button>' : '') +
+      '</div></article>';
+  }
+  function renderRecBlock() {
+    if (!recData || !recData.items.length) return '';
+    var openList = filterRec(true), closedList = filterRec(false);
+    var list = recTab === 'closed' ? closedList : openList;
+    var body = list.length
+      ? list.slice(0, recShown).map(recCardHtml).join('') + (list.length > recShown ? '<button type="button" class="live-more" data-rec-more>추천 더 보기 (' + (list.length - recShown) + '건 더)</button>' : '')
+      : '<div class="live-note">' + (recTab === 'closed' ? '이 조건의 지난 추천 공고가 없어요.' : '이 조건의 모집중 추천 공고가 아직 없어요. 아래 뉴스 공고도 확인해 보세요.') + '</div>';
+    return '<section class="rec-block">' +
+      '<div class="rec-head"><strong>⭐ 드림랩 추천 공고</strong><span>원문을 읽고 강사료·계약조건까지 정리했어요</span></div>' +
+      '<div class="rec-tabs"><button type="button" data-rec-tab="open" class="' + (recTab === 'open' ? 'on' : '') + '">모집중 ' + openList.length + '</button>' +
+      '<button type="button" data-rec-tab="closed" class="' + (recTab === 'closed' ? 'on' : '') + '">모집종료 (지난 공고) ' + closedList.length + '</button></div>' +
+      body + '</section>' +
+      '<div class="rec-divider">📰 뉴스·공지에서 자동으로 모은 공고</div>';
+  }
+  function addRecToMine(id) {
+    var it = recData && recData.items.find(function (x) { return x.id === id; });
+    if (!it) return;
+    openAddJob();
+    function set(fid, v) { var el = document.getElementById(fid); if (el && v) el.value = v; }
+    function pick(fid, v) { var el = document.getElementById(fid); if (el && v && [].some.call(el.options, function (o) { return o.value === v; })) el.value = v; }
+    set('nj-org', it.org);
+    set('nj-title', it.subject ? it.subject + ' 강사 모집' : it.title);
+    pick('nj-subject', it.subjects && it.subjects[0]);
+    pick('nj-region', it.region);
+    pick('nj-type', it.orgType);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(it.deadline)) set('nj-deadline', it.deadline);
+    set('nj-pay', it.pay);
+    var firstDay = String(it.days || '').match(/[월화수목금토일]/);
+    if (firstDay) pick('nj-day', firstDay[0]);
+    var tm = String(it.time || '').match(/(\d{1,2}):(\d{2})\s*[~\-–]\s*(\d{1,2}):(\d{2})/);
+    if (tm) {
+      set('nj-starttime', ('0' + tm[1]).slice(-2) + ':' + tm[2]);
+      set('nj-endtime', ('0' + tm[3]).slice(-2) + ':' + tm[4]);
+      var h = +tm[1]; pick('nj-slot', h < 13 ? '오전' : h < 18 ? '오후' : '저녁');
+    }
+    var pd = String(it.period || '').match(/(20\d\d)-(\d{2})-(\d{2})\s*[~\-–]\s*(20\d\d)-(\d{2})-(\d{2})/);
+    if (pd) { set('nj-datefrom', pd[1] + '-' + pd[2] + '-' + pd[3]); set('nj-dateto', pd[4] + '-' + pd[5] + '-' + pd[6]); }
+    set('nj-start', [it.period, it.days, it.time].filter(Boolean).join(' / '));
+    set('nj-method', it.method);
+    set('nj-url', it.link);
+    set('nj-note', ['드림랩 추천', it.contract && '계약: ' + it.contract, it.qualify && '자격: ' + it.qualify, it.docs && '제출: ' + it.docs].filter(Boolean).join(' · '));
+    updateFormCalcPreview();
+    updateFormConflictPreview();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-rec-tab],[data-rec-detail],[data-rec-add],[data-rec-more]');
+    if (!t) return;
+    if (t.hasAttribute('data-rec-tab')) { recTab = t.getAttribute('data-rec-tab'); recShown = 20; renderJobs(); }
+    else if (t.hasAttribute('data-rec-add')) addRecToMine(t.getAttribute('data-rec-add'));
+    else if (t.hasAttribute('data-rec-more')) { recShown += 20; renderJobs(); }
+    else {
+      var id = t.getAttribute('data-rec-detail');
+      var show = function () { recDetail[id] = true; renderJobs(); };
+      if (window.IHCredits) IHCredits.spend('detail', '추천 공고 자세히 보기', 'detail:' + id).then(function (ok) { if (ok) show(); });
+      else show();
+    }
+  });
+
   function renderLiveJobs() {
     var box = document.getElementById('live-jobs');
     if (!box) return 0;
@@ -4024,6 +4160,8 @@ a.brand-card:active { transform: scale(.985); }
       (upd && !isNaN(upd) ? ' · 업데이트 ' + (upd.getMonth() + 1) + '/' + upd.getDate() : '') +
       '<br>마감일·강사료·접수 방법은 꼭 <strong>원문</strong>에서 확인하고, 지원할 공고는 <strong>+ 담기</strong>로 내 공고함에 넣어 두세요.</div>';
     if (liveData.failed) { box.innerHTML = head + '<div class="empty-state"><div>실제 공고를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div></div>'; return 0; }
+    var rec = renderRecBlock();
+    head = rec + head;
     if (!list.length) { box.innerHTML = head + '<div class="empty-state"><div>최근 45일 안에 이 조건의 공고 소식이 없어요.<br>지역·과목을 넓히거나 아래 <strong>「내 조건으로 실제 공고 찾기」</strong>로 더 찾아보세요.</div></div>'; return 0; }
     box.innerHTML = head + list.slice(0, liveShown).map(function (it) {
       var tags = [it.region ? (it.region + (it.city ? ' ' + it.city : '')) : '', it.orgType].filter(Boolean)

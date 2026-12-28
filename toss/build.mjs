@@ -48,7 +48,7 @@ const ext = (html.match(/https?:\/\/[^\s"'<>)]+/g) || []).filter(u => !/^https?:
 fs.writeFileSync(path.join(out, 'index.html'), html);
 for (const f of ['channel.js', 'credits.js', 'dreamlab-logo.png']) fs.copyFileSync(path.join(src, f), path.join(out, f));
 fs.mkdirSync(path.join(out, 'data'), { recursive: true });
-fs.copyFileSync(path.join(src, 'data', 'live-jobs.json'), path.join(out, 'data', 'live-jobs.json'));
+for (const f of ['live-jobs.json', 'recommended.json']) fs.copyFileSync(path.join(src, 'data', f), path.join(out, 'data', f));
 fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
 fs.copyFileSync(path.join(src, 'icons', 'icon-192.png'), path.join(out, 'icons', 'icon-192.png'));
 console.log(`toss dist ready: dark blocks removed ${removed}, remaining http(s) strings in html: ${ext.length}`);
