@@ -3,7 +3,7 @@
    - 페이지 이동: network-first, 오프라인일 때 캐시된 앱 화면으로 대체
    - 이미지·매니페스트 등 정적 자산: stale-while-revalidate
    - 버전을 올리면 이전 'instructor-hub-' 캐시는 자동 삭제 */
-var VERSION = 'instructor-hub-v12-2026-12-28';
+var VERSION = 'instructor-hub-v13-2026-12-28';
 var SCOPE_URL = new URL('./', self.location.href);
 var SHELL_URL = new URL('./index.html', self.location.href).href;
 var PRECACHE = [
@@ -52,6 +52,20 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;
   // 앱 범위(/app/) 밖의 요청은 건드리지 않음
   if (url.pathname.indexOf(SCOPE_URL.pathname) !== 0) return;
+
+  // 매일 바뀌는 실제 공고 데이터는 항상 네트워크 먼저 (오프라인이면 마지막 사본)
+  if (url.pathname.indexOf('/app/data/') === 0) {
+    event.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(VERSION).then(function (cache) { cache.put(url.pathname, copy); });
+        }
+        return res;
+      }).catch(function () { return caches.match(url.pathname); })
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(

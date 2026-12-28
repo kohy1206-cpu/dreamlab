@@ -1443,6 +1443,25 @@ html[data-ch="toss"] .nav {
   box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
 }
 
+/* 실제 공고 / 내 공고함 전환 */
+.jobs-mode { display: flex; gap: 6px; margin: 12px 0 4px; background: var(--fill); padding: 4px; border-radius: 14px; }
+.jobs-mode-btn { flex: 1; min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: var(--quiet); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.jobs-mode-btn.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+#live-count-badge:not(:empty) { display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 2px; border-radius: 10px; background: var(--key); color: var(--on-key); font-size: 11.5px; }
+.live-jobs { display: grid; gap: 10px; }
+.live-note { font-size: 12.5px; line-height: 1.55; color: var(--quiet); padding: 2px 2px 4px; }
+.live-note strong { color: var(--text); }
+.live-card { background: var(--card); border: 1px solid rgba(17, 18, 20, .06); border-radius: 16px; padding: 13px 14px; }
+.live-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; color: var(--faint); }
+.live-tag { background: var(--fill); color: var(--text); border-radius: 8px; padding: 2px 7px; font-weight: 700; }
+.live-date { margin-left: 2px; }
+.live-title { margin-top: 7px; font-size: 15px; font-weight: 800; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+.live-sub { margin-top: 4px; font-size: 12.5px; color: var(--quiet); }
+.live-actions { display: flex; gap: 8px; margin-top: 10px; }
+.live-btn { flex: 1; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 11px; background: var(--fill); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.live-btn.key { background: var(--key); color: var(--on-key); }
+.live-more { min-height: 44px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
+
 /* 내 조건으로 실제 공고 찾기 */
 .find-real {
   margin: 14px 0 6px;
@@ -2341,6 +2360,11 @@ a.brand-card:active { transform: scale(.985); }
     <div class="chip-scroll" id="gyeonggi-chips" aria-label="경기도 시군 세부 필터" style="display:none;"></div>
     <div class="chip-scroll" id="org-chips" aria-label="기관 유형 필터"></div>
 
+    <div class="jobs-mode" role="tablist" aria-label="공고 보기 방식">
+      <button type="button" role="tab" class="jobs-mode-btn" data-jobs-mode="live">📰 실제 공고 <span id="live-count-badge"></span></button>
+      <button type="button" role="tab" class="jobs-mode-btn" data-jobs-mode="mine">📁 내 공고함</button>
+    </div>
+
     <div class="list-meta">
       <span id="result-count">0건</span>
       <span id="sort-label">마감 임박순</span>
@@ -2355,6 +2379,8 @@ a.brand-card:active { transform: scale(.985); }
     </div>
 
     <div class="jobs-grid" id="jobs-list"></div>
+
+    <div class="live-jobs" id="live-jobs" hidden></div>
 
     <div class="find-real" id="find-real"></div>
 
@@ -3064,7 +3090,7 @@ a.brand-card:active { transform: scale(.985); }
     if (!el) return;
     var ids = safeParse(localStorage.getItem('jobs:index'), []);
     var left = EXAMPLE_IDS.filter(function (id) { return ids.indexOf(id) !== -1; }).length;
-    el.hidden = left === 0;
+    el.hidden = left === 0 || jobsMode === 'live';
   }
 
   function copyText(text) {
@@ -3960,6 +3986,112 @@ a.brand-card:active { transform: scale(.985); }
       '<div class="find-real-hint">마음에 드는 공고를 찾으면 오른쪽 위 <strong>+</strong>로 기관·마감일·강사료·링크를 넣어 두세요. 그때부터 실질 시급, 시간표 겹침, D-day를 계산해 드려요.</div>';
   }
 
+  /* ---------- 실제 공고 (매일 자동 수집: app/data/live-jobs.json) ---------- */
+  var liveData = null, liveShown = 30, liveLoading = false;
+  var jobsMode = localStorage.getItem('ui:jobsmode') === 'mine' ? 'mine' : 'live';
+  function loadLiveJobs() {
+    if (liveLoading || liveData) return;
+    liveLoading = true;
+    fetch('data/live-jobs.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { liveData = j && Array.isArray(j.items) ? j : { items: [] }; })
+      .catch(function () { liveData = { items: [], failed: true }; })
+      .then(function () { liveLoading = false; renderJobs(); });
+  }
+  function filterLive() {
+    if (!liveData) return [];
+    var q = searchQuery.trim().toLowerCase();
+    return liveData.items.filter(function (it) {
+      if (selRegions.length > 0 && selRegions.indexOf(it.region) === -1) return false;
+      if (selRegions.indexOf('경기') !== -1 && it.region === '경기' && selCities.length > 0 && selCities.indexOf(it.city) === -1) return false;
+      if (selOrgs.length > 0 && selOrgs.indexOf(it.orgType || '기타') === -1) return false;
+      if (selSubjects.length > 0 && it.subjects && it.subjects.length && !it.subjects.some(function (x) { return selSubjects.indexOf(x) !== -1; })) return false;
+      if (q && [it.title, it.source, it.region, it.city, it.orgType, (it.subjects || []).join(' ')].join(' ').toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+  function liveDateLabel(d) {
+    var p = String(d || '').split('-');
+    return p.length === 3 ? (+p[1]) + '월 ' + (+p[2]) + '일' : '';
+  }
+  function renderLiveJobs() {
+    var box = document.getElementById('live-jobs');
+    if (!box) return 0;
+    if (!liveData) { box.innerHTML = '<div class="live-note">실제 공고를 불러오는 중이에요…</div>'; loadLiveJobs(); return 0; }
+    var list = filterLive();
+    var upd = liveData.updated ? new Date(liveData.updated) : null;
+    var head = '<div class="live-note">매일 아침 뉴스·공지에 올라온 <strong>강사 모집 소식</strong>을 자동으로 모아요' +
+      (upd && !isNaN(upd) ? ' · 업데이트 ' + (upd.getMonth() + 1) + '/' + upd.getDate() : '') +
+      '<br>마감일·강사료·접수 방법은 꼭 <strong>원문</strong>에서 확인하고, 지원할 공고는 <strong>+ 담기</strong>로 내 공고함에 넣어 두세요.</div>';
+    if (liveData.failed) { box.innerHTML = head + '<div class="empty-state"><div>실제 공고를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.</div></div>'; return 0; }
+    if (!list.length) { box.innerHTML = head + '<div class="empty-state"><div>최근 45일 안에 이 조건의 공고 소식이 없어요.<br>지역·과목을 넓히거나 아래 <strong>「내 조건으로 실제 공고 찾기」</strong>로 더 찾아보세요.</div></div>'; return 0; }
+    box.innerHTML = head + list.slice(0, liveShown).map(function (it) {
+      var tags = [it.region ? (it.region + (it.city ? ' ' + it.city : '')) : '', it.orgType].filter(Boolean)
+        .map(function (t) { return '<span class="live-tag">' + esc(t) + '</span>'; }).join('');
+      var subj = it.subjects && it.subjects.length ? it.subjects.join(' · ') : '여러 분야';
+      return '<article class="live-card">' +
+        '<div class="live-meta">' + tags + '<span class="live-date">' + esc(liveDateLabel(it.date)) + (it.source ? ' · ' + esc(it.source) : '') + '</span></div>' +
+        '<div class="live-title">' + esc(it.title) + '</div>' +
+        '<div class="live-sub">' + esc(subj) + (it.n > 1 ? ' · 기사 ' + it.n + '곳' : '') + '</div>' +
+        '<div class="live-actions">' +
+          '<a class="live-btn" href="' + esc(it.link) + '" target="_blank" rel="noopener">원문 보기</a>' +
+          '<button type="button" class="live-btn key" data-live-add="' + esc(it.id) + '">+ 내 공고함에 담기</button>' +
+        '</div></article>';
+    }).join('') + (list.length > liveShown ? '<button type="button" class="live-more" data-live-more>더 보기 (' + (list.length - liveShown) + '건 더)</button>' : '');
+    return list.length;
+  }
+  function addLiveToMine(id) {
+    var it = liveData && liveData.items.find(function (x) { return x.id === id; });
+    if (!it) return;
+    openAddJob();
+    var org = it.title.split(/[,，…]/)[0].replace(/^\[[^\]]*\]\s*/, '').trim();
+    if (org.length > 24 || org === it.title) org = '';
+    function set(fid, v) { var el = document.getElementById(fid); if (el && v) el.value = v; }
+    set('nj-org', org);
+    set('nj-title', it.title);
+    set('nj-url', it.link);
+    var sel;
+    sel = document.getElementById('nj-region'); if (sel && it.region && [].some.call(sel.options, function (o) { return o.value === it.region; })) sel.value = it.region;
+    sel = document.getElementById('nj-type'); if (sel && it.orgType && [].some.call(sel.options, function (o) { return o.value === it.orgType; })) sel.value = it.orgType;
+    sel = document.getElementById('nj-subject'); if (sel && it.subjects && it.subjects[0]) sel.value = it.subjects[0];
+    set('nj-note', '출처: ' + (it.source || '뉴스') + ' (' + it.date + ') · 원문에서 마감일·강사료·접수 방법 확인하기');
+    updateFormCalcPreview();
+    updateFormConflictPreview();
+  }
+  function setJobsMode(m) {
+    jobsMode = m === 'mine' ? 'mine' : 'live';
+    try { localStorage.setItem('ui:jobsmode', jobsMode); } catch (e) {}
+    renderSampleBanner();
+    renderJobs();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-jobs-mode],[data-live-add],[data-live-more]');
+    if (!t) return;
+    if (t.hasAttribute('data-jobs-mode')) setJobsMode(t.getAttribute('data-jobs-mode'));
+    else if (t.hasAttribute('data-live-add')) addLiveToMine(t.getAttribute('data-live-add'));
+    else { liveShown += 30; renderJobs(); }
+  });
+  function applyJobsMode() {
+    var live = jobsMode === 'live';
+    [].forEach.call(document.querySelectorAll('[data-jobs-mode]'), function (b) {
+      var on = b.getAttribute('data-jobs-mode') === jobsMode;
+      b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.getElementById('live-jobs').hidden = !live;
+    document.getElementById('jobs-list').hidden = live;
+    var n = live ? renderLiveJobs() : 0;
+    var badge = document.getElementById('live-count-badge');
+    if (badge) badge.textContent = liveData && liveData.items.length ? filterLive().length + '' : '';
+    if (live) {
+      document.getElementById('result-count').textContent = n + '건';
+      document.getElementById('sort-label').textContent = '최신순';
+      var sb = document.getElementById('sample-banner'); if (sb) sb.hidden = true;
+    } else {
+      document.getElementById('sort-label').textContent = '마감 임박순';
+    }
+    return live;
+  }
+
   function renderJobs() {
     renderFindReal();
     var jobs = getJobs();
@@ -3978,6 +4110,7 @@ a.brand-card:active { transform: scale(.985); }
     document.getElementById('stat-urgent').textContent = urgentCount + '건';
     document.getElementById('stat-saved').textContent = savedCount + '건';
     document.getElementById('stat-applied').textContent = appliedCount + '건';
+    if (applyJobsMode()) return;
 
     var q = searchQuery.trim().toLowerCase();
     var filtered = jobs.filter(function (j) {
@@ -4009,7 +4142,7 @@ a.brand-card:active { transform: scale(.985); }
       box.innerHTML =
         '<div class="empty" style="grid-column:1/-1;">' +
           '<svg class="empty-pic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M18 15v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="31" cy="31" r="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M35 35l4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
-          '<div>내 공고함에는 이 조건의 공고가 아직 없어요.<br>이 앱은 내가 찾은 공고를 모아 실질 시급·겹침·마감을 정리해 주는 앱이에요.<br><strong>아래 「내 조건으로 실제 공고 찾기」</strong>로 찾은 뒤 + 버튼으로 넣어 보세요.</div>' +
+          '<div>내 공고함에는 이 조건의 공고가 아직 없어요.<br>위 <strong>📰 실제 공고</strong>에서 매일 모으는 공고를 보고 <strong>+ 담기</strong>로 넣거나,<br>아래 <strong>「내 조건으로 실제 공고 찾기」</strong>로 더 찾아보세요.</div>' +
         '</div>';
       return;
     }
