@@ -4024,9 +4024,17 @@ a.brand-card:active { transform: scale(.985); }
   /* ---------- 실제 공고 (매일 자동 수집: app/data/live-jobs.json) ---------- */
   var liveData = null, liveShown = 30, liveLoading = false;
   var jobsMode = localStorage.getItem('ui:jobsmode') === 'mine' ? 'mine' : 'live';
+  /* 토스 미니앱은 앱 파일 안의 사본 대신 매일 갱신되는 웹 데이터를 먼저 읽고, 안 되면 사본을 쓴다 */
+  function fetchData(name) {
+    var local = function () { return fetch('data/' + name, { cache: 'no-cache' }); };
+    if (window.IH_CHANNEL !== 'toss') return local();
+    return fetch('https://dreamlabai.org/app/data/' + name, { cache: 'no-cache', credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
+      .catch(local);
+  }
   var recData = null, recTab = 'open', recShown = 20, recDetail = {};
   function loadRecommended() {
-    return fetch('data/recommended.json', { cache: 'no-cache' })
+    return fetchData('recommended.json')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { recData = j && Array.isArray(j.items) ? j : { items: [] }; })
       .catch(function () { recData = { items: [] }; });
@@ -4035,7 +4043,7 @@ a.brand-card:active { transform: scale(.985); }
     if (liveLoading || liveData) return;
     liveLoading = true;
     loadRecommended().then(function () { if (liveData) renderJobs(); });
-    fetch('data/live-jobs.json', { cache: 'no-cache' })
+    fetchData('live-jobs.json')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { liveData = j && Array.isArray(j.items) ? j : { items: [] }; })
       .catch(function () { liveData = { items: [], failed: true }; })
@@ -4811,7 +4819,9 @@ a.brand-card:active { transform: scale(.985); }
   }
 
   function openSheet(id) {
-    document.getElementById(id).classList.add('open');
+    var el = document.getElementById(id);
+    if (!el.classList.contains('open')) pushBackState();
+    el.classList.add('open');
   }
   function closeSheet(id) {
     document.getElementById(id).classList.remove('open');
@@ -4920,7 +4930,32 @@ a.brand-card:active { transform: scale(.985); }
     openSheet('sheet-preview');
   }
 
-  function switchTab(tab) {
+  /* ---------- 뒤로 가기: 열린 창 → 닫기, 다른 탭 → 공고 탭, 첫 화면 → 앱 나가기 ---------- */
+  function pushBackState() {
+    try { history.pushState({ ih: 1 }, ''); } catch (e) {}
+  }
+  function closeTopLayer() {
+    var modals = document.querySelectorAll('.ihc-back');
+    if (modals.length) { var m = modals[modals.length - 1]; m.parentNode.removeChild(m); return true; }
+    var sheets = document.querySelectorAll('.sheet-back.open');
+    if (sheets.length) { sheets[sheets.length - 1].classList.remove('open'); return true; }
+    return false;
+  }
+  window.addEventListener('popstate', function () {
+    if (closeTopLayer()) return;
+    if (activeTab !== 'jobs') { switchTab('jobs', true); return; }
+    if (history.state && history.state.ih) history.back(); // 버튼으로 이미 닫은 창의 기록은 건너뛴다
+  });
+  try {
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.classList.contains('ihc-back')) pushBackState(); });
+      });
+    }).observe(document.body, { childList: true });
+  } catch (e) {}
+
+  function switchTab(tab, fromBack) {
+    if (!fromBack && tab !== activeTab && tab !== 'jobs') pushBackState();
     activeTab = tab;
     sessionStorage.setItem('ui:tab', tab);
     document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
